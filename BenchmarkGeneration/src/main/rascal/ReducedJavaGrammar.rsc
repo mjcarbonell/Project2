@@ -62,9 +62,40 @@ syntax Stm =
 //   |  \return: "return"  Expr? ";" 
 //   |  \break: "break" Id? ";" 
 //   |  exprStm: Expr ";"
-      exprStm: Expr ";"
-    | @prefer \if: "if"  "(" Expr ")" Stm 
+      exprStm: StmExpr ";"
+    | @prefer \if: "if"  "(" CondExpr ")" Stm
   ;
+
+syntax StmExpr =
+    Assign
+  | preIncr: "++" LHS
+  | preDecr: "--" LHS
+  | postIncr: LHS "++"
+  | postDecr: LHS "--"
+;
+
+syntax Assign =
+    assign: LHS "=" Expr
+  | assignPlus: LHS "+=" Expr
+  | assignMul: LHS "*=" Expr
+  | assignMinus: LHS "-=" Expr
+;
+
+// An if-condition must be boolean in Java, so "if (a * b)" does not compile. Comparisons from Java15;
+// mul binds tighter than these, so a generated lt(mul(a, b), c) unparses to the same "a * b < c".
+syntax CondExpr =
+    lt: Expr "\<" Expr
+  | gt: Expr "\>" Expr
+  | ltEq: Expr "\<=" Expr
+  | gtEq: Expr "\>=" Expr
+  | eq: Expr "==" Expr
+  | notEq: Expr "!=" Expr
+;
+
+// Java15: LHS = ExprName | bracket "(" LHS ")" | ArrayAccess | FieldAccess. No arrays/fields here.
+syntax LHS =
+    ExprName
+;
 
 syntax Expr =
     // castPrim: "(" PrimType ")" Expr 
