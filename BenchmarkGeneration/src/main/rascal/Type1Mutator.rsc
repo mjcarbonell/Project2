@@ -12,7 +12,7 @@ import lang::java::\syntax::Java15;
 
 
 
-// One injection = one reference pair. out is the run folder (CustomDataSet_T1/<runName>/)
+// One injection = one reference pair. out is the run folder (CustomDataSet_T1/<genreName>/)
 void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A. Parse Tree https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-parse
     MethodDec m = findMethod(cuA, name); // Checks every node. returns the node with the given name 
@@ -44,9 +44,10 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>)");
 }
 
-void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports duplicated runs of at least this many tokens
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.5, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small") { // CPD reports duplicated runs of at least this many tokens
     loc src = |cwd:///CustomDataSet/default/|; // https://www.rascal-mpl.org/docs/Rascal/Locations/
-    loc run = |cwd:///CustomDataSet_T1/| + "<runName>/";
+    loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";
+    str wsl = wslRoot + "/CustomDataSet_T1/<genreName>";
     // Clean previous run with the same name: the whole run folder
     if (exists(run)) remove(run, recursive=true);
     if (exists(|cwd:///nicad_pairs.csv|)){
@@ -57,7 +58,7 @@ void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports du
     writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO,FUNCTIONALITY_ID,TYPE,SYNTACTIC_TYPE,SIMILARITY_LINE,SIMILARITY_TOKEN,MIN_SIZE,MAX_SIZE,MIN_PRETTY_SIZE,MAX_PRETTY_SIZE,MIN_JUDGES,MIN_CONFIDENCE,MIN_TOKENS,MAX_TOKENS,INTERNAL\n");
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
-    int files = 20;
+    int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
         str fileB = "Gen<2*i>.java";
@@ -65,18 +66,28 @@ void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports du
         injectT1(src, run, fileA, methodA, fileB, 2*i - 1, 2*i);
     }
     // NiCad in WSL (Type-1 config with minsize=1); it writes dataset_functions* next to dataset/
-    println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/dataset t1small"]));
-    list[Pair] ps = readNicad(run + "dataset_functions-clones/dataset_functions-clones-0.00.xml");
+    println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
+    list[Pair] ps = readNicad(nicadXml(run));
 
     // PMD CPD in WSL (token based, skips whitespace and comments); duplications land in <run>/cpd.xml
     // --no-fail-on-violation: CPD exits non-zero when it finds clones; stderr is dropped so exec can't hang
-    println(exec("wsl", args=["bash", "-lc","~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/dataset --format xml --no-fail-on-violation \> /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/cpd.xml 2\>/dev/null"]));
+    println(exec("wsl", args=["bash", "-lc","~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
     list[Pair] cp = readCpd(run + "cpd.xml");
 
     // Duplo in WSL (line based; ignores whitespace and comments inside a line). It reads a list of files,
     // which ls writes first. -ml 1: a single duplicated line counts, since every generated method is one line
-    println(exec("wsl", args=["bash", "-lc", "ls /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/dataset/*.java \> /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/duplo_files.txt && ~/duplo/duplo -ml 1 -xml /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/duplo_files.txt /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/duplo.xml \>/dev/null 2\>&1"]));
+    println(exec("wsl", args=["bash", "-lc", "ls <wsl>/dataset/*.java \> <wsl>/duplo_files.txt && ~/duplo/duplo -ml <duploMinLines> -xml <wsl>/duplo_files.txt <wsl>/duplo.xml \>/dev/null 2\>&1"]));
     list[Pair] dp = readDuplo(run + "duplo.xml");
+
+    // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;
+    // cwdetect reports pairs at 100% similarity. -mil 1: one-line methods count. Must run from its install dir.
+    println(exec("wsl", args=["bash", "-lc", "cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type1 -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"]));
+    list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
+
+    // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
+    // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
+    println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
+    list[Pair] sc = readScorpio(run + "scorpio.tsv");
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);
@@ -84,15 +95,23 @@ void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports du
     str cpdReport = evaluate(run, cp);
     println("\n== Duplo ==");
     str duploReport = evaluate(run, dp);
+    println("\n== CloneWorks ==");
+    str cloneworksReport = evaluate(run, cw);
+    println("\n== Scorpio ==");
+    str scorpioReport = evaluate(run, sc);
 
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
-        "run: <runName>\n"
-        + "NiCad: type-1 config (t1small, minsize=1)\n"
+        "genre: <genreName>\n"
+        + "NiCad: config <nicadConfig>\n"
         + "CPD: minimum tokens <cpdMinTokens>\n"
         + "Duplo: min lines 1\n"
+        + "CloneWorks: config type1, similarity <cloneworksSimilarity>\n"
+        + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
         + "\n== NiCad ==\n" + nicadReport
         + "\n== CPD ==\n" + cpdReport
-        + "\n== Duplo ==\n" + duploReport);
+        + "\n== Duplo ==\n" + duploReport
+        + "\n== CloneWorks ==\n" + cloneworksReport
+        + "\n== Scorpio ==\n" + scorpioReport);
     println("\nwrote <run + "results.txt">");
 }

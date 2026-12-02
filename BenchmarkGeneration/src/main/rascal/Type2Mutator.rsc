@@ -51,7 +51,7 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     return <t, ren>;
 }
 
-// One injection = one Type-2 reference pair. out is the run folder (CustomDataSet_T2/<runName>/)
+// One injection = one Type-2 reference pair. out is the run folder (CustomDataSet_T2/<genreName>/)
 void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout) {
     Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A. 
     MethodDec m = findMethod(cuA, name);
@@ -78,48 +78,60 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str runName = "NewDataset", int cpdMinTokens = 10, bool withLayout = true) {
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = true, int scorpioMinNodes = 1, real scorpioCoverage = 0.5, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small") {
     loc src = |cwd:///CustomDataSet/default/|;
-    loc run = |cwd:///CustomDataSet_T2/| + "<runName>/";
+    loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     // Clean previous run with the same name: the whole run folder
     if (exists(run)) remove(run, recursive=true);
     writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID,NORMALIZED_SIZE,PROJECT,TOKENS,INTERNAL\n");
     writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO,FUNCTIONALITY_ID,TYPE,SYNTACTIC_TYPE,SIMILARITY_LINE,SIMILARITY_TOKEN,MIN_SIZE,MAX_SIZE,MIN_PRETTY_SIZE,MAX_PRETTY_SIZE,MIN_JUDGES,MIN_CONFIDENCE,MIN_TOKENS,MAX_TOKENS,INTERNAL\n");
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
-    int files = 20;
+    int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
         str fileB = "Gen<2*i>.java";
         injectT2(src, run, fileA, pickMethodAtRandom(src + fileA), fileB, 2*i - 1, 2*i, withLayout);
     }
-    str wsl = "/mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/<runName>";
+    str wsl = wslRoot + "/CustomDataSet_T2/<genreName>";
     // NiCad Type-2 config with consistent renaming and minsize=1 (t2small)
-    println(exec("wsl", args=["bash", "-lc", "cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset t2small"]));
-    list[Pair] ps = readNicad(run + "dataset_functions-consistent-clones/dataset_functions-consistent-clones-0.00.xml"); // rename=consistent adds "-consistent" to NiCad's output names
+    println(exec("wsl", args=["bash", "-lc", "cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
+    list[Pair] ps = readNicad(nicadXml(run));
     // CPD: --ignore-identifiers, otherwise renamed code counts as different
     println(exec("wsl", args=["bash", "-lc", "~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
     list[Pair] cp = readCpd(run + "cpd.xml");
-    // Duplo in WSL (line based; ignores whitespace and comments inside a line, but not renamed identifiers).
-    // It reads a list of files, which ls writes first. -ml 1: a single duplicated line counts (methods are one line)
-    println(exec("wsl", args=["bash", "-lc", "ls <wsl>/dataset/*.java \> <wsl>/duplo_files.txt && ~/duplo/duplo -ml 1 -xml <wsl>/duplo_files.txt <wsl>/duplo.xml \>/dev/null 2\>&1"]));
-    list[Pair] dp = readDuplo(run + "duplo.xml");
+    // No Duplo here: it matches lines as text and cannot detect renamed identifiers (Type-1 only).
+
+    // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type2systematic"
+    // config (consistent renaming, literals abstracted); cwdetect reports pairs at 100% similarity. -mil 1: one-line
+    // methods count; -ps: one term per fragment, so sorting can be skipped. Must run from its install dir.
+    println(exec("wsl", args=["bash", "-lc", "cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type2systematic -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"]));
+    list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
+
+    // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
+    // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
+    println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
+    list[Pair] sc = readScorpio(run + "scorpio.tsv");
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);
     println("\n== CPD ==");
     str cpdReport = evaluate(run, cp);
-    println("\n== Duplo ==");
-    str duploReport = evaluate(run, dp);
+    println("\n== CloneWorks ==");
+    str cloneworksReport = evaluate(run, cw);
+    println("\n== Scorpio ==");
+    str scorpioReport = evaluate(run, sc);
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
-        "run: <runName>\n"
+        "genre: <genreName>\n"
         + "Type-2, layout changes: <withLayout>\n"
-        + "NiCad: type-2c config (t2small, minsize=1)\n"
+        + "NiCad: config <nicadConfig>\n"
         + "CPD: minimum tokens <cpdMinTokens>, ignore identifiers\n"
-        + "Duplo: min lines 1\n"
+        + "CloneWorks: config type2systematic, similarity <cloneworksSimilarity>\n"
+        + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
         + "\n== NiCad ==\n" + nicadReport
         + "\n== CPD ==\n" + cpdReport
-        + "\n== Duplo ==\n" + duploReport);
+        + "\n== CloneWorks ==\n" + cloneworksReport
+        + "\n== Scorpio ==\n" + scorpioReport);
     println("\nwrote <run + "results.txt">");
 }

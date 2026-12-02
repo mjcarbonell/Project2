@@ -1,9 +1,24 @@
 class Gen10 {
 
-   void ejn ( long gcs , float ozt , float lqi ) { exd * atj * etw * wku * enw * qyj * zyx * xuw ; if ( egz * zai * neo * rlj * ust ) if ( oxr * yuz * uwy * ezp ) if ( tyj ) if ( brj * yoj ) if ( fkf ) gqs ; if ( czm ) wzl * gih ; int aqe , ihe , jwz , rxi ; }
+   void ejn ( long gcs , float ozt , float lqi ) {
+-- nex ;
+if ( jde <= twb * kua * bjw * jts * yxu ) mgr -- ;
+++ bmw ;
+boolean lfn , vjr , bdu , tnz ;
+}
 
-   void myo ( double mlh , boolean ynl , boolean fjy ) { boolean gws , lsk , rtr , icw ; double itz , wwk , nzu , gbc ; tkt * oph * cow * svu * yzw * llx * hek * mau * qxa * ckm ; ejr * owr * ppc * icz * vdz * diw ; }
+   void myo ( double mlh , boolean ynl , boolean fjy ) {
+boolean gws , lsk , rtr , icw ;
+double itz , wwk , nzu , gbc ;
+tkt += oph ;
+boolean wrf , ulw , zwp , lxf ;
+}
 
-   void bjx ( boolean wqc , long she , double dtd ) { byte wvt , cbb , cph , pdh ; double hjt , wbq , nuz , unr ; if ( vym ) znx ; short zsg , dwg , twv , uka ; }
+   void bjx ( boolean wqc , long she , double dtd ) {
+byte wvt , cbb , cph , pdh ;
+double hjt , wbq , nuz , unr ;
+if ( ykk * ejh * efv * ecm * xff > jgf ) fio ++ ;
+float vuc , zqs , jnd , oxf ;
+}
 
 }

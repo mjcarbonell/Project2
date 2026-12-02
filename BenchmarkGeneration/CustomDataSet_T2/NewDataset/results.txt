@@ -5,32 +5,98 @@ CPD: minimum tokens 10, ignore identifiers
 Duplo: min lines 1
 
 == NiCad ==
-ground truth pairs: 10
-reported pairs:     10
-recall:             10/10 = 100%
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
 reported pairs not in ground truth: 0
 
 == CPD ==
-ground truth pairs: 10
-reported pairs:     7
-recall:             7/10 = 70%
-  missed Gen13.java:5-5 <-> Gen14.java:10-10
-  missed Gen15.java:5-5 <-> Gen16.java:10-10
+ground truth pairs: 50
+reported pairs:     38
+recall:             31/50 = 62%
+precision:          31/38 = 81%
   missed Gen19.java:7-7 <-> Gen20.java:10-10
-reported pairs not in ground truth: 0
+  missed Gen25.java:5-5 <-> Gen26.java:10-10
+  missed Gen27.java:7-7 <-> Gen28.java:10-10
+  missed Gen35.java:7-7 <-> Gen36.java:10-10
+  missed Gen49.java:5-5 <-> Gen50.java:10-10
+  missed Gen51.java:3-3 <-> Gen52.java:10-10
+  missed Gen55.java:5-5 <-> Gen56.java:10-10
+  missed Gen59.java:5-5 <-> Gen60.java:10-10
+  missed Gen63.java:7-7 <-> Gen64.java:10-10
+  missed Gen67.java:3-3 <-> Gen68.java:10-10
+  missed Gen69.java:5-5 <-> Gen70.java:10-10
+  missed Gen71.java:3-3 <-> Gen72.java:10-10
+  missed Gen73.java:7-7 <-> Gen74.java:10-10
+  missed Gen77.java:5-5 <-> Gen78.java:10-10
+  missed Gen79.java:5-5 <-> Gen80.java:10-10
+  missed Gen81.java:5-5 <-> Gen82.java:10-10
+  missed Gen83.java:5-5 <-> Gen84.java:10-10
+  missed Gen85.java:7-7 <-> Gen86.java:10-10
+  missed Gen87.java:5-5 <-> Gen88.java:10-10
+reported pairs not in ground truth: 7
+  extra  Gen52.java:3-5 <-> Gen76.java:5-7
+  extra  Gen52.java:3-5 <-> Gen84.java:7-10
+  extra  Gen76.java:5-7 <-> Gen84.java:7-10
+  extra  Gen23.java:1-3 <-> Gen61.java:1-3
+  extra  Gen11.java:3-5 <-> Gen36.java:7-10
+  extra  Gen23.java:3-3 <-> Gen81.java:7-7
+  extra  Gen39.java:5-7 <-> Gen81.java:5-7
 
 == Duplo ==
-ground truth pairs: 10
+ground truth pairs: 50
 reported pairs:     0
-recall:             0/10 = 0%
-  missed Gen1.java:3-3 <-> Gen2.java:10-10
-  missed Gen3.java:3-3 <-> Gen4.java:10-10
+recall:             0/50 = 0%
+precision:          0/0 = 0%
+  missed Gen1.java:7-7 <-> Gen2.java:10-10
+  missed Gen3.java:5-5 <-> Gen4.java:10-10
   missed Gen5.java:3-3 <-> Gen6.java:10-10
-  missed Gen7.java:3-3 <-> Gen8.java:10-10
-  missed Gen9.java:3-3 <-> Gen10.java:10-10
-  missed Gen11.java:5-5 <-> Gen12.java:10-10
+  missed Gen7.java:5-5 <-> Gen8.java:10-10
+  missed Gen9.java:5-5 <-> Gen10.java:10-10
+  missed Gen11.java:3-3 <-> Gen12.java:10-10
   missed Gen13.java:5-5 <-> Gen14.java:10-10
-  missed Gen15.java:5-5 <-> Gen16.java:10-10
-  missed Gen17.java:5-5 <-> Gen18.java:10-10
+  missed Gen15.java:3-3 <-> Gen16.java:10-10
+  missed Gen17.java:7-7 <-> Gen18.java:10-10
   missed Gen19.java:7-7 <-> Gen20.java:10-10
+  missed Gen21.java:5-5 <-> Gen22.java:10-10
+  missed Gen23.java:5-5 <-> Gen24.java:10-10
+  missed Gen25.java:5-5 <-> Gen26.java:10-10
+  missed Gen27.java:7-7 <-> Gen28.java:10-10
+  missed Gen29.java:3-3 <-> Gen30.java:10-10
+  missed Gen31.java:5-5 <-> Gen32.java:10-10
+  missed Gen33.java:5-5 <-> Gen34.java:10-10
+  missed Gen35.java:7-7 <-> Gen36.java:10-10
+  missed Gen37.java:3-3 <-> Gen38.java:10-10
+  missed Gen39.java:5-5 <-> Gen40.java:10-10
+  missed Gen41.java:3-3 <-> Gen42.java:10-10
+  missed Gen43.java:5-5 <-> Gen44.java:10-10
+  missed Gen45.java:7-7 <-> Gen46.java:10-10
+  missed Gen47.java:7-7 <-> Gen48.java:10-10
+  missed Gen49.java:5-5 <-> Gen50.java:10-10
+  missed Gen51.java:3-3 <-> Gen52.java:10-10
+  missed Gen53.java:3-3 <-> Gen54.java:10-10
+  missed Gen55.java:5-5 <-> Gen56.java:10-10
+  missed Gen57.java:5-5 <-> Gen58.java:10-10
+  missed Gen59.java:5-5 <-> Gen60.java:10-10
+  missed Gen61.java:7-7 <-> Gen62.java:10-10
+  missed Gen63.java:7-7 <-> Gen64.java:10-10
+  missed Gen65.java:7-7 <-> Gen66.java:10-10
+  missed Gen67.java:3-3 <-> Gen68.java:10-10
+  missed Gen69.java:5-5 <-> Gen70.java:10-10
+  missed Gen71.java:3-3 <-> Gen72.java:10-10
+  missed Gen73.java:7-7 <-> Gen74.java:10-10
+  missed Gen75.java:3-3 <-> Gen76.java:10-10
+  missed Gen77.java:5-5 <-> Gen78.java:10-10
+  missed Gen79.java:5-5 <-> Gen80.java:10-10
+  missed Gen81.java:5-5 <-> Gen82.java:10-10
+  missed Gen83.java:5-5 <-> Gen84.java:10-10
+  missed Gen85.java:7-7 <-> Gen86.java:10-10
+  missed Gen87.java:5-5 <-> Gen88.java:10-10
+  missed Gen89.java:3-3 <-> Gen90.java:10-10
+  missed Gen91.java:7-7 <-> Gen92.java:10-10
+  missed Gen93.java:3-3 <-> Gen94.java:10-10
+  missed Gen95.java:3-3 <-> Gen96.java:10-10
+  missed Gen97.java:3-3 <-> Gen98.java:10-10
+  missed Gen99.java:3-3 <-> Gen100.java:10-10
 reported pairs not in ground truth: 0

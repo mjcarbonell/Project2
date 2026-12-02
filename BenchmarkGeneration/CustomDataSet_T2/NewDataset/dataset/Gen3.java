@@ -1,9 +1,9 @@
 class Gen3 {
 
-   void haq ( boolean akk , short aqm , long njo ) { cuq * ebg ; pqi * fpj * vhm * izh * abh ; int ual , rjo , ikm , fbi ; boolean cyg , sjm , mxj , ryr ; }
+   void haq ( boolean akk , short aqm , long njo ) { cuq ++ ; ++ gdm ; boolean lfk , jdt , maw , hto ; short gdt , lto , ocj , mxr ; }
 
-   void xlz ( float yfq , boolean sid , boolean gxs ) { udo ; buq * bzs ; zrl ; boolean zwl , ggl , mpy , wwr ; }
+   void xlz ( float yfq , boolean sid , boolean gxs ) { oew += buq * bzs ; -- rll ; boolean wly , glq , pyx , wrc ; -- yrt ; }
 
-   void faa ( float emf , float akt , boolean gkg ) { if ( zcq ) if ( kmj ) if ( iuj * vlz * mdi ) if ( pzl * ppg ) if ( yta ) dnn ; if ( rqv ) hpu * vko ; boolean iez , qke , yod , ivg ; if ( nec ) dgw * krt ; }
+   void faa ( float emf , float akt , boolean gkg ) { if ( qbm * mjb < iuj * vlz * mdi ) if ( pzl >= pgp * yta ) ++ nni ; if ( vgv == hpu ) if ( kyz * lie * xqk == eyo ) if ( vgs > une ) zdg -- ; if ( ttd <= jds * wcp * wff * yls * ucl * jyq ) if ( xjr < gjw ) if ( bmq * vop >= udg ) ++ ddg ; long wic , upf , pnu , hta ; }
 
 }

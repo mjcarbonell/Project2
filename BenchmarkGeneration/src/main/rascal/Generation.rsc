@@ -98,16 +98,19 @@ list[int] writeGenFile(str name, int methods, getConfig config = genConfig()) {
         if (config.seed >= 0) c.seed = config.seed + k;
         <seed, t> = generate(config = c);
         while (shape(t) in seen) {                    
-            if (c.seed >= 0) c.seed += 1000;           
-            <seed, t> = generate(config = c);
+            if (c.seed >= 0){
+                c.seed += 1000; // add 1000 only when there is a duplicate
+            }           
+            <seed, t> = generate(config = c); // get a new seed and method t 
         }
-        seen += {shape(t)};
-        seeds += [seed];
-        body += "   <unparse(t)>\n\n";
+        seen += {shape(t)}; // mark this method t (specifically it's shape) in seen 
+        seeds += [seed]; // add the used seeds to seeds 
+        str code = replaceAll(replaceAll(unparse(t), "{ ", "{\n"), "; ", ";\n");
+        body += "   <code>\n\n";
     }
-    writeFile(file, "class <name> {\n\n<body>}\n");
-    println("wrote <file> (seeds <seeds>)");
-    return seeds;
+    writeFile(file, "class <name> {\n\n<body>}\n"); // add the class first, then the body of methods. 
+    println("wrote <file> (seeds <seeds>)"); // display filename and seed. 
+    return seeds; // 
 }
 
 // Writes Gen1.java .. Gen<files>.java. In the REPL:
@@ -115,11 +118,13 @@ list[int] writeGenFile(str name, int methods, getConfig config = genConfig()) {
 // small = genConfig(seed = 1, maxDepth = 2);   // tiny methods, ~10 to 15 tokens
 // large = genConfig(seed = 1, maxDepth = 8);   // long mul-chains, nested ifs
 
-void main(int files = 20, int methods = 3, getConfig cfg = genConfig(seed = 42, maxDepth = 10)) {
+void main(int files = 30, int methods = 3, getConfig cfg = genConfig(seed = 42, maxDepth = 10)) {
     seen = {};
     for (i <- [1..files + 1]) {
         getConfig c = cfg;
-        if (cfg.seed >= 0) c.seed = cfg.seed + (i - 1) * methods;
+        if (cfg.seed >= 0){
+            c.seed = cfg.seed + (i - 1) * methods;
+        }
         writeGenFile("Gen<i>", methods, config = c);
     }
 }
@@ -162,7 +167,10 @@ str genChar(list[CharRange] rs) {
   list[tuple[int,int]] ok = [<max(b, 32), min(e, 126)> | range(b, e) <- rs, max(b, 32) <= min(e, 126)];
   if (ok == []) return "a";
   <b, e> = pick(ok);
-  return "<for(_ <- [0..3]) {><stringChar(b + arbInt(e - b + 1))><}>";
+  str s = "<for(_ <- [0..3]) {><stringChar(b + arbInt(e - b + 1))><}>";
+  
+  return s in {"new", "for", "int", "try", "var"} ? s + "x" : s;   //if it is in keywords add an x. if not, return it raw
+
 }
 
 Tree spaceLayout(Symbol s, Grammar g){

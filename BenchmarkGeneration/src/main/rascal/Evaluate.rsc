@@ -3,10 +3,22 @@ module Evaluate
 import IO;
 import List;
 import String;
+import Set;
 
 alias Frag = tuple[str dir, str file, int s, int e];
 alias Pair = tuple[Frag a, Frag b];
 
+// WSL path of BenchmarkGeneration, used by the CCD commands in the mutators. Change it if the repo moves.
+public str wslRoot = "/mnt/j/CloneBenchmarks/BenchmarkGeneration";
+
+// NiCad's output names depend on the config (rename adds "-consistent" or "-blind", the threshold sets the
+// "0.00" suffix), so look the clone pairs XML up instead of assuming it. The "-classes" XML is skipped.
+loc nicadXml(loc run) {
+    list[loc] found = [run + d + f | d <- listEntries(run), startsWith(d, "dataset_"), endsWith(d, "-clones"),
+        f <- listEntries(run + d), /-clones-[0-9]+\.[0-9]+\.xml$/ := f];
+    if (size(found) != 1) throw "Expected one NiCad clone XML in <run>, found <found>. Check the config name.";
+    return found[0];
+}
 
 // NiCad pairs XML -> list of pairs (each <clone> has two <source .../> lines)
 list[Pair] readNicad(loc xml) {
@@ -47,11 +59,30 @@ list[Pair] readCpd(loc xml) {
     return out;
 }
 
-// Tokens per method on lines s..e of a dataset file. Generated code is space-separated, so after
-// dropping the Type-1 comments a token is any whitespace-separated word. Lines with "(" hold a method.
-list[int] methodTokens(loc file, int s, int e) =
-    [size([w | w <- split(" ", replaceAll(l, "/* t1 */", "")), w != ""])
-    | l <- readFileLines(file)[s-1..e], contains(l, "(")];
+// Token counts of the methods that overlap lines s..e of a dataset file. A method runs from its "void" line
+// to the line with its "}" (the grammar has no nested blocks), whether it is on one line or several.
+// Generated code is space-separated, so after dropping the Type-1 comments a token is any word.
+list[int] methodTokens(loc file, int s, int e) {
+    list[str] lines = readFileLines(file);
+    list[int] counts = [];
+    int begin = 0; // first line of the current method, 0 = outside a method
+    int tokens = 0;
+    for (i <- [0..size(lines)]) {
+        str l = replaceAll(lines[i], "/* t1 */", "");
+        if (begin == 0 && contains(l, "void")) {
+            begin = i + 1;
+            tokens = 0;
+        }
+        if (begin > 0) {
+            tokens += size([w | w <- split(" ", l), w != ""]);
+            if (contains(l, "}")) {
+                if (begin <= e && i + 1 >= s) counts += [tokens];
+                begin = 0;
+            }
+        }
+    }
+    return counts;
+}
 
 // Duplo XML -> list of pairs. Each <set> lists 2 or more <block .../> tags (one per location of the
 // duplicated lines), so every combination of its blocks becomes one pair.
@@ -66,6 +97,33 @@ list[Pair] readDuplo(loc xml) {
         out += [<fs[i], fs[j]> | i <- [0..size(fs)], j <- [i+1..size(fs)]];
     }
     return out;
+}
+
+// CloneWorks: cw.clones has lines "fileId,start,end,fileId,start,end" (comments start with #);
+// cw.files maps each fileId to its path.
+list[Pair] readCloneWorks(loc clones, loc fileids) {
+    map[str, str] name = ();
+    for (str l <- readFileLines(fileids), /^<id:[0-9]+>[\t ]+<path:.*>$/ := l) {
+        list[str] parts = split("/", trim(path));
+        name[id] = parts[size(parts)-1];
+    }
+    list[Pair] out = [];
+    for (str l <- readFileLines(clones), !startsWith(l, "#"), list[str] c := split(",", l), size(c) == 6) {
+        out += [<<"dataset", name[c[0]], toInt(c[1]), toInt(c[2])>, <"dataset", name[c[3]], toInt(c[4]), toInt(c[5])>>];
+    }
+    return out;
+}
+
+// Scorpio (TinyPDG) TSV -> list of pairs: "fileA<tab>start<tab>end<tab>fileB<tab>start<tab>end<tab>-<tab>-".
+// It can list the same pair more than once, so duplicates are dropped (a set keeps each pair once).
+list[Pair] readScorpio(loc tsv) {
+    set[Pair] out = {};
+    for (str l <- readFileLines(tsv), list[str] c := split("\t", l), size(c) >= 6) {
+        list[str] pa = split("/", c[0]);
+        list[str] pb = split("/", c[3]);
+        out += {<<"dataset", pa[size(pa)-1], toInt(c[1]), toInt(c[2])>, <"dataset", pb[size(pb)-1], toInt(c[4]), toInt(c[5])>>};
+    }
+    return toList(out);
 }
 
 // functions.csv + clones.csv -> ground-truth pairs
@@ -91,23 +149,24 @@ bool matches(Pair t, Pair r){
 str show(Pair p){ // for printing each pair. 
     return "<p.a.file>:<p.a.s>-<p.a.e> \<-\> <p.b.file>:<p.b.s>-<p.b.e>";
 } 
-// Recall of reported pairs against the ground truth in dataset.
+// Recall and precision of reported pairs against the ground truth in dataset.
 // Prints the report and returns the same text, so main can also save it to results.txt.
 str evaluate(loc dataset, list[Pair] reported) {
-    list[Pair] truth = readTruth(dataset);
-    list[Pair] missed = [t | t <- truth, !any(r <- reported, matches(t, r))]; // False negatives (FN). Under the assumption "anything not injected counts as a non-clone."
-    // Not necessarily false positives: random generated methods can be real clones by accident
-    list[Pair] extra  = [r | r <- reported, !any(t <- truth, matches(t, r))]; // False positives (FP). Injected clones that the CCD did not report.  
-    int hit = size(truth) - size(missed); // True positives (TP) amount. 
-    // Recall. Of the real clones how many were found ? 
+    list[Pair] truth = readTruth(dataset); 
+    list[Pair] missed = [t | t <- truth, !any(r <- reported, matches(t, r))]; // False negatives (FN): injected clones the CCD did not report.
+    list[Pair] extra  = [r | r <- reported, !any(t <- truth, matches(t, r))];     // False positives (FP): reported pairs that match no injected clone, under the assumption
+    int hit = size(truth) - size(missed);           // TP counted over the ground truth (for recall)
+    int tpReported = size(reported) - size(extra);  // TP counted over the reports (for precision)
+    // Recall: of the injected clones, how many were found? Precision: of the reports, how many are injected clones?
     str report = "ground truth pairs: <size(truth)>\n"
                + "reported pairs:     <size(reported)>\n"
-               + "recall:             <hit>/<size(truth)> = <size(truth) == 0 ? 0 : hit * 100 / size(truth)>%\n";
-    for (m <- missed){ // Need to show every false positive (FP) pair. 
+               + "recall:             <hit>/<size(truth)> = <size(truth) == 0 ? 0 : hit * 100 / size(truth)>%\n"
+               + "precision:          <tpReported>/<size(reported)> = <size(reported) == 0 ? 0 : tpReported * 100 / size(reported)>%\n";
+    for (m <- missed){ // every false negative (FN) pair
         report += "  missed <show(m)>\n";
     }
     report += "reported pairs not in ground truth: <size(extra)>\n";
-    for (x <- extra){ // Need to show every false negative (FN) pair. 
+    for (x <- extra){ // every false positive (FP) pair
         report += "  extra  <show(x)>\n";
     } 
     print(report);

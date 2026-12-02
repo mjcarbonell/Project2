@@ -1,11 +1,11 @@
 class Gen14 {
 
-   void wtd ( boolean vlo , char bro , boolean ulb ) { if ( dfb ) if ( fko * jzw ) if ( dlp * jqq * vgo ) if ( qov * chm ) cwt ; if ( asg * wvn * ndk * jku * xxc * snx * ddn ) if ( etu ) awh * ecf ; boolean fci , kty , hmo , lsu ; byte guu , edf , ywq , laf ; }
+   void wtd ( boolean vlo , char bro , boolean ulb ) { if ( wxp * ofv * wec * dlp >= qel * oih * ovn * hmx * tia * poa * mnw ) ++ fdb ; boolean ucg , xcg , nxq , dnp ; if ( ykn * ofc * vdl * fci * kty > hmo ) wcg = flw ; ++ ted ; }
 
-   void fig ( boolean qbw , char tom , long pia ) { boolean cxd , ymn , tev , gsu ; if ( acz ) esb * ghc * ttm ; if ( hcx ) if ( cmo * znn * flp * kfh ) afe * ejn ; if ( cit * zth * dfn * dag * cwm * zlj * qxu * kky * zuo * luj ) if ( zxo * mhu * vra * vnu ) if ( tfa * dfv ) if ( bwk ) if ( fjk ) khy ; }
+   void fig ( boolean qbw , char tom , long pia ) { boolean cxd , ymn , tev , gsu ; if ( czn != esb * ghc * ttm ) if ( hcx != xrs ) wzn *= xfl ; byte bwc , zdj , zlv , nmc ; boolean rox , nvv , gml , mvx ; }
 
-   void uvn ( double kxm , boolean nid , boolean lbu ) { if ( yrh ) if ( cxq ) yov * saa * whn * ebw ; short mzv , cyo , wrr , pbo ; if ( gar * fsl * tcf ) if ( mif * tlm * igp * shf * mbp ) if ( cjn ) if ( wbv ) if ( vay ) dji ; boolean glb , kkq , dak , hye ; }
+   void uvn ( double kxm , boolean nid , boolean lbu ) { if ( kri * bkq * yov * aae * hnk * bwp > ztn ) if ( ljc > jxy ) oop -- ; boolean xga , mfs , ktc , kos ; boolean tlm , cig , dsh , kmb ; if ( nxw * zsi * yjd * ies * tji == lxk * zjd ) hye -- ; }
 
 
-    void   qql (   double rit   , boolean /* t1 */ dtm   , boolean /* t1 */ eby ) {   if   (   jix *   udd )   if /* t1 */ ( /* t1 */ umm   * /* t1 */ tyh /* t1 */ * dsl /* t1 */ *   lxg ) /* t1 */ if /* t1 */ ( kbk )   if (   nxo   )   if   ( /* t1 */ ycw   ) /* t1 */ omj   ; yuv   * dxh /* t1 */ ; lvz /* t1 */ ; /* t1 */ if ( /* t1 */ pma /* t1 */ * mbj * vdp * /* t1 */ qss   ) if   ( ons ) if /* t1 */ ( zln /* t1 */ * /* t1 */ rta /* t1 */ * znl   * ela ) lhh   * /* t1 */ fbx ;   }
+    void   xqe   (   double oml ,   boolean /* t1 */ zwo   ,   boolean   mkq /* t1 */ ) {   if   ( /* t1 */ fge   >= xtw /* t1 */ ) /* t1 */ if /* t1 */ (   dsg   != bjw   *   wqz /* t1 */ *   tze   )   if   ( /* t1 */ mux /* t1 */ * /* t1 */ zmb /* t1 */ <=   rcc /* t1 */ )   if /* t1 */ ( /* t1 */ eqx ==   csk )   if /* t1 */ ( lrz /* t1 */ == /* t1 */ iru   ) /* t1 */ fiu /* t1 */ ++ /* t1 */ ;   --   iyv /* t1 */ ; /* t1 */ qxj ++   ; if /* t1 */ ( /* t1 */ kgp * eem /* t1 */ * /* t1 */ xat   == /* t1 */ mgw   )   if ( uok   ==   abq )   pxg -- /* t1 */ ; /* t1 */ }
 }
