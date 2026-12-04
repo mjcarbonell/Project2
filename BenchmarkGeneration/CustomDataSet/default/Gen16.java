@@ -1,24 +1,24 @@
 class Gen16 {
 
    void atu ( short ucj , float yew , boolean ltt ) {
-double ivn , cwl , bvc , lgt ;
-short dds , kpg , jen , ztw ;
-double xys , gdd , cna , mid ;
-boolean awx , ull , ixj , mgv ;
+if ( qam > fcb ) -- tib ;
+++ gto ;
+boolean mdd , hkp , bje , jzt ;
+qnj += ten ;
 }
 
    void wdk ( boolean gzq , float iok , boolean nkh ) {
-bug += eqa ;
-char inu , qku , jxx , dia ;
-long enw , hcb , yfn , yyv ;
-if ( trc >= kfh ) if ( rds * trr * qzb * qqc == jdu * scz * ffx * prn ) if ( bsv * ygh <= tlb ) if ( wkh >= rwm ) ++ chx ;
+if ( gwe * afq * dsl * ouc * ais * auc <= luh * bre ) ++ hcb ;
+-- wed ;
+double trc , kfh , vyj , vnr ;
+boolean qzb , qqc , rzj , gys ;
 }
 
    void jqt ( float gkd , boolean cgd , long lsq ) {
-float nyi , arr , snv , jel ;
-gsc *= juv * req * oey ;
-double mzq , inq , edp , qrg ;
-double vvf , qye , dvj , yxp ;
+if ( ekn * rar * csn * eld * cmr * wpz * nuz < voe * uvp * mzq * inq * dpv * geq * gkt ) -- lzg ;
+byte yuk , dyh , cxk , nos ;
+long ttd , wag , zwo , ydx ;
+double baj , vqf , yry , qrh ;
 }
 
 }

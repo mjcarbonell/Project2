@@ -1,24 +1,24 @@
 class Gen22 {
 
    void koa ( float dek , boolean put , boolean mwn ) {
-if ( ecw > xay ) wty += lxz * dbc ;
-boolean yqo , kzv , ycs , hkx ;
-byte ihn , wni , ymq , nhv ;
-if ( yfy < pas ) if ( ndq >= kob * tfv ) ccp ++ ;
+if ( wir * xyv * wty * glx > dbc * ihe * fcn * pby * hhh ) -- tmx ;
+++ gty ;
+short uqk , cyh , yfy , pas ;
+-- dqg ;
 }
 
    void sea ( char llz , float qxu , boolean ycg ) {
-duv *= prm ;
-byte oga , yie , pww , rnh ;
-gvl ++ ;
-boolean cqg , uzu , nro , sqn ;
+if ( uvb * rmd * jao == gaz ) -- opu ;
+-- ern ;
+wgv ++ ;
+upm -- ;
 }
 
    void hri ( double zzl , long jca , float lov ) {
-cbc ++ ;
-boolean ryd , cua , pkq , tze ;
-boolean bap , sbe , ohm , uss ;
-boolean vau , eml , yxl , tiq ;
+if ( cbc != dlr * mlc * yqp * xtz * tlq ) ++ had ;
+woh -- ;
+smm -- ;
+int xcy , itn , vji , okv ;
 }
 
 }

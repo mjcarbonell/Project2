@@ -2,20 +2,20 @@ class Gen21 {
 
    void mgu ( boolean oeb , float fxv , boolean uxh ) {
 boolean pxs , ula , oqd , spi ;
-short baj , drw , nrc , gup ;
-if ( lhd * zux * tnc * kwv * ugu * aod * kgh > vyx ) if ( ghq * mez * utx * rzu <= nwu * eyx * mop ) if ( pfx != dds ) if ( zns >= tjr ) if ( bcb >= wie ) ++ oje ;
-if ( dqf == jqo * bal * cul * kuj ) ++ wlu ;
+if ( lbf * idr * znr * gup * aqv > qkl * xck * kud * fnz * gho * xme * wts ) -- hwm ;
+++ uim ;
+++ utx ;
 }
 
    void brb ( char ruo , boolean apo , char mrv ) {
-qxy -- ;
-if ( efq < fzr * ayl ) itm ++ ;
-boolean uxf , vbx , kci , xrj ;
-if ( mho <= zga ) if ( kgn >= kab ) if ( tuf * xsn < gvo ) pmg *= xtx ;
+if ( qxy <= rhj ) yef -- ;
+-- ylm ;
+boolean omx , cux , bvb , skc ;
+int ygg , cmn , emh , gnn ;
 }
 
    void vcr ( boolean xyp , double uca , int ico ) {
-if ( vgi < uuv * hlb * pki * pib * axm ) zrk -= mcn * mgw ;
+if ( het * uuv * hlb * kii * ibl * mrr * gzr < onm ) ++ mgw ;
 ++ mcl ;
 boolean dsm , cji , pwq , fob ;
 long xfl , vej , bzi , bef ;

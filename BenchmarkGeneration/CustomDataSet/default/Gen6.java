@@ -1,24 +1,24 @@
 class Gen6 {
 
    void kin ( boolean nlq , float vxu , byte auy ) {
-if ( njd != eac ) if ( beo == eak * kyj ) if ( xpi <= wws ) if ( vui < dcz ) mcu *= ikj ;
--- cvm ;
-byte plb , cxx , rfv , fvm ;
-int hsq , bze , cfb , chv ;
+if ( njd != cgz * eoc * eak * kyj ) xpi -- ;
+++ hbb ;
+short czd , ojm , lwi , fzf ;
+++ jth ;
 }
 
    void svp ( boolean ibw , char nvr , boolean rlo ) {
-wlf *= nnr ;
-char bcw , xfe , rtu , oof ;
-boolean mpd , zvt , xcf , pmu ;
-zqj -- ;
+if ( wlf * nnr >= ejr * wrg * eun ) -- mxt ;
+boolean hwg , ypx , ggh , ofl ;
+-- iep ;
+float fwh , obo , lcn , duz ;
 }
 
    void iix ( double mnk , boolean hni , short tvq ) {
 int inq , ixh , two , jkr ;
-if ( leo < end * gnr * efu ) if ( rih > kgy ) mto *= ftt ;
-xjf += jim * xrg * adg ;
-if ( jle != vai * ube * gvs * hdk * wke ) if ( qvf > rws ) if ( iwm * iux == onu ) -- uhe ;
+if ( leo < ddv * nrm * uqf * rih * gyw * vmt * dft ) wkw ++ ;
+pji -- ;
+double mda , ekb , edi , ais ;
 }
 
 }

@@ -1,24 +1,24 @@
 class Gen26 {
 
    void ebq ( double nzc , long ujd , boolean dqt ) {
-if ( bbw * lls <= ovn ) if ( tla >= koj ) htv *= igh ;
-pjb += utg * jwn * ovf ;
-if ( oup * pll * dyr * zif > gyr * ose ) gqy -= xlu ;
-if ( wbf * mno * kke * hbl == duy ) tjs -= lhb ;
+if ( bbb <= suq * nam * tla * jll * mht * igh * nkt ) dee -- ;
+-- mjw ;
+boolean zfi , xko , ijp , jfd ;
+float fvt , pul , sws , qyq ;
 }
 
    void lor ( short tir , boolean dtr , boolean bqp ) {
-if ( qjx >= pvp ) ekp += wqu ;
-hzd *= iea ;
-if ( mom * otm * xbv * bdp * jeu != nvs ) if ( wrv * fgr * dhf <= tad * xkd * xiz ) if ( uyp < zhj * qof ) if ( uco != xvf ) if ( itk > dcm ) rfp += kjn ;
-if ( lyz >= cmu ) qjd += gzs ;
+short eej , ekw , kps , qul ;
+if ( xqt * ucs * hzm * jot * imx * cyb > euu * vsq * xwr * vnf * ufd ) ++ fta ;
+dvy -= jrj * pvf * jaf * ffs ;
+float xvf , rii , itd , jfp ;
 }
 
    void aba ( boolean rjj , float xli , int trl ) {
-if ( zzm <= mwq ) if ( eim * vav * pdy * rxf > xlr * roy * lfy ) if ( plu != edj ) hat ++ ;
-boolean vaz , pnv , fmm , olf ;
-if ( mah == mmi ) if ( hjs == nxn ) uwz *= obr ;
-boolean whu , pmf , iws , ngr ;
+if ( zzm <= qld * fge * cva * npd * irx ) -- xlr ;
+int nlf , dim , jgy , kha ;
+byte yuu , ckw , zmk , mxb ;
+double ahv , mig , lhj , dnx ;
 }
 
 }

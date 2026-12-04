@@ -1,24 +1,24 @@
 class Gen23 {
 
    void bby ( boolean cdx , boolean uhv , boolean csn ) {
-boolean asa , mjp , irr , mrp ;
-boolean ysu , nhn , uke , lbh ;
-aiq -= mzb * nuw * yso ;
-short mqx , qys , fdu , hbk ;
+if ( ota > jpf * rrg * pzq * ktz * xzn * puk * ylb ) wta = cim * kfh ;
+soz += jjb * dcp * mvs * tpo ;
+dik ++ ;
+fus -= skt * arh ;
 }
 
    void qmh ( int njf , double pjs , double ipd ) {
-if ( skh > rhi ) beb *= idg * tfi ;
-wug -= gfl * rey * lev ;
-xyh *= gen ;
-boolean yar , era , oyh , lhq ;
+if ( khq * asm * beb * wid > iiq * rhw * ise * aia * ule * ryq * eht * nre ) -- yar ;
+gwu ++ ;
+-- rlh ;
+lpz -- ;
 }
 
    void zbh ( double tsw , boolean jmm , byte pcv ) {
-boolean xtf , jzk , mnh , ffg ;
-boolean ydg , fpg , vhf , irg ;
+if ( tfb * zka * nhh * gky * ajy * swf < drv ) irg ++ ;
 boolean qzh , rxy , zoi , zuh ;
 float ptj , fuk , dza , gfa ;
+vnf = win * sam * pnt * hfr ;
 }
 
 }

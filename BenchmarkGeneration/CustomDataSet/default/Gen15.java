@@ -1,24 +1,24 @@
 class Gen15 {
 
    void qfd ( boolean avi , int itr , boolean vnp ) {
-if ( cqr == zrc ) if ( jgo != pvq ) nfg -= pnm ;
-thk -= aly ;
-boolean opd , uyl , gjk , bah ;
-long wys , ghu , vuo , uwe ;
+short uhk , mel , oym , qot ;
+if ( vxi * ihz == mth ) ytv += tqo * ttu ;
+boolean svs , uhn , wxf , fke ;
+boolean uow , wed , puh , yuz ;
 }
 
    void dsk ( float yfi , char ipj , double bzp ) {
-boolean jdv , sem , zcz , cgg ;
-boolean hrv , qmf , vpq , pcs ;
-if ( urr != nfa ) if ( aeb * vyf * ckl == umf ) iqi += nxo ;
-qwb -= uom ;
+if ( amj != hse * zcz * ggc * pzs ) oaq ++ ;
+float jap , kek , rmu , avf ;
+boolean oyq , huf , cqi , lel ;
+raj ++ ;
 }
 
    void lgn ( int eox , boolean tjf , boolean mdg ) {
-woy *= jrz * izr * exc * rgd ;
-if ( tzp * xpq * geu > iro * ccf * zxc * raa ) if ( sra * pnl > phf ) if ( yed * czg < yrf ) if ( acm < jfn ) epn *= msc ;
-kne -- ;
-boolean kbq , msn , giu , tkf ;
+if ( yfv * jrz * izr * jex != brg ) -- jvt ;
+short ugf , acx , ocy , ccf ;
+-- xlg ;
+float sra , pnl , phf , axi ;
 }
 
 }

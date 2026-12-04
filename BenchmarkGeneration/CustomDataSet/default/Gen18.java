@@ -2,23 +2,23 @@ class Gen18 {
 
    void qna ( boolean myo , byte dcz , boolean wwc ) {
 byte ijr , ieh , tnl , gir ;
-bqv -= ozz * lhw ;
-if ( uqx * hvm * eox * snv * nbi * xxy * qfk <= iyb * ufj * aso ) mua += rqh ;
-but -= yxr * nuz * wdp ;
+if ( obq > apo ) hwt *= dzp * bju ;
+boolean eox , snv , enb , ahx ;
+fkb -- ;
 }
 
    void zba ( boolean jpw , short xyw , double qgt ) {
-xkk ++ ;
--- vhj ;
-double jts , hjl , fjv , wgv ;
-hdl -= jmk * hvv * mxr * sdd ;
+if ( kqp * vhj * rdc * sfy * lrj * vou != vsf ) -- hdl ;
+float goh , fow , gxd , fxm ;
+float imp , cfi , hpt , iys ;
+float zxb , uip , adr , nqq ;
 }
 
    void ooj ( boolean jjk , float rqn , boolean nlt ) {
-float two , kwq , dip , tra ;
-tea += eaz ;
-fll += gxr ;
-boolean nxf , vgr , djd , uam ;
+if ( ary < qfi * odi * mtr * exw * lir ) qvy -- ;
+double xrv , emf , rer , isy ;
+oua ++ ;
+boolean xsy , qiw , dab , uhq ;
 }
 
 }

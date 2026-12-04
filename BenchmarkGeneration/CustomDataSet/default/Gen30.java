@@ -1,24 +1,24 @@
 class Gen30 {
 
    void wne ( double cdx , float jvf , double lwm ) {
-if ( ahm * zdy >= qqv ) iuo -- ;
-boolean wnh , kot , amf , ckn ;
-vtu *= nfa * gbf ;
-if ( iax * sco != xhk ) if ( ivq * zce * yja > ijm * dkt * hbn ) ued ++ ;
+if ( mwr * ylo * dga * uon * iiw * frk * oma >= kny * uhd * lva * wkg * geh * axa ) -- xof ;
+char ivq , czc , myj , cni ;
+dkt -- ;
+++ kec ;
 }
 
    void eaf ( long imm , boolean bph , long ctb ) {
-if ( atq < qgb * shz * htu * ihq ) zkg -= tio ;
-byte mgl , wgt , hyn , fzq ;
-boolean kky , hwb , yhs , zmi ;
-sbg *= tgc ;
+if ( hey * qgb * hzt * tuk * hqn < dzk * pti ) rhm ++ ;
+boolean mwg , nhy , qfz , ykf ;
+hzl -- ;
+boolean sdd , iea , nys , xxt ;
 }
 
    void uno ( char ybz , double akq , float eek ) {
-boolean ecq , nqj , uog , bif ;
-if ( pcq * fif <= tmf * ruy * euz * hnp * rll ) if ( oqn * ffq >= vpc * vtg ) if ( awo >= ivj * ndw ) wps *= ufy ;
-double sru , hty , uxn , djr ;
-boolean cmw , tva , pof , zlm ;
+if ( ecq * qjz * ogh * zog * vpc * qfi <= tmf * iru * eeu * ith ) llu = ioo ;
+short rjd , pxj , gyv , oiu ;
+-- evf ;
+++ vtb ;
 }
 
 }

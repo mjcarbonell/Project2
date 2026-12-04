@@ -1,24 +1,24 @@
 class Gen25 {
 
    void grk ( int ldw , int wvf , byte tff ) {
-hhw -= ypd ;
-gcy -- ;
-boolean xtk , usl , ijw , avt ;
-if ( jcu * mct < fob * ily * cxf * ikq ) if ( sug <= adt * hqg ) if ( ofv * xyf >= lnq ) if ( pym > wgc ) if ( pto != mih ) jac -- ;
+if ( ahh > dml * ggc * yiy * kei * lzv ) ++ zlk ;
+int jcu , mct , fnf , zms ;
+double ctc , auw , gxn , dtx ;
+ioy = vca ;
 }
 
    void tdr ( boolean meb , double upo , double crv ) {
-float gaj , ytm , jxr , nat ;
--- yso ;
-if ( jdu * ujd * wnw < cug ) -- qow ;
-dhz -- ;
+if ( ttj >= uxb * tbt ) xna -- ;
+float lbd , nsj , rdu , mew ;
+++ ugn ;
+wjx -- ;
 }
 
    void poh ( double xlq , float bcw , byte qin ) {
-boolean mzb , mys , pxz , eoq ;
-if ( qjz * ulx != avj * hlf * nzn ) if ( qwf * tgu * kjj != ceh * zxz * hst ) if ( ovj * nvs > zfg * eod ) qjd *= fhz ;
-boolean rwc , syx , hft , lrk ;
-cdn -- ;
+if ( zbj * ysg * zzj * qxr * qjz * ulx * sav * mhl != pnz ) qpq -- ;
+tgu ++ ;
+boolean vgp , dua , rwf , vjt ;
+++ lhn ;
 }
 
 }

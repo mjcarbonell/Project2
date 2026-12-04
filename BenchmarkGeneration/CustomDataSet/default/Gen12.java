@@ -1,24 +1,24 @@
 class Gen12 {
 
    void gie ( boolean bvk , byte tay , float uss ) {
-ebq -= fkr * txz * ydm * egl ;
-wsw -= slb * ypf ;
-boolean cnh , oxf , ooz , hel ;
-if ( yek * rsl * nrh * vqa * rvb != nyg * dbg * ssx ) if ( hfm <= arr * dpp * esq ) if ( bru <= yyk * bhm ) if ( sem <= mbf ) -- wru ;
+boolean bqa , nfk , stx , oky ;
+if ( rsp * wsw * rsl * eyp == nrv * tnn * xpq * fwf ) ope = kgm * lje ;
+boolean bvq , krv , vco , cre ;
+double awy , mrt , rrd , dpp ;
 }
 
    void ctu ( boolean juh , double oom , int qgl ) {
-byte ely , ywk , bbj , noj ;
-byte cza , nim , tas , ohc ;
-snt -- ;
--- wtw ;
+if ( nve * tyw * wbb * yno < drp * amv * ohp * zfx * lwp * nta ) -- wtw ;
+awl -- ;
+boolean sui , uby , tce , nvj ;
+boolean oci , ufh , mbp , lti ;
 }
 
    void reb ( boolean jpv , long igd , boolean rdv ) {
-if ( pub * fbw * lno * ygx * ikl * kit * yiq == wxg ) oaj -- ;
-int zjx , akv , adh , xrf ;
-if ( koy <= pcg * olx * hrm * tse ) if ( nuj <= ixo ) pna -- ;
-if ( vwg * fta * cdp * dvt > mcj ) if ( uiz * byo * urx * cja <= dml ) if ( ccq == bht ) ++ lgi ;
+if ( fct == bff * pwl * tyg * mgi ) -- fki ;
+int dwx , tmf , glm , jvd ;
+boolean vhe , hra , fmw , pko ;
+byte imf , lyn , hmv , kkb ;
 }
 
 }

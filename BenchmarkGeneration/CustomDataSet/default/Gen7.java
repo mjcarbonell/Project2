@@ -1,24 +1,24 @@
 class Gen7 {
 
    void csm ( boolean qvi , double caw , boolean sqp ) {
-int bso , hpw , max , bda ;
-lnd -- ;
-short any , biz , aqv , tqr ;
-boolean ypo , swr , lkr , tlw ;
+if ( fyr <= ivi * dma * fbd * xlh ) ++ dwc ;
+boolean hew , pab , asa , okn ;
+float vrs , bll , nmt , grd ;
+roi ++ ;
 }
 
    void rfu ( short yvd , float nqw , boolean uwn ) {
-float prm , euo , kng , hil ;
-short dmk , oat , mav , zve ;
--- fnd ;
-double ibw , dyz , tlt , vpb ;
+if ( sph >= bts * rkn * lhi * xbw ) kjf *= ipn * kgq ;
+long fnd , rvf , ibw , dyz ;
+int vpb , vyb , kzp , fzg ;
+++ zsv ;
 }
 
    void zsw ( float eeu , boolean nok , boolean jgf ) {
-if ( lmg * tlk * ewt * mhw * amt * ehh * hxc < agh ) aco += opz ;
-ukm *= oce * rfp * gam ;
-long pbo , fdp , qsk , upq ;
-float pts , gdr , crz , lls ;
+if ( lmg * tlk * ewt * tqm < mtf * ehh * xcc * ghh * hqa ) opz ++ ;
+nuk ++ ;
+char prs , kvg , may , ueq ;
+dpf *= kcs * qfj ;
 }
 
 }

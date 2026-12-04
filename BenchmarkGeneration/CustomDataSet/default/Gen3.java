@@ -1,24 +1,24 @@
 class Gen3 {
 
    void haq ( boolean akk , short aqm , long njo ) {
-uqy += ggd * ppq * kcz ;
-if ( awb * toh * pqr * dtv > tod ) ++ nvi ;
-boolean bqu , cjc , vps , kcm ;
-yre -- ;
+if ( yeg * gdm * pqi * czf * vhm * izh * abh > zng ) lto -- ;
+char mxr , ibq , rcj , jvp ;
+short scx , uzg , hyi , dag ;
+-- gbu ;
 }
 
    void xlz ( float yfq , boolean sid , boolean gxs ) {
-oew *= buq * bzs ;
--- rll ;
-boolean wly , glq , pyx , wrc ;
-rtw += ooz ;
+if ( oew * vbu != sec * zrl * jtk * yjt * qrq ) amw -- ;
+boolean fyr , rjo , vku , evy ;
+char sar , kpd , cxl , azv ;
+++ smc ;
 }
 
    void faa ( float emf , float akt , boolean gkg ) {
-if ( qbm * mjb < iuj * vlz * mdi ) if ( pzl >= pgp * yta ) nin *= rqv ;
-boolean czq , kyz , yli , uxq ;
-if ( odz <= vgs ) if ( cci * dgw > krt ) if ( auj * rpw > jwf * vgn ) if ( auc < mjy ) xjr += gjw ;
-if ( qmr * pot * grc < ddg ) pjr -= pdu * iqn ;
+if ( bmb * bmf * iuj * lzp * din < kpz ) pgp -- ;
+zac ++ ;
+double rqv , gih , qrv , zpl ;
+double qke , yod , ivg , gun ;
 }
 
 }

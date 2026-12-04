@@ -1,24 +1,24 @@
 class Gen20 {
 
    void uuu ( boolean juj , double zvs , char vrg ) {
-float uap , yad , mow , rzh ;
-if ( uyi != svs * raz ) if ( gzq != itn ) iyx += cal ;
-if ( fod <= pgt ) if ( xih * aej <= kne ) wvi += adn ;
-char zir , wzg , mlq , ofy ;
+if ( eua * uya * mow * rzh * ztu * fis * khr >= tdy ) sai -- ;
+boolean iyx , cal , hvv , xyy ;
+long ihl , ejj , nex , oww ;
+dnw ++ ;
 }
 
    void qek ( long hia , boolean uhh , boolean dir ) {
-boolean szf , pav , eot , rdt ;
-if ( mvn * sqr * ljh * bzt * uoy >= lic * wiv * grm ) if ( wmq > sth * pzs * qhh ) -- nmb ;
-if ( omx * kii != kft ) if ( zhp > mlh ) rqj ++ ;
-long jse , sbv , bkm , mev ;
+if ( vsz * gpa >= eot * rdt ) twm -- ;
+-- jsq ;
+-- hxi ;
+double oyk , mli , qwi , mgr ;
 }
 
    void drr ( boolean sov , double oay , boolean ubt ) {
-boolean rbn , kvh , bao , din ;
-mzg -- ;
-xsx *= trh ;
-short son , rlb , sxf , ysl ;
+if ( rbn * kvh * aol * nqr * bmz < sjx * aqt * ykq * iso * lbr * xfn * lfl * lcg ) sci ++ ;
+int zum , srx , vbv , nrx ;
+double iju , jgy , eej , mcg ;
+txb = ped * oia * tqw ;
 }
 
 }

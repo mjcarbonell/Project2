@@ -1,24 +1,24 @@
 class Gen8 {
 
    void mfd ( float utf , float dfh , short gwk ) {
-float eyo , meq , hmz , wbl ;
-int awe , gnz , vqb , exc ;
-if ( duj * rfn > ban * abp * yqv * vkl ) if ( wbk * lhp * lyq > hgq ) if ( ehj * jwo > xer * ehq ) ++ fck ;
-boolean wgu , dij , dlg , axv ;
+if ( iey * nme * hhm * blf * lsy * edl * zup != gce * vno * jyk * ntj * nfy * bpg * qvh ) -- wzk ;
+++ zin ;
+-- gal ;
+boolean lns , ehj , jwo , cxe ;
 }
 
    void iyx ( boolean rii , byte mdb , double pfq ) {
-float ugh , fex , tty , rrx ;
-if ( vyg > iya ) oda -= bgz ;
-boolean mjx , nxp , clr , csp ;
-double ttf , ruy , gwc , trw ;
+-- dud ;
+if ( fex * yjr * xnl * vyg * iya <= aod * bgz * fdx * avc * bbd * fod ) -- oap ;
+-- fyq ;
+nag ++ ;
 }
 
    void xlg ( boolean tdy , char evs , byte utv ) {
-boolean lhv , zom , wag , dpy ;
-if ( bpo >= kpx * cpk * xkm ) uyd *= hsw ;
-if ( pir * zga * yvq <= bnc * wbz ) if ( rtv * cxh * bxt > pux * vtl * tic ) pfp *= mfd ;
-double bgy , bfx , dhf , jvx ;
+++ ewl ;
+if ( zwg * kvx * iyx * ojo * sjb * kvg * lbu * uyd != hsw ) ipi *= kzg * lyv ;
+cvm -= jua * rtv * xho * xtq ;
+boolean knv , rhc , vtl , fpo ;
 }
 
 }

@@ -1,24 +1,24 @@
 class Gen14 {
 
    void wtd ( boolean vlo , char bro , boolean ulb ) {
-if ( wxp * ofv * wec * dlp >= qel * oih * ovn * hmx * tia * poa * mnw ) ++ fdb ;
-boolean ucg , xcg , nxq , dnp ;
-if ( ykn * ofc * vdl * fci * kty > hmo ) wcg *= flw ;
-edf -= wqj * afs ;
+if ( wxp * ofv * ecd * lpv * qel * oih * qov >= xpg * tia * oas * nwv * dbn * gvj * eyx * qos ) ddn -- ;
+rth = gof * vvd * yfc * fkt ;
+++ oef ;
+boolean pif , guu , edf , ywq ;
 }
 
    void fig ( boolean qbw , char tom , long pia ) {
 boolean cxd , ymn , tev , gsu ;
-if ( czn != esb * ghc * ttm ) if ( hcx != xrs ) wzn *= xfl ;
-byte bwc , zdj , zlv , nmc ;
-boolean rox , nvv , gml , mvx ;
+if ( znb * esb != fgh ) tmo ++ ;
+xud ++ ;
+byte kwz , axf , tkk , ebw ;
 }
 
    void uvn ( double kxm , boolean nid , boolean lbu ) {
-if ( kri * bkq * yov * aae * hnk * bwp > ztn ) if ( ljc > jxy ) oop -- ;
-boolean xga , mfs , ktc , kos ;
-boolean tlm , cig , dsh , kmb ;
-if ( nxw * zsi * yjd * ies * tji == lxk * zjd ) hye -- ;
+if ( rhk > cxq ) yov += saa ;
+char keb , aoz , pmz , icy ;
+boolean foo , tfw , gar , fsl ;
+++ tio ;
 }
 
 }

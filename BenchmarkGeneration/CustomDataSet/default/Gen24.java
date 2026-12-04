@@ -1,24 +1,24 @@
 class Gen24 {
 
    void ooq ( boolean cij , boolean fcd , byte vgu ) {
-twz ++ ;
-boolean ass , euw , opw , iel ;
-mrx *= frp ;
-float dib , ulg , pye , vxt ;
+if ( wzm * smt * the * rwo >= hsi ) acp *= dxf * kcr ;
+ibs -- ;
+double yep , xte , fqq , cgm ;
+-- ojr ;
 }
 
    void iqa ( boolean ozp , byte ohf , boolean sgh ) {
-if ( vtp * voj * guj * dfv * efx > zoj ) khe -= wos * bth ;
-boolean gmq , hfr , hmw , vww ;
-boolean ook , zys , mhm , yjw ;
--- dct ;
+if ( tpr * ojf * guj * dfv * fxn * ojn > ckh * hrw ) thg = mnk * xeo ;
+boolean wcx , wgy , bpu , khr ;
+mhm ++ ;
+ivb *= tjk * bbu * xao ;
 }
 
    void ybj ( int fuf , boolean jby , float mrd ) {
-boolean xyj , ugo , pah , wme ;
-wwl ++ ;
-float knp , pjx , pnr , rzh ;
-float gxi , zul , wfa , grf ;
+if ( wvx <= gob * ahb * mea * wwl * wmt * npz * jxg ) fur -- ;
+boolean xzf , xiq , ult , faw ;
+double hbz , sim , qha , fjz ;
+boolean kfb , zlc , sai , pne ;
 }
 
 }
