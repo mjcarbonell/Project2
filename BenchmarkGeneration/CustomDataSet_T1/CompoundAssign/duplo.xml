@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<duplo>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen1.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen2.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void cin ( double sed , double atx , boolean fit ) {"/>
+            <line Text="if ( nkc * hxj * azp * ete * ira * ktf != kul ) if ( zmi &lt; mdv * ooa ) if ( xps &gt;= zwj * als ) if ( nxg == kws ) if ( pwa &gt;= adg ) rsf *= eeg ;"/>
+            <line Text="boolean nbv , ktu , qap , hec ;"/>
+            <line Text="byte raz , qod , elt , bgl ;"/>
+            <line Text="float ckk , iow , hws , egx ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen10.java" StartLineNumber="25" EndLineNumber="29"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen9.java" StartLineNumber="3" EndLineNumber="7"/>
+        <lines xml:space="preserve">
+            <line Text="    void   fah ( boolean ote  ,  char   xuq   ,  double hfi   )  {"/>
+            <line Text=" boolean   opr ,   sfo ,  oey  ,  yqa ;"/>
+            <line Text="boolean  jen ,  vyr   , wpf   ,  uot  ;"/>
+            <line Text="boolean  hji ,   mit   ,   xre  , epl  ;"/>
+            <line Text="  if  (  fec  &lt;   aan  ) fnr  *=  cym ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen11.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen12.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void tvw ( boolean zau , double zjh , boolean xep ) {"/>
+            <line Text="boolean jev , avd , zqx , gcv ;"/>
+            <line Text="int hhj , xxa , bhi , vnk ;"/>
+            <line Text="boolean oco , shx , mmb , jhy ;"/>
+            <line Text="boolean pvc , evw , bfg , gbo ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen13.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen14.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void jiw ( char aly , boolean haw , short yhi ) {"/>
+            <line Text="int ggb , ezg , tat , lsj ;"/>
+            <line Text="ume *= bgc ;"/>
+            <line Text="boolean yoz , lwk , gbn , zve ;"/>
+            <line Text="-- asb ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen15.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen16.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void lgn ( int eox , boolean tjf , boolean mdg ) {"/>
+            <line Text="woy *= jrz * izr * exc * rgd ;"/>
+            <line Text="if ( tzp * xpq * geu &gt; iro * ccf * zxc * raa ) if ( sra * pnl &gt; phf ) if ( yed * czg &lt; yrf ) if ( acm &lt; jfn ) epn *= msc ;"/>
+            <line Text="kne -- ;"/>
+            <line Text="boolean kbq , msn , giu , tkf ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen17.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen18.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void bbr ( short abn , int gdh , boolean ygb ) {"/>
+            <line Text="aoz ++ ;"/>
+            <line Text="double wyy , lrn , mrn , wlt ;"/>
+            <line Text="awe += hzj * hrx * fhn ;"/>
+            <line Text="pvs -- ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen19.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen20.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void fjn ( double tah , double cfp , long dwy ) {"/>
+            <line Text="boolean vwl , pjc , zzl , klm ;"/>
+            <line Text="boolean zav , est , ose , hxb ;"/>
+            <line Text="float ggb , xeo , xsk , tdt ;"/>
+            <line Text="if ( apf * gco * jey * oje * zna &gt; pbk * nbs ) if ( bze != nrg ) if ( cbk * atw &gt;= zcc * rdk ) ++ fkz ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen21.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen22.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void vcr ( boolean xyp , double uca , int ico ) {"/>
+            <line Text="if ( vgi &lt; uuv * hlb * pki * pib * axm ) zrk -= mcn * mgw ;"/>
+            <line Text="++ mcl ;"/>
+            <line Text="boolean dsm , cji , pwq , fob ;"/>
+            <line Text="long xfl , vej , bzi , bef ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen23.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen24.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void zbh ( double tsw , boolean jmm , byte pcv ) {"/>
+            <line Text="boolean xtf , jzk , mnh , ffg ;"/>
+            <line Text="boolean ydg , fpg , vhf , irg ;"/>
+            <line Text="boolean qzh , rxy , zoi , zuh ;"/>
+            <line Text="float ptj , fuk , dza , gfa ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen25.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen26.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void poh ( double xlq , float bcw , byte qin ) {"/>
+            <line Text="boolean mzb , mys , pxz , eoq ;"/>
+            <line Text="if ( qjz * ulx != avj * hlf * nzn ) if ( qwf * tgu * kjj != ceh * zxz * hst ) if ( ovj * nvs &gt; zfg * eod ) qjd *= fhz ;"/>
+            <line Text="boolean rwc , syx , hft , lrk ;"/>
+            <line Text="cdn -- ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen27.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen28.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void rmx ( boolean wtd , double dml , float iey ) {"/>
+            <line Text="float nii , dgu , ndw , vnf ;"/>
+            <line Text="++ dlc ;"/>
+            <line Text="char rrn , vkq , dbt , xms ;"/>
+            <line Text="if ( sop &gt;= iqp * xjn * dfz * sgl * hko ) if ( xca != prv * ulw ) if ( ufy * yvc &gt;= rre * bwj ) if ( bff == eoc ) wmq -- ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen29.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen30.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void jav ( boolean anm , boolean cpp , boolean biq ) {"/>
+            <line Text="eav ++ ;"/>
+            <line Text="tog *= uri ;"/>
+            <line Text="-- wku ;"/>
+            <line Text="-- vqz ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen3.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen4.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void faa ( float emf , float akt , boolean gkg ) {"/>
+            <line Text="if ( qbm * mjb &lt; iuj * vlz * mdi ) if ( pzl &gt;= pgp * yta ) nin *= rqv ;"/>
+            <line Text="boolean czq , kyz , yli , uxq ;"/>
+            <line Text="if ( odz &lt;= vgs ) if ( cci * dgw &gt; krt ) if ( auj * rpw &gt; jwf * vgn ) if ( auc &lt; mjy ) xjr += gjw ;"/>
+            <line Text="if ( qmr * pot * grc &lt; ddg ) pjr -= pdu * iqn ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen5.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen6.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void vvg ( boolean lra , float bfb , boolean awy ) {"/>
+            <line Text="if ( dnl &gt;= uuh ) ggn += icx ;"/>
+            <line Text="if ( ayg * oxb &gt;= zpu * fsq * knm * qcg * ebi * rwn ) ynu -= xvs ;"/>
+            <line Text="if ( qlq &gt; uwr ) if ( tmw &lt; chu ) qkp *= sim ;"/>
+            <line Text="if ( zek &lt; pbh ) gws -= zgd * aee ;"/>
+        </lines>
+    </set>
+    <set LineCount="5">
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen7.java" StartLineNumber="17" EndLineNumber="21"/>
+        <block SourceFile="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset/Gen8.java" StartLineNumber="25" EndLineNumber="29"/>
+        <lines xml:space="preserve">
+            <line Text="   void zsw ( float eeu , boolean nok , boolean jgf ) {"/>
+            <line Text="if ( lmg * tlk * ewt * mhw * amt * ehh * hxc &lt; agh ) aco += opz ;"/>
+            <line Text="ukm *= oce * rfp * gam ;"/>
+            <line Text="long pbo , fdp , qsk , upq ;"/>
+            <line Text="float pts , gdr , crz , lls ;"/>
+        </lines>
+    </set>
+</duplo>

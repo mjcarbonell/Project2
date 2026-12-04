@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?><pmd-cpd pmdVersion="7.29.0" timestamp="2026-12-02T14:53:39.128321419+01:00" version="1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd" xmlns="https://pmd-code.org/schema/cpd-report">
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen1.java" totalNumberOfTokens="265"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen10.java" totalNumberOfTokens="282"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen11.java" totalNumberOfTokens="156"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen12.java" totalNumberOfTokens="275"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen13.java" totalNumberOfTokens="325"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen14.java" totalNumberOfTokens="393"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen15.java" totalNumberOfTokens="219"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen16.java" totalNumberOfTokens="232"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen17.java" totalNumberOfTokens="256"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen18.java" totalNumberOfTokens="324"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen19.java" totalNumberOfTokens="224"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen2.java" totalNumberOfTokens="339"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen20.java" totalNumberOfTokens="288"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen21.java" totalNumberOfTokens="218"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen22.java" totalNumberOfTokens="276"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen23.java" totalNumberOfTokens="241"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen24.java" totalNumberOfTokens="394"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen25.java" totalNumberOfTokens="240"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen26.java" totalNumberOfTokens="371"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen27.java" totalNumberOfTokens="206"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen28.java" totalNumberOfTokens="285"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen29.java" totalNumberOfTokens="208"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen3.java" totalNumberOfTokens="329"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen30.java" totalNumberOfTokens="476"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen4.java" totalNumberOfTokens="366"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen5.java" totalNumberOfTokens="294"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen6.java" totalNumberOfTokens="365"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen7.java" totalNumberOfTokens="260"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen8.java" totalNumberOfTokens="328"/>
+    <file path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen9.java" totalNumberOfTokens="216"/>
+    <duplication lines="8" tokens="134">
+        <file begintoken="6125" column="1" endcolumn="2" endline="15" endtoken="6258" line="8" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen3.java"/>
+        <file begintoken="7077" column="1" endcolumn="4" endline="30" endtoken="7210" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen4.java"/>
+        <codefragment><![CDATA[}
+
+   void xlz ( float yfq , boolean sid , boolean gxs ) {
+if ( oew * buq * bzs == rrz ) if ( tkx * jta * rqg != amw * gxl * twp ) if ( tfv == gev * oum ) ard ++ ;
+byte xln , zvq , cfs , pko ;
+if ( bms * kmw * gft * plp == kgk * uue * iut * ifx ) if ( jci != aii * yjk * pcy ) if ( clb == tzt * tjd ) if ( raw != zrt ) bjk *= vug ;
+if ( hdt != agf * fbx * uzr * nzj * srn ) if ( kgv * cep * rjx == rby ) if ( kje == czz ) hqe -- ;
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="118">
+        <file begintoken="5920" column="1" endcolumn="2" endline="24" endtoken="6037" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen29.java"/>
+        <file begintoken="6727" column="1" endcolumn="2" endline="31" endtoken="6844" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen30.java"/>
+        <codefragment><![CDATA[}
+
+   void jav ( boolean anm , boolean cpp , boolean biq ) {
+if ( zdv * sto * uri * tut * ubm == zlt * ieq * tji * nrm * zbb ) if ( tfe == sxa ) if ( eyd * kvx == fxf ) mje ++ ;
+boolean rup , cqc , vmp , mws ;
+float pdj , fgh , vmw , nyc ;
+if ( buw * etz * txq * eqj != igj * inz ) if ( bjv * ehp != dlu * mqu * abx * uyc ) if ( dwt == olo ) if ( vft == znv ) if ( gyv != eca ) qah -- ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="116">
+        <file begintoken="2295" column="1" endcolumn="2" endline="24" endtoken="2410" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen17.java"/>
+        <file begintoken="2620" column="1" endcolumn="2" endline="31" endtoken="2735" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen18.java"/>
+        <codefragment><![CDATA[}
+
+   void bbr ( short abn , int gdh , boolean ygb ) {
+if ( ozd * bwa != yyy ) if ( svm * fyw * xhy * eaz != hzj ) if ( nsz * qnm != pvs ) if ( edr == ted ) if ( log != fps ) cmf ++ ;
+if ( oqa * rui * wkz * nak * jsk != pzu ) if ( wmn != fkn ) if ( njw == jur * gdu ) if ( ozl == ljn ) if ( vvp != ucg ) tfh -- ;
+double eqm , fom , fbb , kam ;
+boolean xqj , xbl , uxy , upa ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="116">
+        <file begintoken="8018" column="1" endcolumn="2" endline="24" endtoken="8133" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen7.java"/>
+        <file begintoken="8347" column="1" endcolumn="2" endline="31" endtoken="8462" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen8.java"/>
+        <codefragment><![CDATA[}
+
+   void zsw ( float eeu , boolean nok , boolean jgf ) {
+if ( lmg * tlk * ewt * mhw * amt * ehh * hxc != agh ) if ( qac != mop ) ++ ufn ;
+if ( oce * fpb * amz * fuu * oni != pfe ) if ( szm != gsg * ppt * rgd ) if ( rzd == soi * xpq ) if ( bys == sae ) if ( gna == tsu ) ++ qra ;
+int bmb , rbv , pxw , jcs ;
+if ( hsd == bpb * zid ) if ( fbc * rut * gfb == rok ) -- mvo ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="114">
+        <file begintoken="5429" column="1" endcolumn="2" endline="24" endtoken="5542" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen27.java"/>
+        <file begintoken="5715" column="1" endcolumn="2" endline="31" endtoken="5828" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen28.java"/>
+        <codefragment><![CDATA[}
+
+   void rmx ( boolean wtd , double dml , float iey ) {
+float nii , dgu , ndw , vnf ;
+if ( ceh * anp * ocf * wyd * aix * ecc != qfr * clv * mox * tnh * lbg ) if ( ybr * pqp * wxf != riy * yzv * hkf * ewp ) ++ vvn ;
+if ( eoc * fwm * xon * mxz * wfm * rbz != nwg * jon * igz * jij * fyj ) if ( rok != jle ) if ( xto == yol * jlf ) -- mei ;
+boolean ufv , imu , luz , iup ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="108">
+        <file begintoken="1199" column="1" endcolumn="2" endline="24" endtoken="1306" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen13.java"/>
+        <file begintoken="1593" column="1" endcolumn="2" endline="31" endtoken="1700" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen14.java"/>
+        <codefragment><![CDATA[}
+
+   void jiw ( char aly , boolean haw , short yhi ) {
+int ggb , ezg , tat , lsj ;
+if ( eey * cgo * zky * jel * mjg == rzv * ymm ) if ( evl * zmw * wmk * wry != uqy ) if ( czq * bjc == urv * rlf ) if ( lyg == zss ) if ( sid != xxb ) kpv -- ;
+if ( zzq == dip * reu * qhv * llo ) if ( cmz == ltq * sha * svp ) -- kue ;
+boolean xnh , kqg , msz , iip ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="100">
+        <file begintoken="165" column="1" endcolumn="2" endline="24" endtoken="264" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen1.java"/>
+        <file begintoken="3201" column="1" endcolumn="2" endline="31" endtoken="3300" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen2.java"/>
+        <codefragment><![CDATA[}
+
+   void cin ( double sed , double atx , boolean fit ) {
+-- inn ;
+if ( xjd * zry * eeg * rag != fbp * pje * iwy * dvh ) if ( ahw * pob * jvw != olc * xgm ) if ( eqc * apc == ddo * rsf ) if ( gqq == glu ) if ( kkt == nqa ) eco -- ;
+if ( mux == qod * elt * bgl * oux * ksh * zqc * yyw ) uih ++ ;
+boolean yic , bzv , rwe , inb ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="96">
+        <file begintoken="452" column="1" endcolumn="2" endline="31" endtoken="547" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen10.java"/>
+        <file begintoken="8584" column="1" endcolumn="2" endline="24" endtoken="8679" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen9.java"/>
+        <codefragment><![CDATA[}
+
+
+    void /* t1 */ owe /* t1 */ (   boolean wlq   ,   int /* t1 */ mzv ,   boolean   oug )   {
+float /* t1 */ gyy   ,   gwm /* t1 */ ,   hyp , /* t1 */ jly /* t1 */ ;
+/* t1 */ if (   mqh * xtq * pqr * gnr *   jzx   * gdu * kza   * iii /* t1 */ ==   vau /* t1 */ * jfe /* t1 */ *   lsd ) --   hwo /* t1 */ ;
+double hcx /* t1 */ ,   oiu   ,   kmw , /* t1 */ fcm /* t1 */ ;
+if /* t1 */ ( /* t1 */ epe   * oqf /* t1 */ * lya   * bpb /* t1 */ * spa * ttv /* t1 */ * ybs /* t1 */ != hut /* t1 */ * /* t1 */ jpk * usr /* t1 */ * wof )   if ( vjp /* t1 */ != /* t1 */ fcb )   if /* t1 */ ( ejx ==   omq ) /* t1 */ ++ tts /* t1 */ ;
+}
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="6" tokens="94">
+        <file begintoken="7216" column="4" endcolumn="2" endline="8" endtoken="7309" line="3" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen5.java"/>
+        <file begintoken="7778" column="5" endcolumn="2" endline="30" endtoken="7871" line="25" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen6.java"/>
+        <codefragment><![CDATA[   void mxh ( boolean dzo , float mav , float xjw ) {
+boolean fkf , cnu , nvn , tbs ;
+if ( cug * fct * zie * nhk == xwr * fjv * txs * ljq * yxk ) if ( flb == gge * ssf * pxo ) if ( oma == xsf ) if ( jkj == gsr ) if ( llb == pwz ) -- zix ;
+boolean bdt , hcf , cgv , fog ;
+if ( oko != def * iwe * ubt * jtx ) lyj ++ ;
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="8" tokens="89">
+        <file begintoken="4801" column="1" endcolumn="2" endline="15" endtoken="4889" line="8" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen25.java"/>
+        <file begintoken="5246" column="1" endcolumn="4" endline="30" endtoken="5334" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen26.java"/>
+        <codefragment><![CDATA[}
+
+   void tdr ( boolean meb , double upo , double crv ) {
+float gaj , ytm , jxr , nat ;
+if ( yso == gud ) if ( urd == ewn * bcu * rkq * cnj ) if ( varx == jaz ) if ( egg == zsl ) if ( hzo == jjl ) pxk ++ ;
+boolean apa , scb , hbe , zmw ;
+if ( bkx != viq ) if ( ycs * bca * gnl * adu == vhq ) obe ++ ;
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="74">
+        <file begintoken="2887" column="1" endcolumn="2" endline="24" endtoken="2960" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen19.java"/>
+        <file begintoken="3516" column="1" endcolumn="2" endline="31" endtoken="3589" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen20.java"/>
+        <codefragment><![CDATA[}
+
+   void fjn ( double tah , double cfp , long dwy ) {
+boolean vwl , pjc , zzl , klm ;
+boolean zav , est , ose , hxb ;
+float ggb , xeo , xsk , tdt ;
+if ( apf * gco * jey * oje * zna != pbk * nbs ) if ( bze == nrg ) if ( cbk * atw == zcc * rdk ) ++ fkz ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="55">
+        <file begintoken="1866" column="1" endcolumn="2" endline="24" endtoken="1920" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen15.java"/>
+        <file begintoken="2099" column="1" endcolumn="2" endline="31" endtoken="2153" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen16.java"/>
+        <codefragment><![CDATA[}
+
+   void lgn ( int eox , boolean tjf , boolean mdg ) {
+-- mwo ;
+float ekt , gsq , syt , nnl ;
+boolean fap , ugf , acx , ocy ;
+if ( mcv != xlg ) if ( ber == akw ) if ( mtv == hfw ) smv += vwl ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="50">
+        <file begintoken="3759" column="1" endcolumn="2" endline="24" endtoken="3808" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen21.java"/>
+        <file begintoken="4036" column="1" endcolumn="2" endline="31" endtoken="4085" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen22.java"/>
+        <codefragment><![CDATA[}
+
+   void vcr ( boolean xyp , double uca , int ico ) {
+vgi ++ ;
+long mly , pas , ixx , lkp ;
+boolean cgz , qon , ktj , cvg ;
+if ( fak * dsm == jil * qyj * ubx * gem ) -- icv ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="10" tokens="48">
+        <file begintoken="4280" column="1" endcolumn="2" endline="24" endtoken="4327" line="15" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen23.java"/>
+        <file begintoken="4675" column="1" endcolumn="2" endline="31" endtoken="4722" line="22" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen24.java"/>
+        <codefragment><![CDATA[}
+
+   void zbh ( double tsw , boolean jmm , byte pcv ) {
+boolean xtf , jzk , mnh , ffg ;
+boolean ydg , fpg , vhf , irg ;
+boolean qzh , rxy , zoi , zuh ;
+float ptj , fuk , dza , gfa ;
+}
+
+}
+]]></codefragment>
+    </duplication>
+    <duplication lines="6" tokens="40">
+        <file begintoken="552" column="4" endcolumn="2" endline="8" endtoken="591" line="3" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen11.java"/>
+        <file begintoken="940" column="5" endcolumn="2" endline="30" endtoken="979" line="25" path="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/EqualityOnly/dataset/Gen12.java"/>
+        <codefragment><![CDATA[   void vtn ( long atb , boolean nsq , char zev ) {
+if ( mgk == uiz ) -- lli ;
+double ves , csv , kyx , dsf ;
+boolean nno , qmz , ego , ate ;
+++ xza ;
+}
+]]></codefragment>
+    </duplication>
+</pmd-cpd>

@@ -1,0 +1,840 @@
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen1.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 = x6;
+    x7 --;
+    boolean x8, x9, x10, x11;
+    -- x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen1.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 = x14;
+    x15 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen1.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen10.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen10.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 = x6;
+    x7 += x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen10.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    x10 -= x11;
+    x12 -= x13;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen10.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    x6 *= x7;
+    boolean x8, x9, x10, x11;
+    x12 += x13;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen11.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 -= x6;
+    boolean x7, x8, x9, x10;
+    -- x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen11.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    x10 --;
+    x11 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen11.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    x6 ++;
+    boolean x7, x8, x9, x10;
+    x11 -= x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen12.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 -= x6;
+    x7 --;
+    boolean x8, x9, x10, x11;
+    x12 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen12.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 --;
+    -- x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen12.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 += x7;
+    boolean x8, x9, x10, x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen12.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 -= x6;
+    boolean x7, x8, x9, x10;
+    -- x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen13.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    x6 --;
+    ++ x7;
+    ++ x8;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen13.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    x10 *= x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen13.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen14.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    x14 -= x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen14.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 --;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen14.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    x6 -= x7;
+    boolean x8, x9, x10, x11;
+    x12 -= x13;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen14.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen15.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen15.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    x14 += x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen15.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    -- x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen16.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    x6 *= x7;
+    boolean x8, x9, x10, x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen16.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+    x17 += x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen16.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen16.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen17.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 += x6;
+    x7 ++;
+    -- x8;
+    boolean x9, x10, x11, x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen17.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    ++ x6;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen17.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 *= x6;
+    x7 ++;
+    boolean x8, x9, x10, x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen18.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+    -- x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen18.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 -= x6;
+    boolean x7, x8, x9, x10;
+    x11 = x12;
+    x13 *= x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen18.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    boolean x6, x7, x8, x9;
+    -- x10;
+    x11 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen18.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    ++ x6;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen19.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 ++;
+    ++ x7;
+    boolean x8, x9, x10, x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen19.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    x10 --;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen19.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 += x6;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+    boolean x15, x16, x17, x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen2.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen2.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    ++ x6;
+    ++ x7;
+    boolean x8, x9, x10, x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen2.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    x10 ++;
+    x11 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen2.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 = x6;
+    x7 --;
+    boolean x8, x9, x10, x11;
+    -- x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen20.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 += x14;
+    ++ x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen20.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 -= x6;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+    boolean x15, x16, x17, x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen20.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    -- x13;
+    x14 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen20.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    x10 --;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen21.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 --;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen21.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen21.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    x6 ++;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen22.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    x10 --;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen22.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen22.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    boolean x10, x11, x12, x13;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen22.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 --;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen23.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    ++ x13;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen23.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    -- x6;
+    boolean x7, x8, x9, x10;
+    x11 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen23.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    x10 -= x11;
+    x12 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen24.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    x10 --;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen24.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    ++ x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen24.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    ++ x6;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen24.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    ++ x13;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen25.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 = x14;
+    boolean x15, x16, x17, x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen25.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    boolean x6, x7, x8, x9;
+    x10 --;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen25.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    boolean x6, x7, x8, x9;
+    x10 --;
+    ++ x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen26.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    -- x6;
+    x7 += x8;
+    x9 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen26.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 --;
+    boolean x10, x11, x12, x13;
+    ++ x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen26.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+    ++ x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen26.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 = x14;
+    boolean x15, x16, x17, x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen27.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 = x10;
+    boolean x11, x12, x13, x14;
+    boolean x15, x16, x17, x18;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen27.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    ++ x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen27.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+    x17 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen28.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    boolean x6, x7, x8, x9;
+    x10 *= x11;
+    x12 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen28.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    -- x6;
+    boolean x7, x8, x9, x10;
+    -- x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen28.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 ++;
+    x7 ++;
+    boolean x8, x9, x10, x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen28.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    ++ x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen29.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    boolean x10, x11, x12, x13;
+    x14 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen29.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    x14 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen29.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen3.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    ++ x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen3.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    boolean x6, x7, x8, x9;
+    x10 --;
+    -- x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen3.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    boolean x13, x14, x15, x16;
+    boolean x17, x18, x19, x20;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen30.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    boolean x6, x7, x8, x9;
+    boolean x10, x11, x12, x13;
+    x14 += x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen30.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    boolean x6, x7, x8, x9;
+    -- x10;
+    x11 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen30.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 ++;
+    -- x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen30.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    boolean x10, x11, x12, x13;
+    x14 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen4.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 ++;
+    x7 --;
+    boolean x8, x9, x10, x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen4.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 ++;
+    boolean x10, x11, x12, x13;
+    -- x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen4.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    x10 ++;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen4.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    boolean x6, x7, x8, x9;
+    x10 --;
+    -- x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen5.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    ++ x9;
+    x10 += x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen5.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    x6 --;
+    boolean x7, x8, x9, x10;
+    x11 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen5.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 = x6;
+    boolean x7, x8, x9, x10;
+    ++ x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen6.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 ++;
+    boolean x6, x7, x8, x9;
+    -- x10;
+    boolean x11, x12, x13, x14;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen6.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    x13 ++;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen6.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    x6 ++;
+    x7 -= x8;
+    x9 -= x10;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen6.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 = x6;
+    boolean x7, x8, x9, x10;
+    ++ x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen7.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    -- x6;
+    x7 -= x8;
+    boolean x9, x10, x11, x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen7.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    boolean x9, x10, x11, x12;
+    -- x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen7.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    x9 ++;
+    x10 -= x11;
+    x12 ++;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen8.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 -= x7;
+    boolean x8, x9, x10, x11;
+    boolean x12, x13, x14, x15;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen8.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    ++ x5;
+    boolean x6, x7, x8, x9;
+    -- x10;
+    -- x11;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen8.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    boolean x5, x6, x7, x8;
+    -- x9;
+    boolean x10, x11, x12, x13;
+    boolean x14, x15, x16, x17;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen8.java" startline="25" endline="30">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    -- x6;
+    x7 -= x8;
+    boolean x9, x10, x11, x12;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen9.java" startline="3" endline="8">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    x5 --;
+    x6 *= x7;
+    boolean x8, x9, x10, x11;
+    x12 += x13;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen9.java" startline="10" endline="15">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    x6 --;
+    ++ x7;
+    x8 --;
+}
+</source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen9.java" startline="17" endline="22">
+void x1 (boolean x2, boolean x3, boolean x4) {
+    -- x5;
+    boolean x6, x7, x8, x9;
+    x10 ++;
+    x11 --;
+}
+</source>

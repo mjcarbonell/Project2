@@ -1,0 +1,73 @@
+genre: FewIfsLongExpr
+NiCad: config t1small
+CPD: minimum tokens 10
+Duplo: min lines 1
+CloneWorks: config type1, similarity 1.0
+Scorpio: minimum size 1 PDG nodes, method coverage 0.5 (patched TinyPDG)
+
+== NiCad ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== CPD ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== Duplo ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             5/15 = 33%
+precision:          5/15 = 33%
+  missed Gen1.java:10-15 <-> Gen2.java:25-30
+  missed Gen3.java:3-8 <-> Gen4.java:25-30
+  missed Gen5.java:3-8 <-> Gen6.java:25-30
+  missed Gen11.java:10-15 <-> Gen12.java:25-30
+  missed Gen15.java:10-15 <-> Gen16.java:25-30
+  missed Gen17.java:3-8 <-> Gen18.java:25-30
+  missed Gen19.java:10-15 <-> Gen20.java:25-30
+  missed Gen21.java:10-15 <-> Gen22.java:25-30
+  missed Gen25.java:10-15 <-> Gen26.java:25-30
+  missed Gen27.java:3-8 <-> Gen28.java:25-30
+reported pairs not in ground truth: 10
+  extra  Gen1.java:17-21 <-> Gen2.java:25-29
+  extra  Gen11.java:17-21 <-> Gen12.java:25-29
+  extra  Gen15.java:17-21 <-> Gen16.java:25-29
+  extra  Gen17.java:17-21 <-> Gen18.java:25-29
+  extra  Gen19.java:17-21 <-> Gen20.java:25-29
+  extra  Gen21.java:17-21 <-> Gen22.java:25-29
+  extra  Gen25.java:17-21 <-> Gen26.java:25-29
+  extra  Gen27.java:17-21 <-> Gen28.java:25-29
+  extra  Gen3.java:17-21 <-> Gen4.java:25-29
+  extra  Gen5.java:17-21 <-> Gen6.java:25-29
+
+== CloneWorks ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== Scorpio ==
+ground truth pairs: 15
+reported pairs:     25
+recall:             14/15 = 93%
+precision:          14/25 = 56%
+  missed Gen19.java:10-15 <-> Gen20.java:25-30
+reported pairs not in ground truth: 11
+  extra  Gen2.java:25-29 <-> Gen22.java:10-13
+  extra  Gen1.java:10-14 <-> Gen22.java:10-13
+  extra  Gen22.java:10-13 <-> Gen28.java:17-21
+  extra  Gen22.java:10-13 <-> Gen8.java:10-14
+  extra  Gen22.java:10-13 <-> Gen9.java:3-7
+  extra  Gen22.java:10-14 <-> Gen27.java:10-14
+  extra  Gen22.java:10-12 <-> Gen5.java:3-6
+  extra  Gen22.java:10-12 <-> Gen6.java:25-28
+  extra  Gen8.java:10-14 <-> Gen9.java:3-7
+  extra  Gen23.java:3-6 <-> Gen27.java:10-13
+  extra  Gen23.java:10-13 <-> Gen8.java:10-14

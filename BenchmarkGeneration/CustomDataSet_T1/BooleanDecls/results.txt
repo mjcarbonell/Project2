@@ -1,0 +1,62 @@
+genre: BooleanDecls
+NiCad: config t1small
+CPD: minimum tokens 10
+Duplo: min lines 1
+CloneWorks: config type1, similarity 1.0
+Scorpio: minimum size 1 PDG nodes, method coverage 0.5 (patched TinyPDG)
+
+== NiCad ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== CPD ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== Duplo ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             8/15 = 53%
+precision:          8/15 = 53%
+  missed Gen5.java:10-15 <-> Gen6.java:25-30
+  missed Gen13.java:3-8 <-> Gen14.java:25-30
+  missed Gen15.java:10-15 <-> Gen16.java:25-30
+  missed Gen19.java:10-15 <-> Gen20.java:25-30
+  missed Gen21.java:10-15 <-> Gen22.java:25-30
+  missed Gen23.java:3-8 <-> Gen24.java:25-30
+  missed Gen25.java:3-8 <-> Gen26.java:25-30
+reported pairs not in ground truth: 7
+  extra  Gen13.java:17-21 <-> Gen14.java:25-29
+  extra  Gen15.java:17-21 <-> Gen16.java:25-29
+  extra  Gen19.java:17-21 <-> Gen20.java:25-29
+  extra  Gen21.java:17-21 <-> Gen22.java:25-29
+  extra  Gen23.java:17-21 <-> Gen24.java:25-29
+  extra  Gen25.java:17-21 <-> Gen26.java:25-29
+  extra  Gen5.java:17-21 <-> Gen6.java:25-29
+
+== CloneWorks ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== Scorpio ==
+ground truth pairs: 15
+reported pairs:     8
+recall:             8/15 = 53%
+precision:          8/8 = 100%
+  missed Gen3.java:17-22 <-> Gen4.java:25-30
+  missed Gen5.java:10-15 <-> Gen6.java:25-30
+  missed Gen13.java:3-8 <-> Gen14.java:25-30
+  missed Gen19.java:10-15 <-> Gen20.java:25-30
+  missed Gen21.java:10-15 <-> Gen22.java:25-30
+  missed Gen23.java:3-8 <-> Gen24.java:25-30
+  missed Gen27.java:17-22 <-> Gen28.java:25-30
+reported pairs not in ground truth: 0

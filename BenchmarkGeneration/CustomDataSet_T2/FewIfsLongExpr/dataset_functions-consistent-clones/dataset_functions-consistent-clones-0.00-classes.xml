@@ -1,0 +1,82 @@
+<clones>
+<systeminfo processor="nicad6" system="dataset" granularity="functions-consistent" threshold="0%" minlines="1" maxlines="2500"/>
+<cloneinfo npcs="105" npairs="15"/>
+<runinfo ncompares="5460" cputime="109225"/>
+<classinfo nclasses="15"/>
+
+<class classid="1" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen1.java" startline="10" endline="15" pcid="2"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen2.java" startline="25" endline="30" pcid="42"></source>
+</class>
+
+<class classid="2" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen10.java" startline="25" endline="30" pcid="7"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen9.java" startline="10" endline="15" pcid="104"></source>
+</class>
+
+<class classid="3" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen11.java" startline="3" endline="8" pcid="8"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen12.java" startline="25" endline="30" pcid="14"></source>
+</class>
+
+<class classid="4" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen13.java" startline="3" endline="8" pcid="15"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen14.java" startline="25" endline="30" pcid="21"></source>
+</class>
+
+<class classid="5" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen15.java" startline="3" endline="8" pcid="22"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen16.java" startline="25" endline="30" pcid="28"></source>
+</class>
+
+<class classid="6" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen17.java" startline="3" endline="8" pcid="29"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen18.java" startline="25" endline="30" pcid="35"></source>
+</class>
+
+<class classid="7" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen19.java" startline="17" endline="22" pcid="38"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen20.java" startline="25" endline="30" pcid="46"></source>
+</class>
+
+<class classid="8" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen21.java" startline="17" endline="22" pcid="49"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen22.java" startline="25" endline="30" pcid="53"></source>
+</class>
+
+<class classid="9" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen23.java" startline="3" endline="8" pcid="54"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen24.java" startline="25" endline="30" pcid="60"></source>
+</class>
+
+<class classid="10" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen25.java" startline="10" endline="15" pcid="62"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen26.java" startline="25" endline="30" pcid="67"></source>
+</class>
+
+<class classid="11" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen27.java" startline="3" endline="8" pcid="68"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen28.java" startline="25" endline="30" pcid="74"></source>
+</class>
+
+<class classid="12" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen29.java" startline="17" endline="22" pcid="77"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen30.java" startline="25" endline="30" pcid="84"></source>
+</class>
+
+<class classid="13" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen3.java" startline="17" endline="22" pcid="80"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen4.java" startline="25" endline="30" pcid="88"></source>
+</class>
+
+<class classid="14" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen5.java" startline="10" endline="15" pcid="90"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen6.java" startline="25" endline="30" pcid="95"></source>
+</class>
+
+<class classid="15" nclones="2" nlines="6" similarity="100">
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen7.java" startline="3" endline="8" pcid="96"></source>
+<source file="/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/FewIfsLongExpr/dataset/Gen8.java" startline="25" endline="30" pcid="102"></source>
+</class>
+
+</clones>

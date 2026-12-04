@@ -1,0 +1,40 @@
+#timestamp=2026-12-02 14:25:17.064
+#system=/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset
+#fileids=/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/cw.files
+#blocks=/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/cw.fragments
+#languages=java
+#granularity=1
+#configuration=./config/type2systematic
+#cfproc[1]=Transform[rename-consistent,]
+#cfproc[2]=Transform[abstract,literal]
+#tokproc[1]=input.termprocessors.Joiner
+0	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen1.java
+1	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen10.java
+2	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen11.java
+3	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen12.java
+4	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen13.java
+5	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen14.java
+6	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen15.java
+7	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen16.java
+8	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen17.java
+9	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen18.java
+10	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen19.java
+11	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen2.java
+12	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen20.java
+13	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen21.java
+14	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen22.java
+15	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen23.java
+16	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen24.java
+17	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen25.java
+18	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen26.java
+19	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen27.java
+20	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen28.java
+21	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen29.java
+22	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen3.java
+23	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen30.java
+24	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen4.java
+25	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen5.java
+26	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen6.java
+27	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen7.java
+28	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen8.java
+29	/mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T2/Shallow/dataset/Gen9.java

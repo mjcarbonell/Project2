@@ -1,0 +1,46 @@
+Wed Dec  2 14:33:21 CET 2026
+./txl/java-extract-functions.x ALL.java >> /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions.xml
+
+Wed Dec  2 14:33:32 CET 2026
+
+Wed Dec  2 14:33:32 CET 2026
+./tools/clonepairs.x /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions.xml 0.00 1 2500 > /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions-clones/dataset_functions-clones-0.00.xml
+Processing /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions.xml with difference threshold 0%, clone size 1 .. 2500 lines
+Reading pcs . done.
+Total 105/6000000 potential clones of 1 lines or more
+Used 525/100000000 total pc lines
+Used 33370/600000000 unique line text chars
+ and 586/12000000 unique lines
+Sorting pcs . done.
+Finding clones  done.
+Total 5460 pc comparisons
+Pruning embedded clone pairs .. done.
+Pruned 0 embedded clone pairs
+Found 15 clone pairs
+Generating XML output . done.
+
+
+real	0m3.339s
+user	0m0.015s
+sys	0m0.048s
+
+Wed Dec  2 14:33:36 CET 2026
+
+Wed Dec  2 14:33:36 CET 2026
+./tools/cloneclasses.x /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions-clones/dataset_functions-clones-0.00.xml > /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions-clones/dataset_functions-clones-0.00-classes.xml
+Processing /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/CompoundAssign/dataset_functions-clones/dataset_functions-clones-0.00.xml
+Reading clone pairs . done.
+Total 15 pairs
+Sorting pairs . done.
+Indexing pairs . done.
+Computing classes . done.
+Clustered clone pairs into 15 classes
+Generating XML output . done.
+
+
+real	0m0.973s
+user	0m0.009s
+sys	0m0.069s
+
+Wed Dec  2 14:33:37 CET 2026
+

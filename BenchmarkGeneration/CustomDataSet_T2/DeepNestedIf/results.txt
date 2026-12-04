@@ -1,0 +1,61 @@
+genre: DeepNestedIf
+Type-2, layout changes: true
+NiCad: config t2small
+CPD: minimum tokens 10, ignore identifiers
+CloneWorks: config type2systematic, similarity 1.0
+Scorpio: minimum size 1 PDG nodes, method coverage 0.5 (patched TinyPDG)
+
+== NiCad ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
+reported pairs not in ground truth: 0
+
+== CPD ==
+ground truth pairs: 50
+reported pairs:     25
+recall:             25/50 = 50%
+precision:          25/25 = 100%
+  missed Gen5.java:17-22 <-> Gen6.java:25-30
+  missed Gen7.java:17-22 <-> Gen8.java:25-30
+  missed Gen19.java:10-15 <-> Gen20.java:25-30
+  missed Gen31.java:17-22 <-> Gen32.java:25-30
+  missed Gen37.java:17-22 <-> Gen38.java:25-30
+  missed Gen41.java:17-22 <-> Gen42.java:25-30
+  missed Gen45.java:3-8 <-> Gen46.java:25-30
+  missed Gen49.java:10-15 <-> Gen50.java:25-30
+  missed Gen51.java:3-8 <-> Gen52.java:25-30
+  missed Gen53.java:10-15 <-> Gen54.java:25-30
+  missed Gen55.java:10-15 <-> Gen56.java:25-30
+  missed Gen57.java:10-15 <-> Gen58.java:25-30
+  missed Gen59.java:10-15 <-> Gen60.java:25-30
+  missed Gen61.java:17-22 <-> Gen62.java:25-30
+  missed Gen63.java:10-15 <-> Gen64.java:25-30
+  missed Gen67.java:17-22 <-> Gen68.java:25-30
+  missed Gen71.java:10-15 <-> Gen72.java:25-30
+  missed Gen73.java:17-22 <-> Gen74.java:25-30
+  missed Gen75.java:10-15 <-> Gen76.java:25-30
+  missed Gen77.java:10-15 <-> Gen78.java:25-30
+  missed Gen81.java:3-8 <-> Gen82.java:25-30
+  missed Gen85.java:3-8 <-> Gen86.java:25-30
+  missed Gen87.java:17-22 <-> Gen88.java:25-30
+  missed Gen91.java:3-8 <-> Gen92.java:25-30
+  missed Gen93.java:10-15 <-> Gen94.java:25-30
+reported pairs not in ground truth: 0
+
+== CloneWorks ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
+reported pairs not in ground truth: 0
+
+== Scorpio ==
+ground truth pairs: 50
+reported pairs:     48
+recall:             48/50 = 96%
+precision:          48/48 = 100%
+  missed Gen53.java:10-15 <-> Gen54.java:25-30
+  missed Gen61.java:17-22 <-> Gen62.java:25-30
+reported pairs not in ground truth: 0

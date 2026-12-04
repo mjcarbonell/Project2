@@ -1,0 +1,105 @@
+genre: DeepNestedIf
+NiCad: config t1small
+CPD: minimum tokens 10
+Duplo: min lines 1
+CloneWorks: config type1, similarity 1.0
+Scorpio: minimum size 1 PDG nodes, method coverage 0.5 (patched TinyPDG)
+
+== NiCad ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
+reported pairs not in ground truth: 0
+
+== CPD ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
+reported pairs not in ground truth: 0
+
+== Duplo ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             20/50 = 40%
+precision:          20/50 = 40%
+  missed Gen3.java:10-15 <-> Gen4.java:25-30
+  missed Gen7.java:10-15 <-> Gen8.java:25-30
+  missed Gen11.java:10-15 <-> Gen12.java:25-30
+  missed Gen17.java:10-15 <-> Gen18.java:25-30
+  missed Gen21.java:10-15 <-> Gen22.java:25-30
+  missed Gen23.java:3-8 <-> Gen24.java:25-30
+  missed Gen25.java:10-15 <-> Gen26.java:25-30
+  missed Gen35.java:10-15 <-> Gen36.java:25-30
+  missed Gen37.java:10-15 <-> Gen38.java:25-30
+  missed Gen39.java:3-8 <-> Gen40.java:25-30
+  missed Gen41.java:3-8 <-> Gen42.java:25-30
+  missed Gen43.java:3-8 <-> Gen44.java:25-30
+  missed Gen45.java:3-8 <-> Gen46.java:25-30
+  missed Gen49.java:3-8 <-> Gen50.java:25-30
+  missed Gen51.java:3-8 <-> Gen52.java:25-30
+  missed Gen55.java:3-8 <-> Gen56.java:25-30
+  missed Gen57.java:10-15 <-> Gen58.java:25-30
+  missed Gen61.java:10-15 <-> Gen62.java:25-30
+  missed Gen63.java:10-15 <-> Gen64.java:25-30
+  missed Gen65.java:3-8 <-> Gen66.java:25-30
+  missed Gen67.java:10-15 <-> Gen68.java:25-30
+  missed Gen69.java:10-15 <-> Gen70.java:25-30
+  missed Gen71.java:3-8 <-> Gen72.java:25-30
+  missed Gen73.java:10-15 <-> Gen74.java:25-30
+  missed Gen75.java:3-8 <-> Gen76.java:25-30
+  missed Gen89.java:3-8 <-> Gen90.java:25-30
+  missed Gen91.java:10-15 <-> Gen92.java:25-30
+  missed Gen93.java:10-15 <-> Gen94.java:25-30
+  missed Gen95.java:10-15 <-> Gen96.java:25-30
+  missed Gen97.java:10-15 <-> Gen98.java:25-30
+reported pairs not in ground truth: 30
+  extra  Gen11.java:17-21 <-> Gen12.java:25-29
+  extra  Gen17.java:17-21 <-> Gen18.java:25-29
+  extra  Gen21.java:17-21 <-> Gen22.java:25-29
+  extra  Gen23.java:17-21 <-> Gen24.java:25-29
+  extra  Gen25.java:17-21 <-> Gen26.java:25-29
+  extra  Gen3.java:17-21 <-> Gen4.java:25-29
+  extra  Gen35.java:17-21 <-> Gen36.java:25-29
+  extra  Gen37.java:17-21 <-> Gen38.java:25-29
+  extra  Gen39.java:17-21 <-> Gen40.java:25-29
+  extra  Gen41.java:17-21 <-> Gen42.java:25-29
+  extra  Gen43.java:17-21 <-> Gen44.java:25-29
+  extra  Gen45.java:17-21 <-> Gen46.java:25-29
+  extra  Gen49.java:17-21 <-> Gen50.java:25-29
+  extra  Gen51.java:17-21 <-> Gen52.java:25-29
+  extra  Gen55.java:17-21 <-> Gen56.java:25-29
+  extra  Gen57.java:17-21 <-> Gen58.java:25-29
+  extra  Gen61.java:17-21 <-> Gen62.java:25-29
+  extra  Gen63.java:17-21 <-> Gen64.java:25-29
+  extra  Gen65.java:17-21 <-> Gen66.java:25-29
+  extra  Gen67.java:17-21 <-> Gen68.java:25-29
+  extra  Gen69.java:17-21 <-> Gen70.java:25-29
+  extra  Gen7.java:17-21 <-> Gen8.java:25-29
+  extra  Gen71.java:17-21 <-> Gen72.java:25-29
+  extra  Gen73.java:17-21 <-> Gen74.java:25-29
+  extra  Gen75.java:17-21 <-> Gen76.java:25-29
+  extra  Gen89.java:17-21 <-> Gen90.java:25-29
+  extra  Gen91.java:17-21 <-> Gen92.java:25-29
+  extra  Gen93.java:17-21 <-> Gen94.java:25-29
+  extra  Gen95.java:17-21 <-> Gen96.java:25-29
+  extra  Gen97.java:17-21 <-> Gen98.java:25-29
+
+== CloneWorks ==
+ground truth pairs: 50
+reported pairs:     50
+recall:             50/50 = 100%
+precision:          50/50 = 100%
+reported pairs not in ground truth: 0
+
+== Scorpio ==
+ground truth pairs: 50
+reported pairs:     46
+recall:             46/50 = 92%
+precision:          46/46 = 100%
+  missed Gen9.java:10-15 <-> Gen10.java:25-30
+  missed Gen19.java:17-22 <-> Gen20.java:25-30
+  missed Gen77.java:17-22 <-> Gen78.java:25-30
+  missed Gen95.java:10-15 <-> Gen96.java:25-30
+reported pairs not in ground truth: 0

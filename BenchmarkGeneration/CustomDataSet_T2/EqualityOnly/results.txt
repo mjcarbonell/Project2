@@ -1,0 +1,42 @@
+genre: EqualityOnly
+Type-2, layout changes: true
+NiCad: config t2small
+CPD: minimum tokens 10, ignore identifiers
+CloneWorks: config type2systematic, similarity 1.0
+Scorpio: minimum size 1 PDG nodes, method coverage 0.5 (patched TinyPDG)
+
+== NiCad ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== CPD ==
+ground truth pairs: 15
+reported pairs:     11
+recall:             11/15 = 73%
+precision:          11/11 = 100%
+  missed Gen5.java:17-22 <-> Gen6.java:25-30
+  missed Gen9.java:17-22 <-> Gen10.java:25-30
+  missed Gen11.java:17-22 <-> Gen12.java:25-30
+  missed Gen27.java:17-22 <-> Gen28.java:25-30
+reported pairs not in ground truth: 0
+
+== CloneWorks ==
+ground truth pairs: 15
+reported pairs:     15
+recall:             15/15 = 100%
+precision:          15/15 = 100%
+reported pairs not in ground truth: 0
+
+== Scorpio ==
+ground truth pairs: 15
+reported pairs:     11
+recall:             11/15 = 73%
+precision:          11/11 = 100%
+  missed Gen11.java:17-22 <-> Gen12.java:25-30
+  missed Gen17.java:3-8 <-> Gen18.java:25-30
+  missed Gen23.java:17-22 <-> Gen24.java:25-30
+  missed Gen29.java:10-15 <-> Gen30.java:25-30
+reported pairs not in ground truth: 0

@@ -1,0 +1,46 @@
+Wed Dec  2 13:55:20 CET 2026
+./txl/java-extract-functions.x ALL.java >> /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions.xml
+
+Wed Dec  2 13:56:06 CET 2026
+
+Wed Dec  2 13:56:07 CET 2026
+./tools/clonepairs.x /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions.xml 0.00 1 2500 > /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions-clones/dataset_functions-clones-0.00.xml
+Processing /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions.xml with difference threshold 0%, clone size 1 .. 2500 lines
+Reading pcs . done.
+Total 350/6000000 potential clones of 1 lines or more
+Used 1750/100000000 total pc lines
+Used 220816/600000000 unique line text chars
+ and 1951/12000000 unique lines
+Sorting pcs . done.
+Finding clones  done.
+Total 61075 pc comparisons
+Pruning embedded clone pairs .. done.
+Pruned 0 embedded clone pairs
+Found 50 clone pairs
+Generating XML output . done.
+
+
+real	0m9.192s
+user	0m0.060s
+sys	0m0.228s
+
+Wed Dec  2 13:56:16 CET 2026
+
+Wed Dec  2 13:56:16 CET 2026
+./tools/cloneclasses.x /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions-clones/dataset_functions-clones-0.00.xml > /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions-clones/dataset_functions-clones-0.00-classes.xml
+Processing /mnt/j/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/DeepNestedIf/dataset_functions-clones/dataset_functions-clones-0.00.xml
+Reading clone pairs . done.
+Total 50 pairs
+Sorting pairs . done.
+Indexing pairs . done.
+Computing classes . done.
+Clustered clone pairs into 50 classes
+Generating XML output . done.
+
+
+real	0m2.394s
+user	0m0.032s
+sys	0m0.100s
+
+Wed Dec  2 13:56:19 CET 2026
+
