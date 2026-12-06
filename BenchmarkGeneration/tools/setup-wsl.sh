@@ -65,5 +65,32 @@ if [ ! -x "$HOME/TinyPDG/build/install/TinyPDG/bin/scorpio" ]; then
 fi
 echo "== Scorpio ready (patched)"
 
+# --- Tamer (commit fc54257 + our portability patch) ------------------------------------------------
+# Upstream reads a hard-coded Windows folder and prints results; the patch takes -Dfiledir, -Doutputpath and
+# -Dtamer.threshold and writes "id1,id2" pairs. Compiled with javac against javaparser 3.24.4 (no Maven needed).
+if [ ! -f "$HOME/Tamer/sourcecode/build/org/example/main.class" ]; then
+    [ -d Tamer ] || git clone -q https://github.com/Tiancheng-htc/Tamer.git
+    (cd Tamer && git checkout -q fc54257 \
+        && (git apply --check "$TOOLS/tamer-portable.patch" 2>/dev/null \
+            && git apply "$TOOLS/tamer-portable.patch" || echo "   patch already applied") \
+        && cd sourcecode && mkdir -p lib build \
+        && curl -sSfL -o lib/javaparser-core-3.24.4.jar \
+            https://repo1.maven.org/maven2/com/github/javaparser/javaparser-core/3.24.4/javaparser-core-3.24.4.jar \
+        && javac -nowarn -d build -cp lib/javaparser-core-3.24.4.jar src/main/java/org/example/*.java)
+fi
+echo "== Tamer ready (patched)"
+
+# --- StoneDetector (commit de8a5eb, unchanged) ------------------------------------------------------
+# Its Gradle 6.3 wrapper needs Java <= 14 to build, so a portable JDK 11 goes into ~/jdk11 (running works on any Java >= 11).
+if [ ! -f "$HOME/StoneDetector/build/libs/StoneDetector.jar" ]; then
+    if [ ! -x "$HOME/jdk11/bin/java" ]; then
+        curl -sSfL -o jdk11.tar.gz https://api.adoptium.net/v3/binary/latest/11/ga/linux/x64/jdk/hotspot/normal/eclipse
+        mkdir -p jdk11 && tar -xzf jdk11.tar.gz -C jdk11 --strip-components=1 && rm jdk11.tar.gz
+    fi
+    [ -d StoneDetector ] || git clone -q https://github.com/StoneDetector/StoneDetector.git
+    (cd StoneDetector && git checkout -q de8a5eb && JAVA_HOME="$HOME/jdk11" ./gradlew -q jar)
+fi
+echo "== StoneDetector ready"
+
 echo
 echo "All detectors installed. Next: set wslRoot in src/main/rascal/Evaluate.rsc (see README)."

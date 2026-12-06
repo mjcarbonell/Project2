@@ -64,24 +64,58 @@ list[Pair] readCpd(loc xml) {
 // Generated code is space-separated, so after dropping the Type-1 comments a token is any word.
 list[int] methodTokens(loc file, int s, int e) {
     list[str] lines = readFileLines(file);
-    list[int] counts = [];
+    return [size([w | i <- [r.s - 1 .. r.e], w <- split(" ", replaceAll(lines[i], "/* t1 */", "")), w != ""])
+           | r <- methodRanges(lines), r.s <= e, r.e >= s];
+}
+
+// Line ranges (1-based, inclusive) of the methods in a dataset file: from the "void" line to the next line with "}".
+list[tuple[int s, int e]] methodRanges(list[str] lines) {
+    list[tuple[int s, int e]] out = [];
     int begin = 0; // first line of the current method, 0 = outside a method
-    int tokens = 0;
     for (i <- [0..size(lines)]) {
-        str l = replaceAll(lines[i], "/* t1 */", "");
-        if (begin == 0 && contains(l, "void")) {
-            begin = i + 1;
-            tokens = 0;
-        }
-        if (begin > 0) {
-            tokens += size([w | w <- split(" ", l), w != ""]);
-            if (contains(l, "}")) {
-                if (begin <= e && i + 1 >= s) counts += [tokens];
-                begin = 0;
-            }
+        if (begin == 0 && contains(lines[i], "void")) begin = i + 1;
+        if (begin > 0 && contains(lines[i], "}")) {
+            out += [<begin, i + 1>];
+            begin = 0;
         }
     }
-    return counts;
+    return out;
+}
+
+// Tamer expects one method per file, named by an integer id. Writes dataset methods to out/<id>.java and
+// idMap (id,file,start,end) so Tamer's id pairs can be mapped back to file and lines.
+void splitMethods(loc dataset, loc out, loc idMap) {
+    if (exists(out)) remove(out, recursive=true);
+    mkDirectory(out);
+    str rows = "";
+    int id = 0;
+    for (str f <- sort([f | f <- listEntries(dataset), endsWith(f, ".java")])) {
+        list[str] lines = readFileLines(dataset + f);
+        for (r <- methodRanges(lines)) {
+            id += 1;
+            writeFile(out + "<id>.java", intercalate("\n", lines[r.s - 1 .. r.e]) + "\n");
+            rows += "<id>,<f>,<r.s>,<r.e>\n";
+        }
+    }
+    writeFile(idMap, rows);
+}
+
+// Tamer (our patch writes "id1,id2" per pair) + the id map from splitMethods -> list of pairs
+list[Pair] readTamer(loc pairs, loc idMap) {
+    map[str, Frag] frag = ();
+    for (str l <- readFileLines(idMap), list[str] c := split(",", l), size(c) == 4) {
+        frag[c[0]] = <"dataset", c[1], toInt(c[2]), toInt(c[3])>;
+    }
+    return [<frag[c[0]], frag[c[1]]> | str l <- readFileLines(pairs), list[str] c := split(",", trim(l)), size(c) == 2];
+}
+
+// StoneDetector: one pair per line, "dir1,file1,start1,end1,dir2,file2,start2,end2". Duplicates dropped.
+list[Pair] readStone(loc txt) {
+    set[Pair] out = {};
+    for (str l <- readFileLines(txt), list[str] c := split(",", trim(l)), size(c) == 8) {
+        out += {<<"dataset", c[1], toInt(c[2]), toInt(c[3])>, <"dataset", c[5], toInt(c[6]), toInt(c[7])>>};
+    }
+    return toList(out);
 }
 
 // Duplo XML -> list of pairs. Each <set> lists 2 or more <block .../> tags (one per location of the
@@ -155,20 +189,26 @@ str evaluate(loc dataset, list[Pair] reported) {
     list[Pair] truth = readTruth(dataset); 
     list[Pair] missed = [t | t <- truth, !any(r <- reported, matches(t, r))]; // False negatives (FN): injected clones the CCD did not report.
     list[Pair] extra  = [r | r <- reported, !any(t <- truth, matches(t, r))];     // False positives (FP): reported pairs that match no injected clone, under the assumption
-    int hit = size(truth) - size(missed);           // TP counted over the ground truth (for recall)
-    int tpReported = size(reported) - size(extra);  // TP counted over the reports (for precision)
-    // Recall: of the injected clones, how many were found? Precision: of the reports, how many are injected clones?
+    
+    int tp = size(truth) - size(missed);   // True positives (TP): injected pairs that were found
+    int fp = size(reported) - tp;          // False positives (FP)
+    int fn = size(missed);                 // False negatives (FN)
+
+    // Recall = TP / (TP + FN): of the injected clones, how many were found?
+    // Precision = TP / (TP + FP): of the reports, how many are injected clones?
     str report = "ground truth pairs: <size(truth)>\n"
                + "reported pairs:     <size(reported)>\n"
-               + "recall:             <hit>/<size(truth)> = <size(truth) == 0 ? 0 : hit * 100 / size(truth)>%\n"
-               + "precision:          <tpReported>/<size(reported)> = <size(reported) == 0 ? 0 : tpReported * 100 / size(reported)>%\n";
-    for (m <- missed){ // every false negative (FN) pair
-        report += "  missed <show(m)>\n";
-    }
-    report += "reported pairs not in ground truth: <size(extra)>\n";
-    for (x <- extra){ // every false positive (FP) pair
-        report += "  extra  <show(x)>\n";
-    } 
+               + "recall:             <tp>/<tp + fn> = <tp + fn == 0 ? 0 : tp * 100 / (tp + fn)>%\n"
+               + "precision:          <tp>/<tp + fp> = <tp + fp == 0 ? 0 : tp * 100 / (tp + fp)>%\n";
+
+    report += "Injected pairs that the CCD did not report. False negatives (FN): <fn>\n";
+    // for (m <- missed){ // every false negative (FN) pair
+    //     report += "  missed <show(m)>\n";
+    // }
+    report += "Reported pairs that are not a new injected clone. False positives (FP): <fp>\n";
+    // for (x <- extra){ // every false positive (FP) pair
+    //     report += "  extra  <show(x)>\n";
+    // } 
     print(report);
     return report;
 }

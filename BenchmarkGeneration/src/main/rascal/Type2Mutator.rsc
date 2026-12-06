@@ -78,7 +78,7 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = true, int scorpioMinNodes = 1, real scorpioCoverage = 0.5, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small") {
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.9, real stoneThreshold = 0.01, int stoneMinLines = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     // Clean previous run with the same name: the whole run folder
@@ -98,8 +98,8 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withL
     println(exec("wsl", args=["bash", "-lc", "cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
     list[Pair] ps = readNicad(nicadXml(run));
     // CPD: --ignore-identifiers, otherwise renamed code counts as different
-    println(exec("wsl", args=["bash", "-lc", "~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
-    list[Pair] cp = readCpd(run + "cpd.xml");
+    // println(exec("wsl", args=["bash", "-lc", "~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
+    // list[Pair] cp = readCpd(run + "cpd.xml");
     // No Duplo here: it matches lines as text and cannot detect renamed identifiers (Type-1 only).
 
     // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type2systematic"
@@ -110,28 +110,47 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withL
 
     // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
     // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
-    println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
-    list[Pair] sc = readScorpio(run + "scorpio.tsv");
+    // println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
+    // list[Pair] sc = readScorpio(run + "scorpio.tsv");
+
+    // [Tamer] TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
+    // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
+    splitMethods(run + "dataset", run + "tamer_input", run + "tamer_ids.csv");
+    println(exec("wsl", args=["bash", "-lc", "cd ~/Tamer/sourcecode && java -Dfiledir=<wsl>/tamer_input -Doutputpath=<wsl>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"]));
+    list[Pair] tm = readTamer(run + "tamer.csv", run + "tamer_ids.csv");
+
+    // [StoneDetector] GRAPH based (Spoon CFG to dominator trees, path comparison). It reads config/ from the working
+    // directory, so each run gets a copy with our settings; MINFUNCTIONSIZE (default 15 lines) is lowered for our short methods.
+    println(exec("wsl", args=["bash", "-lc", "rm -rf <wsl>/stone && mkdir -p <wsl>/stone && cp -r ~/StoneDetector/config <wsl>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <wsl>/stone/config/default.properties && cd <wsl>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<wsl>/dataset --error-file=<wsl>/stone/errors.txt \> <wsl>/stone.txt 2\>/dev/null"]));
+    list[Pair] st = readStone(run + "stone.txt");
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);
-    println("\n== CPD ==");
-    str cpdReport = evaluate(run, cp);
+    // println("\n== CPD ==");
+    // str cpdReport = evaluate(run, cp);
     println("\n== CloneWorks ==");
     str cloneworksReport = evaluate(run, cw);
-    println("\n== Scorpio ==");
-    str scorpioReport = evaluate(run, sc);
+    // println("\n== Scorpio ==");
+    // str scorpioReport = evaluate(run, sc);
+    println("\n== Tamer ==");
+    str tamerReport = evaluate(run, tm);
+    println("\n== StoneDetector ==");
+    str stoneReport = evaluate(run, st);
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
         "genre: <genreName>\n"
         + "Type-2, layout changes: <withLayout>\n"
         + "NiCad: config <nicadConfig>\n"
-        + "CPD: minimum tokens <cpdMinTokens>, ignore identifiers\n"
+        // + "CPD: minimum tokens <cpdMinTokens>, ignore identifiers\n"
         + "CloneWorks: config type2systematic, similarity <cloneworksSimilarity>\n"
-        + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
+        // + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
+        + "Tamer: threshold <tamerThreshold> (one method per file, tools/tamer-portable.patch)\n"
+        + "StoneDetector: threshold <stoneThreshold>, minimum function size <stoneMinLines> lines\n"
         + "\n== NiCad ==\n" + nicadReport
-        + "\n== CPD ==\n" + cpdReport
+        // + "\n== CPD ==\n" + cpdReport
         + "\n== CloneWorks ==\n" + cloneworksReport
-        + "\n== Scorpio ==\n" + scorpioReport);
+        // + "\n== Scorpio ==\n" + scorpioReport
+        + "\n== Tamer ==\n" + tamerReport
+        + "\n== StoneDetector ==\n" + stoneReport);
     println("\nwrote <run + "results.txt">");
 }

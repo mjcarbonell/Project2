@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="582" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff" stroke="#d0d7de"/>
+<text x="12" y="25" font-weight="bold" fill="#24292f">Scorpio (TinyPDG 8f31cb6): tools/scorpio-method-coverage.patch</text>
+<rect x="1" y="35" width="1098" height="18" fill="#f6f8fa"/>
+<text x="12" y="48" fill="#57606a" xml:space="preserve">diff --git a/src/main/java/yoshikihigo/tinypdg/scorpio/CloneDetection.java b/src/main/java/yoshikihigo/tinypdg/scorpio/CloneDetection.java</text>
+<rect x="1" y="53" width="1098" height="18" fill="#f6f8fa"/>
+<text x="12" y="66" fill="#57606a" xml:space="preserve">index ac5ded7..1ebc51b 100644</text>
+<rect x="1" y="71" width="1098" height="18" fill="#f6f8fa"/>
+<text x="12" y="84" fill="#57606a" xml:space="preserve">--- a/src/main/java/yoshikihigo/tinypdg/scorpio/CloneDetection.java</text>
+<rect x="1" y="89" width="1098" height="18" fill="#f6f8fa"/>
+<text x="12" y="102" fill="#57606a" xml:space="preserve">+++ b/src/main/java/yoshikihigo/tinypdg/scorpio/CloneDetection.java</text>
+<rect x="1" y="107" width="1098" height="18" fill="#ddf4ff"/>
+<text x="12" y="120" fill="#0550ae" xml:space="preserve">@@ -35,6 +35,12 @@ public final class CloneDetection {</text>
+<text x="12" y="138" fill="#24292f" xml:space="preserve">     final private SortedMap&lt;PDG, SortedMap&lt;PDGEdge, String&gt;&gt; mapPDGToPDGEdges;</text>
+<text x="12" y="156" fill="#24292f" xml:space="preserve">     final private int SIZE_THRESHOLD;</text>
+<text x="12" y="174" fill="#24292f" xml:space="preserve"> </text>
+<rect x="1" y="179" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="192" fill="#116329" xml:space="preserve">+    // Method-level filter (local change, not in upstream TinyPDG): a clone pair is kept only if it covers at</text>
+<rect x="1" y="197" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="210" fill="#116329" xml:space="preserve">+    // least this fraction of the nodes of the smaller method's PDG. 0 (default) keeps upstream behaviour.</text>
+<rect x="1" y="215" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="228" fill="#116329" xml:space="preserve">+    // Set with: SCORPIO_OPTS=-Dscorpio.methodCoverage=0.7</text>
+<rect x="1" y="233" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="246" fill="#116329" xml:space="preserve">+    static final double METHOD_COVERAGE = Double</text>
+<rect x="1" y="251" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="264" fill="#116329" xml:space="preserve">+            .parseDouble(System.getProperty("scorpio.methodCoverage", "0"));</text>
+<rect x="1" y="269" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="282" fill="#116329" xml:space="preserve">+</text>
+<text x="12" y="300" fill="#24292f" xml:space="preserve">     /** この検出での辺の比較回数。 */</text>
+<text x="12" y="318" fill="#24292f" xml:space="preserve">     final private AtomicLong comparisons = new AtomicLong();</text>
+<text x="12" y="336" fill="#24292f" xml:space="preserve"> </text>
+<rect x="1" y="341" width="1098" height="18" fill="#ddf4ff"/>
+<text x="12" y="354" fill="#0550ae" xml:space="preserve">@@ -199,7 +205,10 @@ public final class CloneDetection {</text>
+<text x="12" y="372" fill="#24292f" xml:space="preserve">                             mappingPDGNodeToPDGNodes, mappingPDGEdgeToPDGEdges,</text>
+<text x="12" y="390" fill="#24292f" xml:space="preserve">                             checkedNodepairs, this.comparisons);</text>
+<text x="12" y="408" fill="#24292f" xml:space="preserve">                     final ClonePairInfo clonepair = slicing.perform();</text>
+<rect x="1" y="413" width="1098" height="18" fill="#ffebe9"/>
+<text x="12" y="426" fill="#82071e" xml:space="preserve">-                    if (this.SIZE_THRESHOLD &lt;= clonepair.size()) {</text>
+<rect x="1" y="431" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="444" fill="#116329" xml:space="preserve">+                    final int smaller = Math.min(pdgA.getAllNodes().size(),</text>
+<rect x="1" y="449" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="462" fill="#116329" xml:space="preserve">+                            pdgB.getAllNodes().size());</text>
+<rect x="1" y="467" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="480" fill="#116329" xml:space="preserve">+                    if (this.SIZE_THRESHOLD &lt;= clonepair.size()</text>
+<rect x="1" y="485" width="1098" height="18" fill="#e6ffec"/>
+<text x="12" y="498" fill="#116329" xml:space="preserve">+                            &amp;&amp; clonepair.size() &gt;= METHOD_COVERAGE * smaller) {</text>
+<text x="12" y="516" fill="#24292f" xml:space="preserve">                         clonepairs.add(clonepair);</text>
+<text x="12" y="534" fill="#24292f" xml:space="preserve">                     }</text>
+<text x="12" y="552" fill="#24292f" xml:space="preserve">                 }</text>
+</svg>

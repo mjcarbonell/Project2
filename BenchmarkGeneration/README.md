@@ -167,46 +167,47 @@ They're located below:
 Below are the sample experiments that we found interesting, but more combinations of configurations can be specified: 
 ```
 // 1. DeepNestedIf: long if chains
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 15, rules = ("if": rule(weight = 6))));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 15, rules = ("if": rule(weight = 6))));
 Type1Mutator::main(genreName = "DeepNestedIf");
-
+Type2Mutator::main(genreName = "DeepNestedIf");
 // 2. Shallow: very small trees
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 3));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 3));
 Type1Mutator::main(genreName = "Shallow");
-
+Type2Mutator::main(genreName = "Shallow");
 // 3. NoDecl: statements only, no local variables
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("BlockStm.LocalVarDecStm": rule(veto = true))));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("BlockStm.LocalVarDecStm": rule(veto = true))));
 Type1Mutator::main(genreName = "NoDecl");
-
+Type2Mutator::main(genreName = "NoDecl");
 // 4. CompoundAssign: only +=, -=, *= among assignments
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("StmExpr.Assign": rule(weight = 6), "assign": rule(veto = true))));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("StmExpr.Assign": rule(weight = 6), "assign": rule(veto = true))));
 Type1Mutator::main(genreName = "CompoundAssign");
-
+Type2Mutator::main(genreName = "CompoundAssign");
 // 5. IncrDecrOrdered: only ++ and --, with ++x before x--
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("StmExpr.Assign": rule(veto = true)),
-    forcedOrder = ["preIncr", "postDecr"]));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("StmExpr.Assign": rule(veto = true)),
+forcedOrder = ["preIncr", "postDecr"]));
 Type1Mutator::main(genreName = "IncrDecrOrdered");
-
+Type2Mutator::main(genreName = "IncrDecrOrdered");
 // 6. EqualityOnly: if conditions use only == and !=
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("if": rule(weight = 4), "lt": rule(veto = true), "gt": rule(veto = true),
-             "ltEq": rule(veto = true), "gtEq": rule(veto = true))));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("if": rule(weight = 4), "lt": rule(veto = true), "gt": rule(veto = true),
+"ltEq": rule(veto = true), "gtEq": rule(veto = true))));
 Type1Mutator::main(genreName = "EqualityOnly");
-
+Type2Mutator::main(genreName = "EqualityOnly");
 // 7. BooleanDecls: many declarations, boolean is the only type
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("PrimType.NumType": rule(veto = true),
-             "BlockStm.LocalVarDecStm": rule(weight = 4))));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("PrimType.NumType": rule(veto = true),
+"BlockStm.LocalVarDecStm": rule(weight = 4))));
 Type1Mutator::main(genreName = "BooleanDecls");
-
+Type2Mutator::main(genreName = "BooleanDecls");
 // 8. FewIfsLongExpr: one if at most, more multiplication
-Generation::main(cfg = genConfig(seed = 42, maxDepth = 10,
-    rules = ("if": rule(maxUses = 1), "mul": rule(weight = 2)),
-    forcedOrder = ["if"]));
+Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
+rules = ("if": rule(maxUses = 1), "mul": rule(weight = 2)),
+forcedOrder = ["if"]));
 Type1Mutator::main(genreName = "FewIfsLongExpr");
+Type2Mutator::main(genreName = "FewIfsLongExpr");
 ```
 ## Experiment log
 

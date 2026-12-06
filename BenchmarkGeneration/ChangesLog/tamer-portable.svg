@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="991" height="816" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff" stroke="#d0d7de"/>
+<text x="12" y="25" font-weight="bold" fill="#24292f">Tamer (fc54257): tools/tamer-portable.patch</text>
+<rect x="1" y="35" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="48" fill="#57606a" xml:space="preserve">diff --git a/sourcecode/src/main/java/org/example/Func.java b/sourcecode/src/main/java/org/example/Func.java</text>
+<rect x="1" y="53" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="66" fill="#57606a" xml:space="preserve">index f7f982871..c1b03c874 100644</text>
+<rect x="1" y="71" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="84" fill="#57606a" xml:space="preserve">--- a/sourcecode/src/main/java/org/example/Func.java</text>
+<rect x="1" y="89" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="102" fill="#57606a" xml:space="preserve">+++ b/sourcecode/src/main/java/org/example/Func.java</text>
+<rect x="1" y="107" width="989" height="18" fill="#ddf4ff"/>
+<text x="12" y="120" fill="#0550ae" xml:space="preserve">@@ -36,7 +36,8 @@ public class Func</text>
+<text x="12" y="138" fill="#24292f" xml:space="preserve">             index = temp_file.indexOf('\\');</text>
+<text x="12" y="156" fill="#24292f" xml:space="preserve">         }</text>
+<text x="12" y="174" fill="#24292f" xml:space="preserve">         int temp_length = temp_file.length();</text>
+<rect x="1" y="179" width="989" height="18" fill="#ffebe9"/>
+<text x="12" y="192" fill="#82071e" xml:space="preserve">-        String a = temp_file.substring(0, temp_length - 5);</text>
+<rect x="1" y="197" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="210" fill="#116329" xml:space="preserve">+        temp_file = new java.io.File(temp_file).getName();</text>
+<rect x="1" y="215" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="228" fill="#116329" xml:space="preserve">+        String a = temp_file.substring(0, temp_file.length() - 5);</text>
+<text x="12" y="246" fill="#24292f" xml:space="preserve">         int id_temp = Integer.parseInt(a);</text>
+<text x="12" y="264" fill="#24292f" xml:space="preserve">         this.funcId = id_temp;</text>
+<text x="12" y="282" fill="#24292f" xml:space="preserve">         Get_AST_DFS(string2char, name_list, cu1);</text>
+<rect x="1" y="287" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="300" fill="#57606a" xml:space="preserve">diff --git a/sourcecode/src/main/java/org/example/main.java b/sourcecode/src/main/java/org/example/main.java</text>
+<rect x="1" y="305" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="318" fill="#57606a" xml:space="preserve">index 484e41e1e..443561570 100644</text>
+<rect x="1" y="323" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="336" fill="#57606a" xml:space="preserve">--- a/sourcecode/src/main/java/org/example/main.java</text>
+<rect x="1" y="341" width="989" height="18" fill="#f6f8fa"/>
+<text x="12" y="354" fill="#57606a" xml:space="preserve">+++ b/sourcecode/src/main/java/org/example/main.java</text>
+<rect x="1" y="359" width="989" height="18" fill="#ddf4ff"/>
+<text x="12" y="372" fill="#0550ae" xml:space="preserve">@@ -22,8 +22,9 @@ public class main</text>
+<text x="12" y="390" fill="#24292f" xml:space="preserve"> </text>
+<text x="12" y="408" fill="#24292f" xml:space="preserve">     public static int partition_number = 1;</text>
+<text x="12" y="426" fill="#24292f" xml:space="preserve">     public static float filter_score = 0.15f;</text>
+<rect x="1" y="431" width="989" height="18" fill="#ffebe9"/>
+<text x="12" y="444" fill="#82071e" xml:space="preserve">-    public static float final_verify_score = 0.65f;</text>
+<rect x="1" y="449" width="989" height="18" fill="#ffebe9"/>
+<text x="12" y="462" fill="#82071e" xml:space="preserve">-    public static String filedir = "D:\\AST\\data\\id2sourcecode\\id2sourcecode";</text>
+<rect x="1" y="467" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="480" fill="#116329" xml:space="preserve">+    public static float final_verify_score = Float.parseFloat(System.getProperty("tamer.threshold", "0.65"));</text>
+<rect x="1" y="485" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="498" fill="#116329" xml:space="preserve">+    public static String filedir = System.getProperty("filedir", ".");</text>
+<rect x="1" y="503" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="516" fill="#116329" xml:space="preserve">+    public static String outputpath = System.getProperty("outputpath", "tamer.csv");</text>
+<text x="12" y="534" fill="#24292f" xml:space="preserve">     public static HashMap&lt;String, Integer&gt; string2char = new HashMap&lt;&gt;();</text>
+<text x="12" y="552" fill="#24292f" xml:space="preserve">     public static HashMap&lt;String, Integer&gt; name_list = new HashMap&lt;&gt;();</text>
+<text x="12" y="570" fill="#24292f" xml:space="preserve"> </text>
+<rect x="1" y="575" width="989" height="18" fill="#ddf4ff"/>
+<text x="12" y="588" fill="#0550ae" xml:space="preserve">@@ -311,7 +312,10 @@ public class main</text>
+<text x="12" y="606" fill="#24292f" xml:space="preserve">                             e.printStackTrace();</text>
+<text x="12" y="624" fill="#24292f" xml:space="preserve">                         }</text>
+<text x="12" y="642" fill="#24292f" xml:space="preserve">                     }</text>
+<rect x="1" y="647" width="989" height="18" fill="#ffebe9"/>
+<text x="12" y="660" fill="#82071e" xml:space="preserve">-                    System.out.println(clonePairs);</text>
+<rect x="1" y="665" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="678" fill="#116329" xml:space="preserve">+                    try (PrintWriter pw = new PrintWriter(new FileWriter(outputpath))) {</text>
+<rect x="1" y="683" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="696" fill="#116329" xml:space="preserve">+                        for (var en : clonePairs.entrySet()) for (var b : en.getValue()) pw.println(en.getKey() + "," + b);</text>
+<rect x="1" y="701" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="714" fill="#116329" xml:space="preserve">+                    }</text>
+<rect x="1" y="719" width="989" height="18" fill="#e6ffec"/>
+<text x="12" y="732" fill="#116329" xml:space="preserve">+                    System.out.println("Tamer: " + func_list.size() + " of " + file_list.size() + " methods parsed");</text>
+<text x="12" y="750" fill="#24292f" xml:space="preserve">                 }</text>
+<text x="12" y="768" fill="#24292f" xml:space="preserve">             }</text>
+<text x="12" y="786" fill="#24292f" xml:space="preserve">         }</text>
+</svg>
