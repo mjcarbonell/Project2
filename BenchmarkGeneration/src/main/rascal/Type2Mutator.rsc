@@ -78,7 +78,7 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.9, real stoneThreshold = 0.01, int stoneMinLines = 1) {
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     // Clean previous run with the same name: the whole run folder

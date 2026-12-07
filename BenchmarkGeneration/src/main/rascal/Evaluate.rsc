@@ -202,13 +202,13 @@ str evaluate(loc dataset, list[Pair] reported) {
                + "precision:          <tp>/<tp + fp> = <tp + fp == 0 ? 0 : tp * 100 / (tp + fp)>%\n";
 
     report += "Injected pairs that the CCD did not report. False negatives (FN): <fn>\n";
-    // for (m <- missed){ // every false negative (FN) pair
-    //     report += "  missed <show(m)>\n";
-    // }
+    for (m <- missed){ // every false negative (FN) pair
+        report += "  missed <show(m)>\n";
+    }
     report += "Reported pairs that are not a new injected clone. False positives (FP): <fp>\n";
-    // for (x <- extra){ // every false positive (FP) pair
-    //     report += "  extra  <show(x)>\n";
-    // } 
+    for (x <- extra){ // every false positive (FP) pair
+        report += "  extra  <show(x)>\n";
+    } 
     print(report);
     return report;
 }

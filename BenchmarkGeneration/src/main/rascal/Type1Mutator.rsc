@@ -44,7 +44,7 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>)");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small", real tamerThreshold = 0.9, real stoneThreshold = 0.01, int stoneMinLines = 1) { // CPD reports duplicated runs of at least this many tokens
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1) { // CPD reports duplicated runs of at least this many tokens
     loc src = |cwd:///CustomDataSet/default/|; // https://www.rascal-mpl.org/docs/Rascal/Locations/
     loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";
     str wsl = wslRoot + "/CustomDataSet_T1/<genreName>";
