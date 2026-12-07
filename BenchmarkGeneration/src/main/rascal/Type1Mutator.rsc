@@ -80,38 +80,38 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpi
         nextId += 1;
     }
     // NiCad in WSL (Type-1 config with minsize=1); it writes dataset_functions* next to dataset/
-    println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
+    println(sh("cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"));
     list[Pair] ps = readNicad(nicadXml(run));
 
     // PMD CPD in WSL (token based, skips whitespace and comments); duplications land in <run>/cpd.xml
     // --no-fail-on-violation: CPD exits non-zero when it finds clones; stderr is dropped so exec can't hang
-    // println(exec("wsl", args=["bash", "-lc","~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
+    // println(sh("~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"));
     // list[Pair] cp = readCpd(run + "cpd.xml");
 
     // Duplo in WSL (line based; ignores whitespace and comments inside a line). It reads a list of files,
     // which ls writes first. -ml 1: a single duplicated line counts, since every generated method is one line
-    // println(exec("wsl", args=["bash", "-lc", "ls <wsl>/dataset/*.java \> <wsl>/duplo_files.txt && ~/duplo/duplo -ml <duploMinLines> -xml <wsl>/duplo_files.txt <wsl>/duplo.xml \>/dev/null 2\>&1"]));
+    // println(sh("ls <wsl>/dataset/*.java \> <wsl>/duplo_files.txt && ~/duplo/duplo -ml <duploMinLines> -xml <wsl>/duplo_files.txt <wsl>/duplo.xml \>/dev/null 2\>&1"));
     // list[Pair] dp = readDuplo(run + "duplo.xml");
 
     // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;
     // cwdetect reports pairs at 100% similarity. -mil 1: one-line methods count. Must run from its install dir.
-    println(exec("wsl", args=["bash", "-lc", "cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type1 -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"]));
+    println(sh("cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type1 -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"));
     list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
 
     // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
     // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
-    // println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
+    // println(sh("SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"));
     // list[Pair] sc = readScorpio(run + "scorpio.tsv");
 
     // [Tamer] TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
     // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
     splitMethods(run + "dataset", run + "tamer_input", run + "tamer_ids.csv");
-    println(exec("wsl", args=["bash", "-lc", "cd ~/Tamer/sourcecode && java -Dfiledir=<wsl>/tamer_input -Doutputpath=<wsl>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"]));
+    println(sh("cd ~/Tamer/sourcecode && java -Dfiledir=<wsl>/tamer_input -Doutputpath=<wsl>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"));
     list[Pair] tm = readTamer(run + "tamer.csv", run + "tamer_ids.csv");
 
     // [StoneDetector] GRAPH based (Spoon CFG to dominator trees, path comparison). It reads config/ from the working
     // directory, so each run gets a copy with our settings; MINFUNCTIONSIZE (default 15 lines) is lowered for our short methods.
-    println(exec("wsl", args=["bash", "-lc", "rm -rf <wsl>/stone && mkdir -p <wsl>/stone && cp -r ~/StoneDetector/config <wsl>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <wsl>/stone/config/default.properties && cd <wsl>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<wsl>/dataset --error-file=<wsl>/stone/errors.txt \> <wsl>/stone.txt 2\>/dev/null"]));
+    println(sh("rm -rf <wsl>/stone && mkdir -p <wsl>/stone && cp -r ~/StoneDetector/config <wsl>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <wsl>/stone/config/default.properties && cd <wsl>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<wsl>/dataset --error-file=<wsl>/stone/errors.txt \> <wsl>/stone.txt 2\>/dev/null"));
     list[Pair] st = readStone(run + "stone.txt");
 
     println("\n== NiCad ==");
