@@ -48,7 +48,37 @@ flowchart TD
 | CloneWorks | git `4e9f55b` | https://github.com/jeffsvajlenko/CloneWorks |
 | TinyPDG (Scorpio) | git `8f31cb6` + `tools/scorpio-method-coverage.patch` | https://github.com/YoshikiHigo/TinyPDG |
 
-## Setup
+## Docker
+
+The image contains Rascal, Java and the detectors (NiCad, CloneWorks, Tamer, StoneDetector, and PMD/Duplo/Scorpio),
+built by the same `tools/setup-wsl.sh`. It runs on Linux, macOS and Windows; no WSL setup or `wslRoot` edit is needed.
+
+1. **Get TXL and NiCad.** txl.ca has no direct download links, so download them by hand from https://www.txl.ca/ and put
+   them in `tools/vendor/` (git-ignored):
+   - FreeTXL for Linux 64-bit (any `*txl*.tar.gz` file name; it must contain `bin/` and `lib/`)
+   - `NiCad-6.2.tar.gz`
+2. **Build** (about 10 minutes the first time):
+   ```bash
+   docker build -t ggmib .
+   ```
+3. **Run** from this folder; results are written to the mounted folder (`CustomDataSet_T1/`, `CustomDataSet_T2/`):
+   ```bash
+   # Rascal REPL: paste the lines from "Running Experiments"
+   docker run --rm -it -v "$PWD:/work" ggmib
+   # or one module with command-line options (Windows PowerShell: use ${PWD})
+   docker run --rm -v "$PWD:/work" ggmib Type1Mutator --genreName Shallow --injections 1
+   ```
+   `Generation::main(cfg = genConfig(...))` takes a Rascal value, so genres are generated from the REPL.
+   Give Docker at least 6 GB of memory (StoneDetector uses 3 GB).
+
+**VS Code Dev Containers.** With the Dev Containers extension, open this folder and choose *Reopen in Container*.
+`.devcontainer/devcontainer.json` builds the same image, opens the project at `/work` and installs the Rascal
+extension; start a Rascal terminal and run the experiments as below. Step 1 (tools/vendor) is still needed.
+
+**Sharing.** Share the repository (with the Dockerfile), not a built image: Tamer has no licence, and NiCad and TXL are
+distributed by txl.ca, so each user downloads and builds them from their sources.
+
+## Setup (without Docker: Windows + WSL)
 
 1. **Install TXL** in WSL: download FreeTXL for Linux 64-bit from https://www.txl.ca/, unpack it and run its `InstallTxl` script. Check with `txl -V`.
 2. **Download NiCad 6.2** from https://www.txl.ca/ and put `NiCad-6.2.tar.gz` in your WSL home folder.
