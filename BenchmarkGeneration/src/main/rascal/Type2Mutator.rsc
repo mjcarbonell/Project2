@@ -52,12 +52,15 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
 }
 
 // One injection = one Type-2 reference pair. out is the run folder (CustomDataSet_T2/<genreName>/)
-void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout) {
-    Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A. 
+// earlier: ids of the mutants of this original already injected into b (injections > 1); the new mutant is a clone of each
+void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout, list[int] earlier = []) {
+    Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
     MethodDec m = findMethod(cuA, name);
-    // names already used in file B: the mutant must not collide with them
-    // 
-    set[str] taken = {"<i>" | /Id i := parse(#start[CompilationUnit], src + b, allowAmbiguity=true)};
+    loc dst = out + "dataset/";
+    // b already holds earlier mutants when injections > 1, so read the copy in dst, not the clean one in src
+    loc bIn = exists(dst + b) ? dst + b : src + b;
+    // names already used in file B (including earlier mutants): the mutant must not collide with them
+    set[str] taken = {"<i>" | /Id i := parse(#start[CompilationUnit], bIn, allowAmbiguity=true)};
     <mutated, ren> = renameIds(m, taken); // 
     if (withLayout) {
         mutated = visit (mutated) {
@@ -67,18 +70,19 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     str mutant = unparse(mutated);
     int s1 = m.src.begin.line;
     int e1 = m.src.end.line;
-    tuple[str text, int s, int e] r = injectBeforeLastBrace(readFile(src + b), mutant);
-    loc dst = out + "dataset/";
+    tuple[str text, int s, int e] r = injectBeforeLastBrace(readFile(bIn), mutant);
     writeFile(dst + a, readFile(src + a));
     writeFile(dst + b, r.text);
-    appendToFile(out + "functions.csv", "<a>,default,<s1>,<e1>,<idA>,0,custom,0,FALSE\n");
+    if (earlier == []) appendToFile(out + "functions.csv", "<a>,default,<s1>,<e1>,<idA>,0,custom,0,FALSE\n"); // the original is registered once
     appendToFile(out + "functions.csv", "<b>,default,<r.s>,<r.e>,<idB>,0,custom,0,FALSE\n");
     // syntactic type 2; similarity is 1.0 after Type-2 normalisation (identifiers and layout normalised)
     appendToFile(out + "clones.csv", "<idA>,<idB>,0,original-mutant,2,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n");
+    // mutants of the same original are also Type-2 clones of each other (consistently renamed differently)
+    for (int mid <- earlier) appendToFile(out + "clones.csv", "<mid>,<idB>,0,mutant-mutant,2,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n");
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1) {
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     // Clean previous run with the same name: the whole run folder
@@ -88,10 +92,20 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withL
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
     int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
+    // injections > 1: the same original is mutated again and each mutant goes into the even file
+    int nextId = 1;
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
         str fileB = "Gen<2*i>.java";
-        injectT2(src, run, fileA, pickMethodAtRandom(src + fileA), fileB, 2*i - 1, 2*i, withLayout);
+        str methodA = pickMethodAtRandom(src + fileA);
+        int idA = nextId;
+        list[int] mutants = [];
+        for (_ <- [0..injections]) {
+            nextId += 1;
+            injectT2(src, run, fileA, methodA, fileB, idA, nextId, withLayout, earlier = mutants);
+            mutants += [nextId];
+        }
+        nextId += 1;
     }
     str wsl = wslRoot + "/CustomDataSet_T2/<genreName>";
     // NiCad Type-2 config with consistent renaming and minsize=1 (t2small)
@@ -139,6 +153,7 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withL
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
         "genre: <genreName>\n"
+        + "injections per original: <injections>\n"
         + "Type-2, layout changes: <withLayout>\n"
         + "NiCad: config <nicadConfig>\n"
         // + "CPD: minimum tokens <cpdMinTokens>, ignore identifiers\n"

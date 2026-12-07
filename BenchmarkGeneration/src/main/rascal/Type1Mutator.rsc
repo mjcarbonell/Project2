@@ -13,7 +13,8 @@ import lang::java::\syntax::Java15;
 
 
 // One injection = one reference pair. out is the run folder (CustomDataSet_T1/<genreName>/)
-void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
+// earlier: ids of the mutants of this original already injected into b (injections > 1); the new mutant is a clone of each
+void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[int] earlier = []) {
     Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A. Parse Tree https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-parse
     MethodDec m = findMethod(cuA, name); // Checks every node. returns the node with the given name 
     // println(prettyTree(m, \layout=true, literals=true));  // "in between the Symbols that define a syntax non-terminal the locally defined layout non-terminal will be interleaved." https://www.rascal-mpl.org/docs/Rascal/Declarations/SyntaxDefinition/
@@ -24,9 +25,11 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     str mutant = unparse(mutated); // Unparse https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-unparse
     int s1 = m.src.begin.line; // src  https://www.rascal-mpl.org/docs/Library/ParseTree/
     int e1 = m.src.end.line; // Start and end line https://www.rascal-mpl.org/docs/Rascal/Locations/
-    tuple[str text, int s, int e] r = injectBeforeLastBrace(readFile(src + b), mutant); // Reading a file https://www.rascal-mpl.org/docs/Library/IO/#IO-readFile
     // Java files go in their own subfolder: NiCad writes its output next to the folder it scans
     loc dst = out + "dataset/";
+    // b already holds earlier mutants when injections > 1, so read the copy in dst, not the clean one in src
+    loc bIn = exists(dst + b) ? dst + b : src + b;
+    tuple[str text, int s, int e] r = injectBeforeLastBrace(readFile(bIn), mutant); // Reading a file https://www.rascal-mpl.org/docs/Library/IO/#IO-readFile
     writeFile(dst + a, readFile(src + a));
     writeFile(dst + b, r.text);
 
@@ -34,8 +37,10 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     // Only the columns BigCloneEval reads by default are filled; sizes, tokens and judges are 0
     // (they are only read with filters like -mil, -mit, -mij).
     // functions.csv: NAME,TYPE,STARTLINE,ENDLINE,ID,NORMALIZED_SIZE,PROJECT,TOKENS,INTERNAL
-    appendToFile(out + "functions.csv","<a>,default,<s1>,<e1>,<idA>,0,custom,0,FALSE\n");
+    if (earlier == []) appendToFile(out + "functions.csv","<a>,default,<s1>,<e1>,<idA>,0,custom,0,FALSE\n"); // the original is registered once
     appendToFile(out + "functions.csv","<b>,default,<r.s>,<r.e>,<idB>,0,custom,0,FALSE\n");
+    // mutants of the same original are also clones of each other
+    for (int m <- earlier) appendToFile(out + "clones.csv","<m>,<idB>,0,mutant-mutant,1,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n");
     
     // By definition similarity line and similarity token are equal to 1. After normalising layout and comments, and a Type-1 mutation only changes layout and comments.
     // So the original and the mutant are 100% similar on both measures. FunctionalityID is always zero.  
@@ -44,7 +49,7 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>)");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1) { // CPD reports duplicated runs of at least this many tokens
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) { // CPD reports duplicated runs of at least this many tokens
     loc src = |cwd:///CustomDataSet/default/|; // https://www.rascal-mpl.org/docs/Rascal/Locations/
     loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";
     str wsl = wslRoot + "/CustomDataSet_T1/<genreName>";
@@ -59,11 +64,20 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpi
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
     int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
+    // injections > 1: the same original is mutated again and each mutant goes into the even file
+    int nextId = 1;
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
         str fileB = "Gen<2*i>.java";
         str methodA = pickMethodAtRandom(src + fileA);
-        injectT1(src, run, fileA, methodA, fileB, 2*i - 1, 2*i);
+        int idA = nextId;
+        list[int] mutants = [];
+        for (_ <- [0..injections]) {
+            nextId += 1;
+            injectT1(src, run, fileA, methodA, fileB, idA, nextId, earlier = mutants);
+            mutants += [nextId];
+        }
+        nextId += 1;
     }
     // NiCad in WSL (Type-1 config with minsize=1); it writes dataset_functions* next to dataset/
     println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
@@ -118,6 +132,7 @@ void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpi
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
         "genre: <genreName>\n"
+        + "injections per original: <injections>\n"
         + "NiCad: config <nicadConfig>\n"
         // + "CPD: minimum tokens <cpdMinTokens>\n"
         // + "Duplo: min lines 1\n"
