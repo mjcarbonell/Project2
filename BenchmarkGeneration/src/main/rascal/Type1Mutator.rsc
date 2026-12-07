@@ -7,64 +7,14 @@ import util::Math;
 import vis::Text;
 import util::ShellExec;
 import Evaluate;
+import Mutate;
 import lang::java::\syntax::Java15;
 
 
 
-// Layout node: an appl whose production defines layout. https://www.rascal-mpl.org/docs/Rascal/Expressions/Values/Boolean/Match/
-// pattern matching https://www.rascal-mpl.org/docs/Rascal/Expressions/Values/Boolean/Match/
-bool isLayout(Tree t) = appl(prod(\layouts(_), _, _), _) := t; // isLayout https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
-
-// Replace a layout node with a random choice; appl(rule, chars) builds the new node.
-Tree mutateLayout(Tree t) {
-    str old = "<t>";
-    if (old == "") return t; // keep empty gaps, so ++ isn't split into + +
-    list[str] choices = [old + "  ", old + "/* t1 */ ", old]; // widen, add comment, keep; never removes a line break
-    // Creating a replacement node. t.prod is the rule we want, namely LAYOUTLIST. 
-    // chars gives us something like [32, 47, 42, 32, 116, 49, 32, 42, 47, 32]
-    // grabbing each integer representation and making a list  [char(32), char(47), char(42), …] for the tree node 
-    return appl(t.prod, [char(c) | c <- chars(choices[arbInt(size(choices))])]);  // https://www.rascal-mpl.org/docs/Library/ParseTree/
-}
-
-// Method name = the Id that is a direct child of the header
-str methodName(MethodDec m) {
-    for (/MethodDecHead h := m) {
-        for (Tree t <- h.args){
-            if (Id i := t){
-                return "<i>"; // going through the header's children i.e. methodDecHead: (Anno | MethodMod)* TypeParams? ResultType Id "(" {FormalParam ","}* ")" Throws? 
-            }
-        }
-    }
-    return "";
-}
-
-MethodDec findMethod(Tree cu, str name) {
-    for (/MethodDec m := cu){ 
-        // Descendant pattern on a tree with a condition. For every method declaration within the tree, if it matches the name  
-        if (methodName(m) == name){ // https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/
-            return m;
-        }
-    } 
-    throw "method <name> not found";
-}
-
-// findAll https://www.rascal-mpl.org/docs/Library/String/#String-findAll
-int countLines(str s){
-    return size(findAll(s, "\n")); // size https://www.rascal-mpl.org/docs/Library/List/#List-size
-} 
-// Insert mutant before the class's last "}" (other ranges stay valid); return text, start, end line.
-tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) {
-    int cut = findLast(b, "}"); // Find the index of the last closing bracket. For 85.java this is 6090. https://www.rascal-mpl.org/docs/Library/String/#String-findLast
-    str before = substring(b, 0, cut); // gets everything between indices 0 and 6090 https://www.rascal-mpl.org/docs/Library/String/#String-substring
-    str after = substring(b, cut); // gets everything between 6090 and last index of the file. 
-    int s = countLines(before) + 2; // we want a newline before and after the mutant.  "\n" + mutant + "\n"
-    int e = s + countLines(mutant); // In special cases s and e will be equal. This is if the mutant itself has no line breaks e.g. void /* t1 */ iys ( char   qtc /* t1 */ ,   char /* t1 */ gij , /* t1 */ short   yel ) {   int   lbc /* t1 */ ; }
-    return <before + "\n    " + mutant + "\n" + after, s, e>;
-}
-
-// One injection = one reference pair. out is the run folder (CustomDataSet_T1/<runName>/)
+// One injection = one reference pair. out is the run folder (CustomDataSet_T1/<genreName>/)
 void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
-    Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Parse Tree https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-parse
+    Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A. Parse Tree https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-parse
     MethodDec m = findMethod(cuA, name); // Checks every node. returns the node with the given name 
     // println(prettyTree(m, \layout=true, literals=true));  // "in between the Symbols that define a syntax non-terminal the locally defined layout non-terminal will be interleaved." https://www.rascal-mpl.org/docs/Rascal/Declarations/SyntaxDefinition/
     Tree mutated = visit (m) {
@@ -93,23 +43,11 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB) {
     appendToFile(out + "clones.csv","<idA>,<idB>,0,original-mutant,1,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n"); // only record id of fragments, functionality (classID), Type, Syntactic Type, Sim line, Sim token, 
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>)");
 }
-// Pick a random .java file from the folder
-str pickFileAtRandom(loc dir) {
-    // endsWith https://www.rascal-mpl.org/docs/Library/String/#String-endsWith
-    list[str] files = [f | f <- listEntries(dir), endsWith(f, ".java")]; // listEntries https://www.rascal-mpl.org/docs/Library/IO/#IO-listEntries
-    return files[arbInt(size(files))];
-}
 
-// Pick a random method name from a file
-str pickMethodAtRandom(loc file) {
-    // descendant pattern https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/ where we specify a node by type 
-    list[str] names = [methodName(m) | /MethodDec m := parse(#start[CompilationUnit], file, allowAmbiguity=true)]; 
-    return names[arbInt(size(names))];
-}
-
-void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports duplicated runs of at least this many tokens
+void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, int duploMinLines = 1, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1) { // CPD reports duplicated runs of at least this many tokens
     loc src = |cwd:///CustomDataSet/default/|; // https://www.rascal-mpl.org/docs/Rascal/Locations/
-    loc run = |cwd:///CustomDataSet_T1/| + "<runName>/";
+    loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";
+    str wsl = wslRoot + "/CustomDataSet_T1/<genreName>";
     // Clean previous run with the same name: the whole run folder
     if (exists(run)) remove(run, recursive=true);
     if (exists(|cwd:///nicad_pairs.csv|)){
@@ -120,7 +58,7 @@ void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports du
     writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO,FUNCTIONALITY_ID,TYPE,SYNTACTIC_TYPE,SIMILARITY_LINE,SIMILARITY_TOKEN,MIN_SIZE,MAX_SIZE,MIN_PRETTY_SIZE,MAX_PRETTY_SIZE,MIN_JUDGES,MIN_CONFIDENCE,MIN_TOKENS,MAX_TOKENS,INTERNAL\n");
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
-    int files = 20;
+    int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
         str fileB = "Gen<2*i>.java";
@@ -128,26 +66,71 @@ void main(str runName = "NewDataset", int cpdMinTokens = 10) { // CPD reports du
         injectT1(src, run, fileA, methodA, fileB, 2*i - 1, 2*i);
     }
     // NiCad in WSL (Type-1 config with minsize=1); it writes dataset_functions* next to dataset/
-    println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/dataset t1small"]));
-    list[Pair] ps = readNicad(run + "dataset_functions-clones/dataset_functions-clones-0.00.xml");
+    println(exec("wsl", args=["bash", "-lc","cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"]));
+    list[Pair] ps = readNicad(nicadXml(run));
 
     // PMD CPD in WSL (token based, skips whitespace and comments); duplications land in <run>/cpd.xml
     // --no-fail-on-violation: CPD exits non-zero when it finds clones; stderr is dropped so exec can't hang
-    println(exec("wsl", args=["bash", "-lc","~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/dataset 
-    --format xml --no-fail-on-violation \> /mnt/e/CloneBenchmarks/BenchmarkGeneration/CustomDataSet_T1/<runName>/cpd.xml 2\>/dev/null"]));
-    list[Pair] cp = readCpd(run + "cpd.xml");
+    // println(exec("wsl", args=["bash", "-lc","~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"]));
+    // list[Pair] cp = readCpd(run + "cpd.xml");
+
+    // Duplo in WSL (line based; ignores whitespace and comments inside a line). It reads a list of files,
+    // which ls writes first. -ml 1: a single duplicated line counts, since every generated method is one line
+    // println(exec("wsl", args=["bash", "-lc", "ls <wsl>/dataset/*.java \> <wsl>/duplo_files.txt && ~/duplo/duplo -ml <duploMinLines> -xml <wsl>/duplo_files.txt <wsl>/duplo.xml \>/dev/null 2\>&1"]));
+    // list[Pair] dp = readDuplo(run + "duplo.xml");
+
+    // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;
+    // cwdetect reports pairs at 100% similarity. -mil 1: one-line methods count. Must run from its install dir.
+    println(exec("wsl", args=["bash", "-lc", "cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type1 -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"]));
+    list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
+
+    // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
+    // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
+    // println(exec("wsl", args=["bash", "-lc", "SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"]));
+    // list[Pair] sc = readScorpio(run + "scorpio.tsv");
+
+    // [Tamer] TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
+    // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
+    splitMethods(run + "dataset", run + "tamer_input", run + "tamer_ids.csv");
+    println(exec("wsl", args=["bash", "-lc", "cd ~/Tamer/sourcecode && java -Dfiledir=<wsl>/tamer_input -Doutputpath=<wsl>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"]));
+    list[Pair] tm = readTamer(run + "tamer.csv", run + "tamer_ids.csv");
+
+    // [StoneDetector] GRAPH based (Spoon CFG to dominator trees, path comparison). It reads config/ from the working
+    // directory, so each run gets a copy with our settings; MINFUNCTIONSIZE (default 15 lines) is lowered for our short methods.
+    println(exec("wsl", args=["bash", "-lc", "rm -rf <wsl>/stone && mkdir -p <wsl>/stone && cp -r ~/StoneDetector/config <wsl>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <wsl>/stone/config/default.properties && cd <wsl>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<wsl>/dataset --error-file=<wsl>/stone/errors.txt \> <wsl>/stone.txt 2\>/dev/null"]));
+    list[Pair] st = readStone(run + "stone.txt");
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);
-    println("\n== CPD ==");
-    str cpdReport = evaluate(run, cp);
+    // println("\n== CPD ==");
+    // str cpdReport = evaluate(run, cp);
+    // println("\n== Duplo ==");
+    // str duploReport = evaluate(run, dp);
+    println("\n== CloneWorks ==");
+    str cloneworksReport = evaluate(run, cw);
+    // println("\n== Scorpio ==");
+    // str scorpioReport = evaluate(run, sc);
+    println("\n== Tamer ==");
+    str tamerReport = evaluate(run, tm);
+    println("\n== StoneDetector ==");
+    str stoneReport = evaluate(run, st);
 
     // Same report, saved next to clones.csv so each run folder documents itself
     writeFile(run + "results.txt",
-        "run: <runName>\n"
-        + "NiCad: type-1 config (t1small, minsize=1)\n"
-        + "CPD: minimum tokens <cpdMinTokens>\n"
+        "genre: <genreName>\n"
+        + "NiCad: config <nicadConfig>\n"
+        // + "CPD: minimum tokens <cpdMinTokens>\n"
+        // + "Duplo: min lines 1\n"
+        + "CloneWorks: config type1, similarity <cloneworksSimilarity>\n"
+        // + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
+        + "Tamer: threshold <tamerThreshold> (one method per file, tools/tamer-portable.patch)\n"
+        + "StoneDetector: threshold <stoneThreshold>, minimum function size <stoneMinLines> lines\n"
         + "\n== NiCad ==\n" + nicadReport
-        + "\n== CPD ==\n" + cpdReport);
+        // + "\n== CPD ==\n" + cpdReport
+        // + "\n== Duplo ==\n" + duploReport
+        + "\n== CloneWorks ==\n" + cloneworksReport
+        // + "\n== Scorpio ==\n" + scorpioReport
+        + "\n== Tamer ==\n" + tamerReport
+        + "\n== StoneDetector ==\n" + stoneReport);
     println("\nwrote <run + "results.txt">");
 }

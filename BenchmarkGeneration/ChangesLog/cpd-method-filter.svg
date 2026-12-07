@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="975" height="222" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff" stroke="#d0d7de"/>
+<text x="12" y="25" font-weight="bold" fill="#24292f">PMD CPD 7.29.0: method-level filter in Evaluate.rsc (lines 50-57)</text>
+<rect x="1" y="35" width="973" height="18" fill="#f6f8fa"/>
+<text x="12" y="48" fill="#57606a" xml:space="preserve">--- src/main/rascal/Evaluate.rsc (readCpd, our post-processing of CPD output; CPD itself is unchanged)</text>
+<rect x="1" y="53" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="66" fill="#116329" xml:space="preserve">+        // Method-level filter: keep the duplication only if, in every file, it covers at least 70% of</text>
+<rect x="1" y="71" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="84" fill="#116329" xml:space="preserve">+        // the smallest method on its lines. Short shared runs inside methods, e.g. "( boolean ID , boolean ID ...",</text>
+<rect x="1" y="89" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="102" fill="#116329" xml:space="preserve">+        // are dropped instead of counted as false positives.</text>
+<rect x="1" y="107" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="120" fill="#116329" xml:space="preserve">+        int dupTokens = /tokens="&lt;n:[0-9]+&gt;"/ := dup ? toInt(n) : 0;</text>
+<rect x="1" y="125" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="138" fill="#116329" xml:space="preserve">+        loc ds = xml.parent + "dataset";</text>
+<rect x="1" y="143" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="156" fill="#116329" xml:space="preserve">+        if (all(f &lt;- fs, list[int] ms := methodTokens(ds + f.file, f.s, f.e), ms != [], dupTokens * 10 &gt;= 7 * min(ms))) {</text>
+<rect x="1" y="161" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="174" fill="#116329" xml:space="preserve">+            out += [&lt;fs[i], fs[j]&gt; | i &lt;- [0..size(fs)], j &lt;- [i+1..size(fs)]];</text>
+<rect x="1" y="179" width="973" height="18" fill="#e6ffec"/>
+<text x="12" y="192" fill="#116329" xml:space="preserve">+        }</text>
+</svg>
