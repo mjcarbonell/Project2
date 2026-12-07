@@ -34,7 +34,8 @@ str freshName(set[str] taken) {
         }
     }
 }
-// Consistent renaming: every occurrence of the same identifier gets the same new name
+
+// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
 tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     map[str, str] ren = (); // A dictionary of old identifiers and their new identifiers that are guranteed to be unique in file b and not in keywords. 
     Tree t = visit (m) { // go through the methodDeclation the original file A method. 
@@ -51,11 +52,10 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     return <t, ren>;
 }
 
-// One injection = one Type-2 reference pair. out is the run folder (CustomDataSet_T2/<genreName>/)
-// earlier: ids of the mutants of this original already injected into b (injections > 1); the new mutant is a clone of each
+// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
 void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout, list[int] earlier = []) {
     Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
-    MethodDec m = findMethod(cuA, name);
+    MethodDec m = findMethod(cuA, name); 
     loc dst = out + "dataset/";
     // b already holds earlier mutants when injections > 1, so read the copy in dst, not the clean one in src
     loc bIn = exists(dst + b) ? dst + b : src + b;
@@ -82,7 +82,7 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str genreName = "UnsteeredBaseline", int cpdMinTokens = 10, bool withLayout = false, int scorpioMinNodes = 1, real scorpioCoverage = 0.7, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
+void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     // Clean previous run with the same name: the whole run folder

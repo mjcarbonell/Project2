@@ -1,7 +1,7 @@
 # Grammar Generated, Mutated, and Injected Benchmark (GGMIB) Tool 
 
 This tool provides a framework for specifying (1) the amount of files the user wishes to generate. Below the workflow of the framework is shown, displaying the important components as what they take in as input (either from the user or from another component) and what they output (either to a file(s) or to another component). 
-## Prcoedure
+## Procedure
 
 ```mermaid
 flowchart TD
@@ -200,8 +200,8 @@ Below are the sample experiments that we found interesting, but more combination
 ```
 // 1. DeepNestedIf: long if chains
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 15, rules = ("if": rule(weight = 6))));
-Type1Mutator::main(genreName = "DeepNestedIf", injections = 3);
-Type2Mutator::main(genreName = "DeepNestedIf", injections = 3);
+Type1Mutator::main(genreName = "DeepNestedIf", injections = 2);
+Type2Mutator::main(genreName = "DeepNestedIf", injections = 2);
 // 2. Shallow: very small trees
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 3));
 Type1Mutator::main(genreName = "Shallow", injections = 3);

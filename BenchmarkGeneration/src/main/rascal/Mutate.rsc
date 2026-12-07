@@ -16,6 +16,8 @@ Tree mutateLayout(Tree t) { // make sure every option of a layout e.g. removinng
     str old = "<t>";
     if (old == "") return t; // keep empty gaps, so ++ isn't split into + +
     list[str] choices = [old + "  ", old + "/* t1 */ ", old]; // widen, add comment, keep; never removes a line break
+
+
     // Creating a replacement node. t.prod is the rule we want, namely LAYOUTLIST.
     // chars gives us something like [32, 47, 42, 32, 116, 49, 32, 42, 47, 32]
     // grabbing each integer representation and making a list  [char(32), char(47), char(42), …] for the tree node
@@ -34,6 +36,7 @@ str methodName(MethodDec m) {
     return "";
 }
 
+// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
 MethodDec findMethod(Tree cu, str name) {
     for (/MethodDec m := cu){
         // Descendant pattern on a tree with a condition. For every method declaration within the tree, if it matches the name
@@ -53,8 +56,8 @@ tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) {
     int cut = findLast(b, "}"); // Find the index of the last closing bracket. For 85.java this is 6090. https://www.rascal-mpl.org/docs/Library/String/#String-findLast
     str before = substring(b, 0, cut); // gets everything between indices 0 and 6090 https://www.rascal-mpl.org/docs/Library/String/#String-substring
     str after = substring(b, cut); // gets everything between 6090 and last index of the file.
-    int s = countLines(before) + 2; // we want a newline before and after the mutant.  "\n" + mutant + "\n"
-    int e = s + countLines(mutant); // In special cases s and e will be equal. This is if the mutant itself has no line breaks e.g. void /* t1 */ iys ( char   qtc /* t1 */ ,   char /* t1 */ gij , /* t1 */ short   yel ) {   int   lbc /* t1 */ ; }
+    int s = countLines(before) + 2; // Startline. we want a newline before and after the mutant.  "\n" + mutant + "\n"
+    int e = s + countLines(mutant); // Endline. In special cases s and e will be equal. This is if the mutant itself has no line breaks e.g. void /* t1 */ iys ( char   qtc /* t1 */ ,   char /* t1 */ gij , /* t1 */ short   yel ) {   int   lbc /* t1 */ ; }
     return <before + "\n    " + mutant + "\n" + after, s, e>;
 }
 
