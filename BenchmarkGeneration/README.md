@@ -75,6 +75,8 @@ built by the same `tools/setup-wsl.sh`. It runs on Linux, macOS and Windows; no 
 `.devcontainer/devcontainer.json` builds the same image, opens the project at `/work` and installs the Rascal
 extension; start a Rascal terminal and run the experiments as below. Step 1 (tools/vendor) is still needed.
 
+- MAKE SURE to have     "dev.containers.mountWaylandSocket": false" in preferences: open user settings JSON 
+
 **Sharing.** Share the repository (with the Dockerfile), not a built image: Tamer has no licence, and NiCad and TXL are
 distributed by txl.ca, so each user downloads and builds them from their sources.
 
