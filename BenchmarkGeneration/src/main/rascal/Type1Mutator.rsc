@@ -49,19 +49,18 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>)");
 }
 
-// GenAI: Influenced our search for working with file locations/directories. 
+// GenAI: Influenced our search for working with file locations/directories as well as the IO library. 
 void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
     // a genreName is the name that we attached to the configuration of the generation, our "steer". Other parameters set the cnfigurations for the detectors themselves, mostly similarity thresholds and minimum lines. 
     loc src = |cwd:///CustomDataSet/default/|; //"src" is where we read the generated files from Generation.rsc https://www.rascal-mpl.org/docs/Rascal/Locations/
     loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";  // "run" is where we the genre folder lives, thus we insert genreName at the end
     str genreDataset = root + "/CustomDataSet_T1/<genreName>"; // genreDataset is the full path to the genre's folder. Useful for shell commands.
-    // Clean previous run with the same name: the whole run folder
-    if (exists(run)) remove(run, recursive=true);
-    if (exists(|cwd:///nicad_pairs.csv|)){
-        remove(|cwd:///nicad_pairs.csv|);
+    
+    if (exists(run)){ // if the genre's folder exists, we delete it to ensure a fresh run. 
+        remove(run);
     }
-    // CSV headers 
-    writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID,NORMALIZED_SIZE,PROJECT,TOKENS,INTERNAL\n");
+
+    writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID,NORMALIZED_SIZE,PROJECT,TOKENS,INTERNAL\n"); // Writing functions.csv file at the genreFolder. first values are the csv headers, following the bigCloneEval format. 
     writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO,FUNCTIONALITY_ID,TYPE,SYNTACTIC_TYPE,SIMILARITY_LINE,SIMILARITY_TOKEN,MIN_SIZE,MAX_SIZE,MIN_PRETTY_SIZE,MAX_PRETTY_SIZE,MIN_JUDGES,MIN_CONFIDENCE,MIN_TOKENS,MAX_TOKENS,INTERNAL\n");
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
