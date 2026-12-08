@@ -8,9 +8,11 @@ import util::Math;
 import lang::java::\syntax::Java15;
 import vis::Text;
 
+// GenAI: Influenced our search for a rascal example(link provided), where they constructed
+// the pattern of a layout node. The fact that it is built 
 bool isLayout(Tree t){
-    // print("HERE"); 
-    // print("t is: <t>"); 
+    print("     ISLAYOUT HERE       "); 
+    print("t is: <t>"); 
     // println(prettyTree(t, \layout=true, literals=true));
     return appl(prod(\layouts(_), _, _), _) := t; // example of isLayout property https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
 }
@@ -20,8 +22,6 @@ Tree mutateLayout(Tree t) { // make sure every option of a layout e.g. removinng
     str old = "<t>";
     if (old == "") return t; // keep empty gaps, so ++ isn't split into + +
     list[str] choices = [old + "  ", old + "/* t1 */ ", old]; // widen, add comment, keep; never removes a line break
-
-
     // Creating a replacement node. t.prod is the rule we want, namely LAYOUTLIST.
     // chars gives us something like [32, 47, 42, 32, 116, 49, 32, 42, 47, 32]
     // grabbing each integer representation and making a list  [char(32), char(47), char(42), …] for the tree node
@@ -45,18 +45,17 @@ str methodName(MethodDec m) {
 }
 MethodDec findMethod(Tree fileTree, str name) {
     for (/MethodDec m := fileTree){ // for every method declaration "m" in the file tree: example here https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/
-        // Descendant pattern on a tree with a condition. For every method declaration within the tree, if it matches the name
-        if (methodName(m) == name){ 
-            return m;
+        if (methodName(m) == name){ // descendant pattern on a tree with a condition. For every method declaration within the tree, if it matches the name
+            return m; 
         }
     }
     throw "method <name> not found"; // In the event that a methoDec with the name appears... We throw https://www.rascal-mpl.org/docs/Rascal/Statements/Throw/
 }
 
-// findAll https://www.rascal-mpl.org/docs/Library/String/#String-findAll
-int countLines(str s){
-    return size(findAll(s, "\n")); // size https://www.rascal-mpl.org/docs/Library/List/#List-size
+int countLines(str s){  // findAll returns the indices of a character within a string. https://www.rascal-mpl.org/docs/Library/String/#String-findAll
+    return size(findAll(s, "\n")); // size of such indices list will be the amount of times "\n" appears https://www.rascal-mpl.org/docs/Library/List/#List-size
 }
+
 // Insert mutant before the class's last "}" (other ranges stay valid); return text, start, end line.
 tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) {
     int cut = findLast(b, "}"); // Find the index of the last closing bracket. For 85.java this is 6090. https://www.rascal-mpl.org/docs/Library/String/#String-findLast
@@ -76,7 +75,7 @@ str pickFileAtRandom(loc dir) {
 
 // Pick a random method name from a file
 str pickMethodAtRandom(loc file) {
-    // descendant pattern https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/ where we specify a node by type
+    // descendant pattern matching https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/ where we specify a node by type
     Tree fileTree =  parse(#start[CompilationUnit], file, allowAmbiguity=true);
     list[str] names = [methodName(m) | /MethodDec m := fileTree]; // list comprehension. Uses "methodName" to convert each method declaration into just its name as a string. 
     return names[arbInt(size(names))];
