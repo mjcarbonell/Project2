@@ -9,12 +9,15 @@ import lang::java::\syntax::Java15;
 import vis::Text;
 
 // GenAI: Influenced our search for a rascal example(link provided), where they constructed
-// the pattern of a layout node. The fact that it is built 
+// the pattern of a layout node.
 bool isLayout(Tree t){
-    print("     ISLAYOUT HERE       "); 
-    print("t is: <t>"); 
-    // println(prettyTree(t, \layout=true, literals=true));
-    return appl(prod(\layouts(_), _, _), _) := t; // example of isLayout property https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
+    if (appl(prod(\layouts(_), _, _), _) := t){ // https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
+        // print("     ISLAYOUT HERE       "); 
+        // print("t is: <t>"); 
+        // println("pretty tree is" + prettyTree(t, \layout=true, literals=true));
+        return true; 
+    }
+    return false; 
 }
 
 // Replace a layout node with a random choice; appl(rule, chars) builds the new node.
