@@ -62,8 +62,8 @@ int countLines(str s){
     return size(newLines); // the size() of the list equates to the amount of lines https://www.rascal-mpl.org/docs/Library/List/#List-size
 }
 
-// GenAI: Influenced our search in finding the "findLast" method to retrieve the index of the last instance of a character
-tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) {
+// GenAI: Influenced our search in finding the "findLast" method to retrieve the index of the last instance of a character. 
+tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) { 
     int lastBracketIndex = findLast(b, "}"); // Find the index of the last closing bracket.  https://www.rascal-mpl.org/docs/Library/String/#String-findLast
     // substring() method proved to be immensely helpful in organizing the two components required for an injection, "before" the closing bracket and "after". 
     

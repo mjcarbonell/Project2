@@ -120,6 +120,9 @@ list[int] writeGenFile(str name, int methods, getConfig config = genConfig()) {
 
 void main(int files = 2, int methods = 1, getConfig cfg = genConfig(seed = 42, maxDepth = 10)) {
     seen = {};
+    if (exists(|cwd:///CustomDataSet/default/|)){ // if the genre's folder exists, we delete it to ensure a fresh run. 
+        remove(|cwd:///CustomDataSet/default/|);
+    }
     for (i <- [1..files + 1]) {
         getConfig c = cfg;
         if (cfg.seed >= 0){

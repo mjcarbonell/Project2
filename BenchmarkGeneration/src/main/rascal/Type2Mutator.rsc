@@ -71,26 +71,28 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     tuple[str text, int s, int e] r = injectBeforeLastBrace(readFile(bIn), mutant);
     writeFile(dst + a, readFile(src + a));
     writeFile(dst + b, r.text);
-    if (earlier == []) appendToFile(out + "functions.csv", "<a>,default,<s1>,<e1>,<idA>,0,custom,0,FALSE\n"); // the original is registered once
-    appendToFile(out + "functions.csv", "<b>,default,<r.s>,<r.e>,<idB>,0,custom,0,FALSE\n");
+    if (earlier == []) appendToFile(out + "functions.csv", "<a>,default,<s1>,<e1>,<idA>\n"); // the original is registered once
+    appendToFile(out + "functions.csv", "<b>,default,<r.s>,<r.e>,<idB>\n");
     // syntactic type 2; similarity is 1.0 after Type-2 normalisation (identifiers and layout normalised)
-    appendToFile(out + "clones.csv", "<idA>,<idB>,0,original-mutant,2,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n");
+    appendToFile(out + "clones.csv", "<idA>,<idB>\n");
     // mutants of the same original are also Type-2 clones of each other (consistently renamed differently)
-    for (int mid <- earlier) appendToFile(out + "clones.csv", "<mid>,<idB>,0,mutant-mutant,2,1.0,1.0,0,0,0,0,0,0,0,0,FALSE\n");
+    for (int mid <- earlier) appendToFile(out + "clones.csv", "<mid>,<idB>\n");
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
 void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
+    str genreDataset = root + "/CustomDataSet_T2/<genreName>";
+
     // Clean previous run with the same name: the whole run folder
     if (exists(run)) remove(run, recursive=true);
-    writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID,NORMALIZED_SIZE,PROJECT,TOKENS,INTERNAL\n");
-    writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO,FUNCTIONALITY_ID,TYPE,SYNTACTIC_TYPE,SIMILARITY_LINE,SIMILARITY_TOKEN,MIN_SIZE,MAX_SIZE,MIN_PRETTY_SIZE,MAX_PRETTY_SIZE,MIN_JUDGES,MIN_CONFIDENCE,MIN_TOKENS,MAX_TOKENS,INTERNAL\n");
+    writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID\n");
+    writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO\n");
 
     // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
     int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
-    // injections > 1: the same original is mutated again and each mutant goes into the even file
+    
     int nextId = 1;
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
@@ -105,31 +107,30 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
         }
         nextId += 1;
     }
-    str wsl = root + "/CustomDataSet_T2/<genreName>";
     // NiCad Type-2 config with consistent renaming and minsize=1 (t2small)
-    println(sh("cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"));
+    println(sh("cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"));
     list[Pair] ps = readNicad(nicadXml(run));
     // CPD: --ignore-identifiers, otherwise renamed code counts as different
-    // println(sh("~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <wsl>/dataset --format xml --no-fail-on-violation \> <wsl>/cpd.xml 2\>/dev/null"));
+    // println(sh("~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <genreDataset>/dataset --format xml --no-fail-on-violation \> <genreDataset>/cpd.xml 2\>/dev/null"));
     // list[Pair] cp = readCpd(run + "cpd.xml");
     // No Duplo here: it matches lines as text and cannot detect renamed identifiers (Type-1 only).
 
     // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type2systematic"
     // config (consistent renaming, literals abstracted); cwdetect reports pairs at 100% similarity. -mil 1: one-line
     // methods count; -ps: one term per fragment, so sorting can be skipped. Must run from its install dir.
-    println(sh("cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type2systematic -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"));
+    println(sh("cd ~/CloneWorks && ./cwbuild -i <genreDataset>/dataset -f <genreDataset>/cw.files -b <genreDataset>/cw.fragments -l java -g function -c type2systematic -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <genreDataset>/cw.fragments -o <genreDataset>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"));
     list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
 
 
     // [Tamer] TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
     // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
     splitMethods(run + "dataset", run + "tamer_input", run + "tamer_ids.csv");
-    println(sh("cd ~/Tamer/sourcecode && java -Dfiledir=<wsl>/tamer_input -Doutputpath=<wsl>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"));
+    println(sh("cd ~/Tamer/sourcecode && java -Dfiledir=<genreDataset>/tamer_input -Doutputpath=<genreDataset>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"));
     list[Pair] tm = readTamer(run + "tamer.csv", run + "tamer_ids.csv");
 
     // [StoneDetector] GRAPH based (Spoon CFG to dominator trees, path comparison). It reads config/ from the working
     // directory, so each run gets a copy with our settings; MINFUNCTIONSIZE (default 15 lines) is lowered for our short methods.
-    println(sh("rm -rf <wsl>/stone && mkdir -p <wsl>/stone && cp -r ~/StoneDetector/config <wsl>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <wsl>/stone/config/default.properties && cd <wsl>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<wsl>/dataset --error-file=<wsl>/stone/errors.txt \> <wsl>/stone.txt 2\>/dev/null"));
+    println(sh("rm -rf <genreDataset>/stone && mkdir -p <genreDataset>/stone && cp -r ~/StoneDetector/config <genreDataset>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <genreDataset>/stone/config/default.properties && cd <genreDataset>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<genreDataset>/dataset --error-file=<genreDataset>/stone/errors.txt \> <genreDataset>/stone.txt 2\>/dev/null"));
     list[Pair] st = readStone(run + "stone.txt");
 
     println("\n== NiCad ==");
