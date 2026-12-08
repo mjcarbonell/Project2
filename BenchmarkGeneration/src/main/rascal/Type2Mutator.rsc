@@ -51,20 +51,22 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     return <t, ren>;
 }
 
-void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout, list[int] earlier = []) {
+void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, list[int] earlier = []) {
     Tree treeA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
     MethodDec m = findMethod(treeA, name); 
+    // println(prettyTree(m, \layout=true, literals=true));  // For debugging a tree https://www.rascal-mpl.org/docs/Library/vis/Text/#vis-Text-prettyTree
+    // the destination folder  |cwd:///CustomDataSet_T1/| + "<genreName>/"... we place the new files in the dataset/ folder.
     loc dst = out + "dataset/";
-    // b already holds earlier mutants when injections > 1, so read the copy in dst, not the clean one in src
-    loc bIn = exists(dst + b) ? dst + b : src + b;
+    // the location of file B is initially in the src directory, |cwd:///CustomDataSet/default/|. After one injection however, we must read from the dst = "CustomDataSet_T1/<genreName>/dataset "
+    loc bIn = src + b; 
+    if (exists(dst + b) ){
+        bIn = dst + b; 
+    }
+
     // names already used in file B (including earlier mutants): the mutant must not collide with them
     set[str] taken = {"<i>" | /Id i := parse(#start[CompilationUnit], bIn, allowAmbiguity=true)};
     <mutated, ren> = renameIds(m, taken); // 
-    if (withLayout) {
-        mutated = visit (mutated) {
-            case Tree t => mutateLayout(t) when isLayout(t)
-        };
-    }
+    
     str mutant = unparse(mutated);
     int s1 = m.src.begin.line;
     int e1 = m.src.end.line;
@@ -80,19 +82,23 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool w
     println("injected <name> from <a> (<s1>-<e1>) into <b> (<r.s>-<r.e>), renamed <ren>");
 }
 
-void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
+void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     str genreDataset = root + "/CustomDataSet_T2/<genreName>";
 
-    // Clean previous run with the same name: the whole run folder
-    if (exists(run)) remove(run, recursive=true);
+    if (exists(run)){
+        remove(run, recursive=true);
+    }
+
     writeFile(run + "functions.csv", "NAME,TYPE,STARTLINE,ENDLINE,ID\n");
     writeFile(run + "clones.csv", "FUNCTION_ID_ONE,FUNCTION_ID_TWO\n");
 
-    // Pairs Gen1->Gen2, Gen3->Gen4, ...: a random method from the odd file is mutated into the even file
-    int files = size([f | f <- listEntries(src), /^Gen[0-9]+\.java$/ := f]);
-    
+    // going pair by pair with odd and even numbered files. (Gen1, Gen2),... (GenN-1, GenN)
+    list[str] generatedFiles = listEntries(src); // https://www.rascal-mpl.org/docs/Library/IO/#IO-listEntries
+    int files = size(generatedFiles);  // This is N. The amount of files depends on the size of the dataset.
+    // print("LIST FILES IS: <generatedFiles>" );
+    // print("FILES EQUAL TO: <files>");
     int nextId = 1;
     for (i <- [1..files/2 + 1]) {
         str fileA = "Gen<2*i - 1>.java";
@@ -102,7 +108,7 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
         list[int] mutants = [];
         for (_ <- [0..injections]) {
             nextId += 1;
-            injectT2(src, run, fileA, methodA, fileB, idA, nextId, withLayout, earlier = mutants);
+            injectT2(src, run, fileA, methodA, fileB, idA, nextId, earlier = mutants);
             mutants += [nextId];
         }
         nextId += 1;
@@ -110,11 +116,7 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
     // NiCad Type-2 config with consistent renaming and minsize=1 (t2small)
     println(sh("cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"));
     list[Pair] ps = readNicad(nicadXml(run));
-    // CPD: --ignore-identifiers, otherwise renamed code counts as different
-    // println(sh("~/pmd/bin/pmd cpd --language java --minimum-tokens <cpdMinTokens> --ignore-identifiers --dir <genreDataset>/dataset --format xml --no-fail-on-violation \> <genreDataset>/cpd.xml 2\>/dev/null"));
-    // list[Pair] cp = readCpd(run + "cpd.xml");
-    // No Duplo here: it matches lines as text and cannot detect renamed identifiers (Type-1 only).
-
+    
     // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type2systematic"
     // config (consistent renaming, literals abstracted); cwdetect reports pairs at 100% similarity. -mil 1: one-line
     // methods count; -ps: one term per fragment, so sorting can be skipped. Must run from its install dir.
@@ -145,17 +147,13 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
     writeFile(run + "results.txt",
         "genre: <genreName>\n"
         + "injections per original: <injections>\n"
-        + "Type-2, layout changes: <withLayout>\n"
+        + "Type-2\n"
         + "NiCad: config <nicadConfig>\n"
-        // + "CPD: minimum tokens <cpdMinTokens>, ignore identifiers\n"
         + "CloneWorks: config type2systematic, similarity <cloneworksSimilarity>\n"
-        // + "Scorpio: minimum size <scorpioMinNodes> PDG nodes, method coverage <scorpioCoverage> (patched TinyPDG)\n"
         + "Tamer: threshold <tamerThreshold> (one method per file, tools/tamer-portable.patch)\n"
         + "StoneDetector: threshold <stoneThreshold>, minimum function size <stoneMinLines> lines\n"
         + "\n== NiCad ==\n" + nicadReport
-        // + "\n== CPD ==\n" + cpdReport
         + "\n== CloneWorks ==\n" + cloneworksReport
-        // + "\n== Scorpio ==\n" + scorpioReport
         + "\n== Tamer ==\n" + tamerReport
         + "\n== StoneDetector ==\n" + stoneReport);
     println("\nwrote <run + "results.txt">");

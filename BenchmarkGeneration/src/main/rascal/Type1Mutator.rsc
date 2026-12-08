@@ -92,7 +92,7 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
             injectT1(src, run, fileA, methodA, fileB, idA, currentID, earlier = mutants); // idB gets the id in front of the currentID 
             mutants += [currentID]; // record the mutant we injected by id
         }
-        currentID += 1;
+        currentID += 1; // we increase the currentID for the new file A
     }
 
 
