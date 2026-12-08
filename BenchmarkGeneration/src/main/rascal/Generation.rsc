@@ -118,7 +118,7 @@ list[int] writeGenFile(str name, int methods, getConfig config = genConfig()) {
 // small = genConfig(seed = 1, maxDepth = 2);   // tiny methods, ~10 to 15 tokens
 // large = genConfig(seed = 1, maxDepth = 8);   // long mul-chains, nested ifs
 
-void main(int files = 30, int methods = 1, getConfig cfg = genConfig(seed = 42, maxDepth = 10)) {
+void main(int files = 2, int methods = 1, getConfig cfg = genConfig(seed = 42, maxDepth = 10)) {
     seen = {};
     for (i <- [1..files + 1]) {
         getConfig c = cfg;

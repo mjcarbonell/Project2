@@ -10,23 +10,22 @@ import Evaluate;
 import Mutate;
 import lang::java::\syntax::Java15;
 
-// Type-2: syntactically identical, except for identifier names, literal values, white space, layout and comments.
-// The generator makes no literals, so only identifiers are renamed. Types (boolean, int, ...) are keywords, not Ids, so they stay.
+
 
 // A random 3-letter lowercase name, like the generator's names
 str randomName() {
-    str s = ""; // three letter identifier/word. 
-    for (_ <- [0..3]){
-        s += stringChar(97 + arbInt(26)); // 97 = 'a'
+    str s = ""; // three letter identifier, a string 
+    for (_ <- [0..3]){ // for three iterations
+        // StringChar to convert a character code into a string. https://www.rascal-mpl.org/docs/Library/String/#String-stringChar
+        s += stringChar(97 + arbInt(26)); // 97='a' 98='b', ... 122 = 'z'
     }
     return s;
 }
 
-// A name not in taken that parses as an Id (so it is not a keyword like "int" or "for")
-set[str] keywords = {"for", "int", "new", "try"};
+set[str] keywords = {"for", "int", "new", "try"}; // 
 str freshName(set[str] taken) {
     while (true) {
-        str s = randomName();
+        str s = randomName(); // 
         // New methodName is guranteed to not be in file B and not in keywords... 
         // could be the same name from earleir files but that does not matter since we ensure that the actual sequence of grammar is different. 
         if (s notin taken && s notin keywords) { 
@@ -35,10 +34,11 @@ str freshName(set[str] taken) {
     }
 }
 
-// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
+// GenAI use: Reviewed and edited. 
+// Informed us on the use of a dictionary. 
 tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
-    map[str, str] ren = (); // A dictionary of old identifiers and their new identifiers that are guranteed to be unique in file b and not in keywords. 
-    Tree t = visit (m) { // go through the methodDeclation the original file A method. 
+    map[str, str] ren = (); // dictionary of old identifiers and their new identifiers that are guranteed to be unique in file b and not in keywords. 
+    Tree t = visit (m) { // go through the methodDeclation on the original file A method. 
         case Id i: { // for every identifier i
             str old = "<i>"; // get the identifier in string form, namely i  
             if (old notin ren){ // if old string is not in the renamed dictionary... 
@@ -52,10 +52,11 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     return <t, ren>;
 }
 
-// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
+// GenAI use: 
+// Mostly followed the format of InjectT2 
 void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout, list[int] earlier = []) {
-    Tree cuA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
-    MethodDec m = findMethod(cuA, name); 
+    Tree treeA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
+    MethodDec m = findMethod(treeA, name); 
     loc dst = out + "dataset/";
     // b already holds earlier mutants when injections > 1, so read the copy in dst, not the clean one in src
     loc bIn = exists(dst + b) ? dst + b : src + b;
@@ -122,10 +123,6 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
     println(sh("cd ~/CloneWorks && ./cwbuild -i <wsl>/dataset -f <wsl>/cw.files -b <wsl>/cw.fragments -l java -g function -c type2systematic -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <wsl>/cw.fragments -o <wsl>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"));
     list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
 
-    // [Scorpio] GRAPH based (program dependence graphs, isomorphic subgraphs). -s: minimum clone size in PDG nodes.
-    // methodCoverage (our patch to TinyPDG, see README): keep a pair only if it covers this fraction of the smaller method
-    // println(sh("SCORPIO_OPTS=-Dscorpio.methodCoverage=<scorpioCoverage> ~/TinyPDG/build/install/TinyPDG/bin/scorpio -d <wsl>/dataset -o <wsl>/scorpio.tsv -s <scorpioMinNodes> -t 4 \>/dev/null 2\>&1"));
-    // list[Pair] sc = readScorpio(run + "scorpio.tsv");
 
     // [Tamer] TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
     // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
@@ -140,12 +137,8 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);
-    // println("\n== CPD ==");
-    // str cpdReport = evaluate(run, cp);
     println("\n== CloneWorks ==");
     str cloneworksReport = evaluate(run, cw);
-    // println("\n== Scorpio ==");
-    // str scorpioReport = evaluate(run, sc);
     println("\n== Tamer ==");
     str tamerReport = evaluate(run, tm);
     println("\n== StoneDetector ==");

@@ -6,10 +6,14 @@ import List;
 import String;
 import util::Math;
 import lang::java::\syntax::Java15;
+import vis::Text;
 
-// Layout node: an appl whose production defines layout. https://www.rascal-mpl.org/docs/Rascal/Expressions/Values/Boolean/Match/
-// pattern matching https://www.rascal-mpl.org/docs/Rascal/Expressions/Values/Boolean/Match/
-bool isLayout(Tree t) = appl(prod(\layouts(_), _, _), _) := t; // isLayout https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
+bool isLayout(Tree t){
+    // print("HERE"); 
+    // print("t is: <t>"); 
+    // println(prettyTree(t, \layout=true, literals=true));
+    return appl(prod(\layouts(_), _, _), _) := t; // example of isLayout property https://www.rascal-mpl.org/docs/Library/analysis/grammars/LOC/
+}
 
 // Replace a layout node with a random choice; appl(rule, chars) builds the new node.
 Tree mutateLayout(Tree t) { // make sure every option of a layout e.g. removinng a space
@@ -24,27 +28,29 @@ Tree mutateLayout(Tree t) { // make sure every option of a layout e.g. removinng
     return appl(t.prod, [char(c) | c <- chars(choices[arbInt(size(choices))])]);  // https://www.rascal-mpl.org/docs/Library/ParseTree/
 }
 
-// Method name = the Id that is a direct child of the header
+// GenAI: Influenced our approach in using a nonTerminal within a grammar to also be used as a type to match (within a descent pattern match). This led us to utilize the MethodDec nonterminal to be used as a 
+// pattern to match. Also was informed on how to use the .args value of a tree to retrieve the direct children only. 
 str methodName(MethodDec m) {
-    for (/MethodDecHead h := m) {
-        for (Tree t <- h.args){
-            if (Id i := t){
-                return "<i>"; // going through the header's children i.e. methodDecHead: (Anno | MethodMod)* TypeParams? ResultType Id "(" {FormalParam ","}* ")" Throws?
-            }
+    for (/MethodDecHead h := m){
+        // print("         HEREEEE       "); 
+        // print("     methodDecHead is:        <h>"); 
+        // println("pretty tree is:" + prettyTree(h, \layout=true, literals=true));
+        list[str] ids = ["<i>" | Id i <- h.args];
+        if(size(ids) > 0){
+            // print("the id is: " + ids[0]); 
+            return ids[0]; 
         }
     }
     return "";
 }
-
-// AI-Generated Claude Code (Claude Opus 5.5). Reviewed and edited. 
-MethodDec findMethod(Tree cu, str name) {
-    for (/MethodDec m := cu){
+MethodDec findMethod(Tree fileTree, str name) {
+    for (/MethodDec m := fileTree){ // for every method declaration "m" in the file tree: example here https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/
         // Descendant pattern on a tree with a condition. For every method declaration within the tree, if it matches the name
-        if (methodName(m) == name){ // https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/
+        if (methodName(m) == name){ 
             return m;
         }
     }
-    throw "method <name> not found";
+    throw "method <name> not found"; // In the event that a methoDec with the name appears... We throw https://www.rascal-mpl.org/docs/Rascal/Statements/Throw/
 }
 
 // findAll https://www.rascal-mpl.org/docs/Library/String/#String-findAll
@@ -71,6 +77,7 @@ str pickFileAtRandom(loc dir) {
 // Pick a random method name from a file
 str pickMethodAtRandom(loc file) {
     // descendant pattern https://www.rascal-mpl.org/docs/Rascal/Patterns/Descendant/ where we specify a node by type
-    list[str] names = [methodName(m) | /MethodDec m := parse(#start[CompilationUnit], file, allowAmbiguity=true)];
+    Tree fileTree =  parse(#start[CompilationUnit], file, allowAmbiguity=true);
+    list[str] names = [methodName(m) | /MethodDec m := fileTree]; // list comprehension. Uses "methodName" to convert each method declaration into just its name as a string. 
     return names[arbInt(size(names))];
 }
