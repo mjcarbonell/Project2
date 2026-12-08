@@ -9,8 +9,9 @@ TOOLS="$(cd "$(dirname "$0")" && pwd)"
 cd "$HOME"
 
 echo "== system packages (gcc, make, Java, unzip, git)"
-sudo apt-get update -qq
-sudo apt-get install -y -qq build-essential openjdk-25-jdk unzip git curl
+SUDO=$([ "$(id -u)" -eq 0 ] && echo "" || echo sudo)   # no sudo as root (Docker)
+$SUDO apt-get update -qq
+$SUDO apt-get install -y -qq build-essential openjdk-25-jdk unzip git curl
 
 # --- TXL (needed by NiCad and CloneWorks) ---------------------------------------------------------
 # FreeTXL is distributed from https://www.txl.ca/ (Downloads page). Download the Linux 64-bit

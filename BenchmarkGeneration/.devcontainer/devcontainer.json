@@ -1,0 +1,13 @@
+// VS Code "Dev Containers": Reopen in Container builds ../Dockerfile and opens the project at /work.
+// Put the FreeTXL and NiCad-6.2 tarballs in tools/vendor/ first (see README, "Docker").
+{
+    "name": "GGMIB",
+    "build": { "dockerfile": "../Dockerfile", "context": ".." },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+    "workspaceFolder": "/work",
+    "overrideCommand": true,
+    "containerEnv": { "GGMIB_ROOT": "/work" },
+    "customizations": {
+        "vscode": { "extensions": ["usethesource.rascalmpl"] }
+    }
+}

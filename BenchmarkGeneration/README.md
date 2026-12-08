@@ -1,7 +1,7 @@
 # Grammar Generated, Mutated, and Injected Benchmark (GGMIB) Tool 
 
 This tool provides a framework for specifying (1) the amount of files the user wishes to generate. Below the workflow of the framework is shown, displaying the important components as what they take in as input (either from the user or from another component) and what they output (either to a file(s) or to another component). 
-## Prcoedure
+## Procedure
 
 ```mermaid
 flowchart TD
@@ -48,7 +48,39 @@ flowchart TD
 | CloneWorks | git `4e9f55b` | https://github.com/jeffsvajlenko/CloneWorks |
 | TinyPDG (Scorpio) | git `8f31cb6` + `tools/scorpio-method-coverage.patch` | https://github.com/YoshikiHigo/TinyPDG |
 
-## Setup
+## Docker
+
+The image contains Rascal, Java and the detectors (NiCad, CloneWorks, Tamer, StoneDetector, and PMD/Duplo/Scorpio),
+built by the same `tools/setup-wsl.sh`. It runs on Linux, macOS and Windows; no WSL setup or `wslRoot` edit is needed.
+
+1. **Get TXL and NiCad.** txl.ca has no direct download links, so download them by hand from https://www.txl.ca/ and put
+   them in `tools/vendor/` (git-ignored):
+   - FreeTXL for Linux 64-bit (any `*txl*.tar.gz` file name; it must contain `bin/` and `lib/`)
+   - `NiCad-6.2.tar.gz`
+2. **Build** (about 10 minutes the first time):
+   ```bash
+   docker build -t ggmib .
+   ```
+3. **Run** from this folder; results are written to the mounted folder (`CustomDataSet_T1/`, `CustomDataSet_T2/`):
+   ```bash
+   # Rascal REPL: paste the lines from "Running Experiments"
+   docker run --rm -it -v "$PWD:/work" ggmib
+   # or one module with command-line options (Windows PowerShell: use ${PWD})
+   docker run --rm -v "$PWD:/work" ggmib Type1Mutator --genreName Shallow --injections 1
+   ```
+   `Generation::main(cfg = genConfig(...))` takes a Rascal value, so genres are generated from the REPL.
+   Give Docker at least 6 GB of memory (StoneDetector uses 3 GB).
+
+**VS Code Dev Containers.** With the Dev Containers extension, open this folder and choose *Reopen in Container*.
+`.devcontainer/devcontainer.json` builds the same image, opens the project at `/work` and installs the Rascal
+extension; start a Rascal terminal and run the experiments as below. Step 1 (tools/vendor) is still needed.
+
+- MAKE SURE to have     "dev.containers.mountWaylandSocket": false" in preferences: open user settings JSON 
+
+**Sharing.** Share the repository (with the Dockerfile), not a built image: Tamer has no licence, and NiCad and TXL are
+distributed by txl.ca, so each user downloads and builds them from their sources.
+
+## Setup (without Docker: Windows + WSL)
 
 1. **Install TXL** in WSL: download FreeTXL for Linux 64-bit from https://www.txl.ca/, unpack it and run its `InstallTxl` script. Check with `txl -V`.
 2. **Download NiCad 6.2** from https://www.txl.ca/ and put `NiCad-6.2.tar.gz` in your WSL home folder.
@@ -168,46 +200,46 @@ Below are the sample experiments that we found interesting, but more combination
 ```
 // 1. DeepNestedIf: long if chains
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 15, rules = ("if": rule(weight = 6))));
-Type1Mutator::main(genreName = "DeepNestedIf");
-Type2Mutator::main(genreName = "DeepNestedIf");
+Type1Mutator::main(genreName = "DeepNestedIf", injections = 2);
+Type2Mutator::main(genreName = "DeepNestedIf", injections = 2);
 // 2. Shallow: very small trees
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 3));
-Type1Mutator::main(genreName = "Shallow");
-Type2Mutator::main(genreName = "Shallow");
+Type1Mutator::main(genreName = "Shallow", injections = 3);
+Type2Mutator::main(genreName = "Shallow", injections = 3);
 // 3. NoDecl: statements only, no local variables
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("BlockStm.LocalVarDecStm": rule(veto = true))));
-Type1Mutator::main(genreName = "NoDecl");
-Type2Mutator::main(genreName = "NoDecl");
+Type1Mutator::main(genreName = "NoDecl", injections = 3);
+Type2Mutator::main(genreName = "NoDecl", injections = 3);
 // 4. CompoundAssign: only +=, -=, *= among assignments
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("StmExpr.Assign": rule(weight = 6), "assign": rule(veto = true))));
-Type1Mutator::main(genreName = "CompoundAssign");
-Type2Mutator::main(genreName = "CompoundAssign");
+Type1Mutator::main(genreName = "CompoundAssign", injections = 3);
+Type2Mutator::main(genreName = "CompoundAssign", injections = 3);
 // 5. IncrDecrOrdered: only ++ and --, with ++x before x--
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("StmExpr.Assign": rule(veto = true)),
 forcedOrder = ["preIncr", "postDecr"]));
-Type1Mutator::main(genreName = "IncrDecrOrdered");
-Type2Mutator::main(genreName = "IncrDecrOrdered");
+Type1Mutator::main(genreName = "IncrDecrOrdered", injections = 3);
+Type2Mutator::main(genreName = "IncrDecrOrdered", injections = 3);
 // 6. EqualityOnly: if conditions use only == and !=
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("if": rule(weight = 4), "lt": rule(veto = true), "gt": rule(veto = true),
 "ltEq": rule(veto = true), "gtEq": rule(veto = true))));
-Type1Mutator::main(genreName = "EqualityOnly");
-Type2Mutator::main(genreName = "EqualityOnly");
+Type1Mutator::main(genreName = "EqualityOnly", injections = 3);
+Type2Mutator::main(genreName = "EqualityOnly", injections = 3);
 // 7. BooleanDecls: many declarations, boolean is the only type
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("PrimType.NumType": rule(veto = true),
 "BlockStm.LocalVarDecStm": rule(weight = 4))));
-Type1Mutator::main(genreName = "BooleanDecls");
-Type2Mutator::main(genreName = "BooleanDecls");
+Type1Mutator::main(genreName = "BooleanDecls", injections = 3);
+Type2Mutator::main(genreName = "BooleanDecls", injections = 3);
 // 8. FewIfsLongExpr: one if at most, more multiplication
 Generation::main(files = 160, cfg = genConfig(seed = 42, maxDepth = 10,
 rules = ("if": rule(maxUses = 1), "mul": rule(weight = 2)),
 forcedOrder = ["if"]));
-Type1Mutator::main(genreName = "FewIfsLongExpr");
-Type2Mutator::main(genreName = "FewIfsLongExpr");
+Type1Mutator::main(genreName = "FewIfsLongExpr", injections = 3);
+Type2Mutator::main(genreName = "FewIfsLongExpr", injections = 3);
 ```
 ## Experiment log
 
