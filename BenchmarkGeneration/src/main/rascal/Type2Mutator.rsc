@@ -34,8 +34,7 @@ str freshName(set[str] taken) {
     }
 }
 
-// GenAI use: Reviewed and edited. 
-// Informed us on the use of a dictionary. 
+// GenAI: Influenced our use of the dictionary, namely utilizing the format of the type "map" with a key (string) and value (string). 
 tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     map[str, str] ren = (); // dictionary of old identifiers and their new identifiers that are guranteed to be unique in file b and not in keywords. 
     Tree t = visit (m) { // go through the methodDeclation on the original file A method. 
@@ -52,8 +51,6 @@ tuple[Tree tree, map[str, str] ren] renameIds(MethodDec m, set[str] taken) {
     return <t, ren>;
 }
 
-// GenAI use: 
-// Mostly followed the format of InjectT2 
 void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, bool withLayout, list[int] earlier = []) {
     Tree treeA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // Compilation unit of file A.
     MethodDec m = findMethod(treeA, name); 
@@ -108,7 +105,7 @@ void main(str genreName = "UnsteeredBaseline", bool withLayout = false, real clo
         }
         nextId += 1;
     }
-    str wsl = wslRoot + "/CustomDataSet_T2/<genreName>";
+    str wsl = root + "/CustomDataSet_T2/<genreName>";
     // NiCad Type-2 config with consistent renaming and minsize=1 (t2small)
     println(sh("cd ~/NiCad-6.2 && ./nicad6 functions java <wsl>/dataset <nicadConfig>"));
     list[Pair] ps = readNicad(nicadXml(run));

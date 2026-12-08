@@ -10,9 +10,7 @@ import util::SystemAPI;
 alias Frag = tuple[str dir, str file, int s, int e];
 alias Pair = tuple[Frag a, Frag b];
 
-// Linux path of BenchmarkGeneration, used by the CCD commands in the mutators. In Docker GGMIB_ROOT is set (/work);
-// on Windows it is the WSL path of the repo. Change the default if the repo moves.
-public str wslRoot = getSystemEnvironment()["GGMIB_ROOT"] ? "/mnt/j/CloneBenchmarks/BenchmarkGeneration";
+public str root = "/work";
 
 // Runs a bash command where the detectors are installed: directly on Linux (Docker), through WSL on Windows.
 str sh(str cmd) = startsWith(getSystemProperty("os.name"), "Windows")
