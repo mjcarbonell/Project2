@@ -21,16 +21,16 @@ bool isLayout(Tree t){
     }
     return false; 
 }
-Tree mutateLayout(Tree t) { 
-    str old = "<t>";
-    if (old == "") return t; // keep empty gaps, so ++ isn't split into + +
-    list[str] choices = [old + "  ", old + "/* t1 */ ", old]; // can have the original + space, original + comment, or original. 
-    // Creating a replacement node. t.prod is the rule we want, namely LAYOUTLIST.
+Tree mutateLayout(Tree methodNode) { 
+    str oldNode = "<methodNode>";
+    if (oldNode == "") return methodNode; // keep empty gaps, so ++ isn't split into + +
+    list[str] choices = [oldNode + "  ", oldNode + "/* t1 */ ", oldNode]; // can have the original + space, original + comment, or original. 
+    // Creating a replacement node. methodNode.prod is the rule we want, namely LAYOUTLIST.
     str mutantChoice = choices[arbInt(size(choices))];  // arbitrary integer https://www.rascal-mpl.org/docs/Library/util/Math/#util-Math-arbInt
     // print("     mutantChoice: <mutantChoice>" ) ; 
     // print("CHARS    :" + chars(mutantChoice);
-    // print("t.prod   <t.prod>"); 
-    return appl(t.prod, [char(c) | c <- chars(mutantChoice) ] ); //  the example with the grammar "A" being parsed with the content "a" proved to be immensely helpful. https://www.rascal-mpl.org/docs/Library/ParseTree/
+    // print("methodNode.prod   <methodNode.prod>"); 
+    return appl(methodNode.prod, [char(c) | c <- chars(mutantChoice)]); //  the example with the grammar "A" being parsed with the content "a" proved to be immensely helpful. https://www.rascal-mpl.org/docs/Library/ParseTree/
 }
 
 // GenAI: Influenced our approach in using a nonTerminal within a grammar to also be used as a type to match (within a descent pattern match). This led us to utilize the MethodDec nonterminal to be used as a 
@@ -62,7 +62,7 @@ int countLines(str s){
     return size(newLines); // the size() of the list equates to the amount of lines https://www.rascal-mpl.org/docs/Library/List/#List-size
 }
 
-// GenAI: Influenced our search in finding the "findLast" method to retrieve the index of the last instance of a character. 
+// GenAI: Influenced our search in finding the "findLast" method and others in the "String" Rascal library. 
 tuple[str text, int s, int e] injectBeforeLastBrace(str b, str mutant) { 
     int lastBracketIndex = findLast(b, "}"); // Find the index of the last closing bracket.  https://www.rascal-mpl.org/docs/Library/String/#String-findLast
     // substring() method proved to be immensely helpful in organizing the two components required for an injection, "before" the closing bracket and "after". 

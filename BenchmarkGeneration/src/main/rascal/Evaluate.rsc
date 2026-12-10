@@ -12,10 +12,6 @@ alias Pair = tuple[Frag a, Frag b];
 
 public str root = "/work";
 
-// Runs a bash command where the detectors are installed: directly on Linux (Docker), through WSL on Windows.
-str sh(str cmd) = startsWith(getSystemProperty("os.name"), "Windows")
-    ? exec("wsl", args=["bash", "-lc", cmd])
-    : exec("bash", args=["-lc", cmd]);
 
 // NiCad's output names depend on the config (rename adds "-consistent" or "-blind", the threshold sets the
 // "0.00" suffix), so look the clone pairs XML up instead of assuming it. The "-classes" XML is skipped.
