@@ -107,7 +107,7 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     // -c is used to invoke bash on the string commands themselves. https://www.gnu.org/software/bash/manual/bash.html#Invoking-Bash
     // This is effectively running bash -lc "cd ~/NiCad-6.2 && ./nicad6 functions java /work/CustomDataSet_T1/UnsteeredBaseline/dataset t1small" in the terminal
     println(exec("bash", args=["-c","cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"]));
-    // Upon running the 
+    // Now the goal is to obtain a common format for the report and ground truth. Namely, a list clone pair fragments [<<dir, file, s, e>, <dir, file, s, e>>,...]
     list[Pair] ps = readNicad(nicadXml(run, "type1")); // we use nicadXml() to read the run |cwd:///CustomDataSet_T1/| + "<genreName>/"; 
 
     // CloneWorks TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;

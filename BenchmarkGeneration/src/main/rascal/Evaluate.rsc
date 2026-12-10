@@ -7,13 +7,16 @@ import Set;
 import util::ShellExec;
 import util::SystemAPI;
 
-alias Frag = tuple[str dir, str file, int s, int e];
-alias Pair = tuple[Frag a, Frag b];
+
+// GenAI: Influenced our search for a way to define utilize 'alias' to simplify our custom types. Otherwise, we would have had to place 
+// tuple[tuple[str dir, str file, int s, int e] a, tuple[str dir, str file, int s, int e]  b] in every instance of "Pair"
+alias Frag = tuple[str dir, str file, int s, int e]; // fragment is <filePath, file name, startline, endline> ... alias https://www.rascal-mpl.org/docs/Rascal/Declarations/Alias/
+alias Pair = tuple[Frag a, Frag b]; // Pair is a tuple of 2 fragment pair e.g. <<dir,fileName,s,e>, <dir,fileName,s,e>>
 
 public str root = "/work";
 
 
-//GenAI: Influenced our search for the exists() function which allows us to check if particular directories or files exist. Useful it verifying that the 
+// GenAI: Influenced our search for the exists() function which allows us to check if particular directories or files exist. Useful it verifying that the 
 // output of a detector (in this case NiCad) actually outputs the report to read. 
 // the run is |cwd:///CustomDataSet_T1/<genreName>/| ; 
 loc nicadXml(loc run, str cloneType) {
@@ -24,59 +27,36 @@ loc nicadXml(loc run, str cloneType) {
     if (cloneType == "type2"){
         found = run + "dataset_functions-consistent-clones/dataset_functions-consistent-clones-0.00.xml";
     }
-    print("FOUND IS <found>"); 
+    // print("FOUND IS <found>"); 
     if (!exists(found) ){
         throw "Expected one NiCad clone XML in <run>, found <found>. Check the config name.";
     }
     return found; 
 }
 
-// NiCad pairs XML -> list of pairs (each <clone> has two <source .../> lines)
-list[Pair] readNicad(loc xml) {
+//GenAI: Was used to utilize this framework for separating the file path, startline, and endline in digestable components 
+// The <name: regex> pattern proved to be immensely useful. 
+list[Pair] readNicad(loc nicadReport) {
     list[Frag] srcs = [];
     // <Name: Regex> pattern https://www.rascal-mpl.org/docs/Rascal/Patterns/Regular/
-    for (/\<source file="<p:[^"]*>" startline="<s:[0-9]+>" endline="<e:[0-9]+>"/ := readFile(xml)) { 
-        list[str] parts = split("/", p);
-        srcs += [<parts[size(parts)-2], parts[size(parts)-1], toInt(s), toInt(e)>];  // lists concatenate in rascal [] + [x]  → [x] 
+    // the / ... / marks start and end of regex. we use "\" to mark a literal <source file="" that we are looking for. 
+    // Thereafter <p:[^"]*> captures the regex pattern into variable p. Translates to any characters except for ". The abc negation example here accomplishes the same thing. https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html
+    // we also use "\" in front of the "<" in front of source file because we want to interpret it literally instead of as a variable. 
+    // Thus, we use a for loop, similar to a descendant pattern match on a tree, obtaining every "source file...endline=..." match in the string contents of the nicad report. 
+    for (/\<source file="<p:[^"]*>" startline="<s:[0-9]+>" endline="<e:[0-9]+>"/ := readFile(nicadReport)) { 
+        // print("\nP IS <p> S IS <s> E IS <e>"); 
+        list[str] parts = split("/", p); // splitting the path p by the "/". Thus, we get a list. https://www.rascal-mpl.org/docs/Library/String/#String-split
+        // print("\nPARTS ARE: <parts>"); 
+        // <dir, filename, startline, endline> ... dir will always be dataset so doesn't really matter. But filename will change, and s and e will change. 
+        srcs += [<parts[size(parts)-2], parts[size(parts)-1], toInt(s), toInt(e)>];  // so this is the first 
     }
-    return [<srcs[i], srcs[i+1]> | i <- [0, 2 .. size(srcs) - 1]]; // 0, 2,... 19 ... Thus, it stops at 18. This is because gen20.java does not have another file to be paired with 
-}
-
-// PMD CPD XML -> list of pairs. Each <duplication> lists 2 or more <file .../> tags
-// (attribute order varies), so every combination of its files becomes one pair.
-list[Pair] readCpd(loc xml) {
-    list[Pair] out = [];
-    for (str dup <- tail(split("\<duplication ", readFile(xml)))) { 
-        // Grab each duplicate... With 2 <file> tags (usually the case), you get 2 fragments, which make 1 pair.
-        // With 3 <file> tags, the same code is in 3 places, which make 3 pairs. That's what line 35 is for.
-        list[Frag] fs = [];
-        for (/\<file <attrs:[^\>]*>\/\>/ := dup) {
-            str at = " " + attrs;
-            // <Name: Regex> pattern https://www.rascal-mpl.org/docs/Rascal/Patterns/Regular/
-            if (/ path="<p:[^"]*>"/ := at, / line="<s:[0-9]+>"/ := at, / endline="<e:[0-9]+>"/ := at) {
-                list[str] parts = split("/", p);
-                fs += [<parts[size(parts)-2], parts[size(parts)-1], toInt(s), toInt(e)>];
-            }
-        }
-        // Method-level filter: keep the duplication only if, in every file, it covers at least 70% of
-        // the smallest method on its lines. Short shared runs inside methods, e.g. "( boolean ID , boolean ID ...",
-        // are dropped instead of counted as false positives.
-        int dupTokens = /tokens="<n:[0-9]+>"/ := dup ? toInt(n) : 0;
-        loc ds = xml.parent + "dataset";
-        if (all(f <- fs, list[int] ms := methodTokens(ds + f.file, f.s, f.e), ms != [], dupTokens * 10 >= 7 * min(ms))) {
-            out += [<fs[i], fs[j]> | i <- [0..size(fs)], j <- [i+1..size(fs)]];
-        }
+    // print("\nSOURCES are: <srcs>"); 
+    list[Pair] res = []; 
+    for(int i <-[0,2..size(srcs)-1]){ // Defining a range from 0 up to size(srcs) - 1, going by 2. https://www.rascal-mpl.org/docs/Rascal/Expressions/Values/Range/ 
+        res += <srcs[i], srcs[i+1]>; 
     }
-    return out;
-}
-
-// Token counts of the methods that overlap lines s..e of a dataset file. A method runs from its "void" line
-// to the line with its "}" (the grammar has no nested blocks), whether it is on one line or several.
-// Generated code is space-separated, so after dropping the Type-1 comments a token is any word.
-list[int] methodTokens(loc file, int s, int e) {
-    list[str] lines = readFileLines(file);
-    return [size([w | i <- [r.s - 1 .. r.e], w <- split(" ", replaceAll(lines[i], "/* t1 */", "")), w != ""])
-           | r <- methodRanges(lines), r.s <= e, r.e >= s];
+    // NiCad reports in pairs so we can specifically iterate going by pairs.
+    return res; 
 }
 
 // Line ranges (1-based, inclusive) of the methods in a dataset file: from the "void" line to the next line with "}".

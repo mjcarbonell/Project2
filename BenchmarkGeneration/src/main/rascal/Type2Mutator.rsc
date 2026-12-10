@@ -80,7 +80,7 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
     for(/Id i := treeB ){
         fileBIDs += "<i>"; 
     }
-    print("FileBIDs is:    <fileBIDs>"); 
+    // print("FileBIDs is:    <fileBIDs>"); 
     // "mutated" becomes the type-2 clone of the original method. 
     Tree mutated = renameIds(methodNode, fileBIDs); 
     set[str] renamedBIDs = {} ; // utilizing a set to gather the unique ids used in file B https://www.rascal-mpl.org/docs/Library/Set/
@@ -111,7 +111,7 @@ void injectT2(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
 }
 
 // GenAI: Influenced our search in determining how the detector tools could be configured e.g. with nicad's "t1small" configuration. 
-void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
+void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t2small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 2) {
     // same general location setup as Type-1 mutator. 
     loc src = |cwd:///CustomDataSet/default/|;
     loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
