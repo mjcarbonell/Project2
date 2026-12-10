@@ -6,6 +6,9 @@ import String;
 import Set;
 import util::ShellExec;
 import util::SystemAPI;
+import lang::java::\syntax::Java15;
+import ParseTree; 
+
 
 
 // GenAI: Influenced our search for a way to define utilize 'alias' to simplify our custom types. Otherwise, we would have had to place 
@@ -59,33 +62,44 @@ list[Pair] readNicad(loc nicadReport) {
     return res; 
 }
 
-// Line ranges (1-based, inclusive) of the methods in a dataset file: from the "void" line to the next line with "}".
-list[tuple[int s, int e]] methodRanges(list[str] lines) {
-    list[tuple[int s, int e]] out = [];
-    int begin = 0; // first line of the current method, 0 = outside a method
-    for (i <- [0..size(lines)]) {
-        if (begin == 0 && contains(lines[i], "void")) begin = i + 1;
-        if (begin > 0 && contains(lines[i], "}")) {
-            out += [<begin, i + 1>];
-            begin = 0;
-        }
+// CloneWorks: cw.clones has lines "fileId,start,end,fileId,start,end" (comments start with #);
+// cw.files maps each fileId to its path.
+list[Pair] readCloneWorks(loc cwClones, loc cwFiles) {
+    map[str, str] name = (); // we first read cw.files to write the dictionary, assigning the id to the name of the file. 
+    for(/<id:[0-9]+>[\t]+<filePath:[^\n]*>/ := readFile(cwFiles)){ // regex is used to match the first 1 (1 or more) integers to "id", then 1 or more spaces/tabs, and the 
+    // rest of the text that includes all characters except for the newline is is recorded in "filePath"
+        // print("\nID is <id>");
+        list[str] parts = split("/", filePath); // splitting the path p by the "/". Thus, we get a list. https://www.rascal-mpl.org/docs/Library/String/#String-split
+        // print("\n File name  is <parts[size(parts)-1]>");
+        name["<id>"] = "<parts[size(parts)-1]>"; 
     }
+    // print("\nNAMES ARE <name>"); 
+    // now that we have labelled the ID to the filename, we can read the cloneWorks cwClones report "cw.clones" and organize it in our reported pairs format 
+    // [<<dir, filename,s,e>,<dir, filename,s,e>>] which is list[Pair] 
+    list[Pair] out = []; 
+    for(/<fileAID:[0-9]+>,<fileAStartLine:[0-9]+>,<fileAEndLine:[0-9]+>,<fileBID:[0-9]+>,<fileBStartLine:[0-9]+>,<fileBEndLine:[0-9]+>/:= readFile(cwClones )){
+        print("\nFILE A: <fileAID> fileAStartLine: <fileAStartLine> fileAEndLine: <fileAEndLine> fileBID: <fileBID> fileBStartLine: <fileBStartLine> fileBEndLine: <fileBEndLine> ");
+        out += [< <"dataset", name["<fileAID>"], toInt("<fileAStartLine>"), toInt("<fileAEndLine>")>, <"dataset", name["<fileBID>"], toInt("<fileBStartLine>"), toInt("<fileBEndLine>")>>]; 
+    }
+    // print("\nOUT IS <out>"); 
     return out;
 }
 
 // Tamer expects one method per file, named by an integer id. Writes dataset methods to out/<id>.java and
 // idMap (id,file,start,end) so Tamer's id pairs can be mapped back to file and lines.
 void splitMethods(loc dataset, loc out, loc idMap) {
-    if (exists(out)) remove(out, recursive=true);
+    if (exists(out)){
+        remove(out, recursive=true);
+    }
     mkDirectory(out);
     str rows = "";
     int id = 0;
     for (str f <- sort([f | f <- listEntries(dataset), endsWith(f, ".java")])) {
-        list[str] lines = readFileLines(dataset + f);
-        for (r <- methodRanges(lines)) {
-            id += 1;
-            writeFile(out + "<id>.java", intercalate("\n", lines[r.s - 1 .. r.e]) + "\n");
-            rows += "<id>,<f>,<r.s>,<r.e>\n";
+        Tree fileTree = parse(#start[CompilationUnit], dataset + f, allowAmbiguity=true); 
+        for(/MethodDec m := fileTree){
+            id += 1; 
+            writeFile(out + "<id>.java", "<m>\n");
+            rows += "<id>,<f>,<m.src.begin.line>,<m.src.end.line>\n"; 
         }
     }
     writeFile(idMap, rows);
@@ -109,47 +123,6 @@ list[Pair] readStone(loc txt) {
     return toList(out);
 }
 
-// Duplo XML -> list of pairs. Each <set> lists 2 or more <block .../> tags (one per location of the
-// duplicated lines), so every combination of its blocks becomes one pair.
-list[Pair] readDuplo(loc xml) {
-    list[Pair] out = [];
-    for (str dupSet <- tail(split("\<set ", readFile(xml)))) {
-        list[Frag] fs = [];
-        for (/\<block SourceFile="<p:[^"]*>" StartLineNumber="<s:[0-9]+>" EndLineNumber="<e:[0-9]+>"/ := dupSet) {
-            list[str] parts = split("/", p);
-            fs += [<parts[size(parts)-2], parts[size(parts)-1], toInt(s), toInt(e)>];
-        }
-        out += [<fs[i], fs[j]> | i <- [0..size(fs)], j <- [i+1..size(fs)]];
-    }
-    return out;
-}
-
-// CloneWorks: cw.clones has lines "fileId,start,end,fileId,start,end" (comments start with #);
-// cw.files maps each fileId to its path.
-list[Pair] readCloneWorks(loc clones, loc fileids) {
-    map[str, str] name = ();
-    for (str l <- readFileLines(fileids), /^<id:[0-9]+>[\t ]+<path:.*>$/ := l) {
-        list[str] parts = split("/", trim(path));
-        name[id] = parts[size(parts)-1];
-    }
-    list[Pair] out = [];
-    for (str l <- readFileLines(clones), !startsWith(l, "#"), list[str] c := split(",", l), size(c) == 6) {
-        out += [<<"dataset", name[c[0]], toInt(c[1]), toInt(c[2])>, <"dataset", name[c[3]], toInt(c[4]), toInt(c[5])>>];
-    }
-    return out;
-}
-
-// Scorpio (TinyPDG) TSV -> list of pairs: "fileA<tab>start<tab>end<tab>fileB<tab>start<tab>end<tab>-<tab>-".
-// It can list the same pair more than once, so duplicates are dropped (a set keeps each pair once).
-list[Pair] readScorpio(loc tsv) {
-    set[Pair] out = {};
-    for (str l <- readFileLines(tsv), list[str] c := split("\t", l), size(c) >= 6) {
-        list[str] pa = split("/", c[0]);
-        list[str] pb = split("/", c[3]);
-        out += {<<"dataset", pa[size(pa)-1], toInt(c[1]), toInt(c[2])>, <"dataset", pb[size(pb)-1], toInt(c[4]), toInt(c[5])>>};
-    }
-    return toList(out);
-}
 
 // functions.csv + clones.csv -> ground-truth pairs
 list[Pair] readTruth(loc dataset) {

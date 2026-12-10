@@ -13,6 +13,7 @@ import lang::java::\syntax::Java15;
 
 
 //Gen AI: Influenced our search in retrieving the "prettyTree()" function for debugging as well as for accessing certain properties in a tree such as src
+// Also influenced our usage of the Java15 grammar from "useTheSource".  https://github.com/usethesource/rascal/blob/main/src/org/rascalmpl/library/lang/java/syntax/Java15.rsc
 void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[int] earlier = []) {
     Tree treeA = parse(#start[CompilationUnit], src + a, allowAmbiguity=true); // parsing fileA w/ Java15 grammar(CompilationUnit) as the root. https://www.rascal-mpl.org/docs/Library/ParseTree/#ParseTree-parse
     MethodDec m = findMethod(treeA, name); // From Mutate.rsc, we retreieve the methodDeclaration of the specified name. 
@@ -64,7 +65,7 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
 
 // GenAI: Influenced our search for working with file locations/directories as well as the IO library. Also w/ viewing possible ways 
 // to run the detector tools with certain configurations... such as nicad's "t1small" configuration. 
-void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
+void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 3) {
     // a genreName is the name that we attached to the configuration of the generation, our "steer". Other parameters set the cnfigurations for the detectors themselves, mostly similarity thresholds and minimum lines. 
     loc src = |cwd:///CustomDataSet/default/|; //"src" is where we read the generated files from Generation.rsc https://www.rascal-mpl.org/docs/Rascal/Locations/
     loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";  // "run" is where we the genre folder lives, thus we insert genreName at the end
@@ -100,7 +101,7 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     }
 
     // ********** Evaluation **********
-    // Nicad is ran with function/method granularity, java language, reading from the genreDataset file path, using the t1small config.
+    // Nicad(text-based) is ran with function/method granularity, java language, reading from the genreDataset file path, using the t1small config.
     // The "t1small" configuration is a duplicate of their existing type1.cfg, just with minLines=1, since have the possibility of generating 
     // tiny methods. 
     // We utilize Rascal's exec(), where "bash" is the process command to serve as our shell. It returns its output as a string.  
@@ -110,9 +111,12 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     // Now the goal is to obtain a common format for the report and ground truth. Namely, a list clone pair fragments [<<dir, file, s, e>, <dir, file, s, e>>,...]
     list[Pair] ps = readNicad(nicadXml(run, "type1")); // we use nicadXml() to read the run |cwd:///CustomDataSet_T1/| + "<genreName>/"; 
 
-    // CloneWorks TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;
-    // cwdetect reports pairs at 100% similarity. -mil 1: one-line methods count. Must run from its install dir.
-    println(exec("bash", args=["-lc", "cd ~/CloneWorks && ./cwbuild -i <genreDataset>/dataset -f <genreDataset>/cw.files -b <genreDataset>/cw.fragments -l java -g function -c type1 -mil 1 \>/dev/null 2\>&1 && ./cwdetect -i <genreDataset>/cw.fragments -o <genreDataset>/cw.clones -s <cloneworksSimilarity> -mil 1 -ps \>/dev/null 2\>&1"]));
+    // CloneWorks(token-based) is ran similar to how NiCad is ran. We first cd into the CloneWorks directory to run 
+    // the tool. Thereafter, we extract and normalise the methods via "./cwbuild"
+    // -i is the input folder, -f is the outfile list every source file with an id, -b is the output fole with every extract fragment 
+    // -l sets the source language (java), -g function sets a method granularity, -c type1 is the configuration for type 1 (normalising layout and comments),
+    // -mil 1 sets the min. fragment size of 1 line (short methods are considered). CloneWorks README provides robust information https://github.com/jeffsvajlenko/CloneWorks
+    println(exec("bash", args=["-lc", "cd ~/CloneWorks && ./cwbuild -i <genreDataset>/dataset -f <genreDataset>/cw.files -b <genreDataset>/cw.fragments -l java -g function -c type1 -mil 1 && ./cwdetect -i <genreDataset>/cw.fragments -o <genreDataset>/cw.clones -s <cloneworksSimilarity> -mil 1"]));
     list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
 
     // Tamer TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
