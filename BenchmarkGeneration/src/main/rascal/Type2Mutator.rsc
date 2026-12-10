@@ -155,7 +155,7 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     // tiny methods. 
     // println(("cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"));
     println(exec("bash", args=["-lc", "cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"]));
-    list[Pair] ps = readNicad(nicadXml(run));
+    list[Pair] ps = readNicad(nicadXml(run, "type2"));
     
     // [CloneWorks] TOKEN based (normalised fragments). cwbuild extracts every function with the "type2systematic"
     // config (consistent renaming, literals abstracted); cwdetect reports pairs at 100% similarity. -mil 1: one-line

@@ -13,13 +13,22 @@ alias Pair = tuple[Frag a, Frag b];
 public str root = "/work";
 
 
-// NiCad's output names depend on the config (rename adds "-consistent" or "-blind", the threshold sets the
-// "0.00" suffix), so look the clone pairs XML up instead of assuming it. The "-classes" XML is skipped.
-loc nicadXml(loc run) {
-    list[loc] found = [run + d + f | d <- listEntries(run), startsWith(d, "dataset_"), endsWith(d, "-clones"),
-        f <- listEntries(run + d), /-clones-[0-9]+\.[0-9]+\.xml$/ := f];
-    if (size(found) != 1) throw "Expected one NiCad clone XML in <run>, found <found>. Check the config name.";
-    return found[0];
+//GenAI: Influenced our search for the exists() function which allows us to check if particular directories or files exist. Useful it verifying that the 
+// output of a detector (in this case NiCad) actually outputs the report to read. 
+// the run is |cwd:///CustomDataSet_T1/<genreName>/| ; 
+loc nicadXml(loc run, str cloneType) {
+    loc found = run; 
+    if (cloneType == "type1"){
+        found = run +  "dataset_functions-clones/dataset_functions-clones-0.00.xml";
+    }
+    if (cloneType == "type2"){
+        found = run + "dataset_functions-consistent-clones/dataset_functions-consistent-clones-0.00.xml";
+    }
+    print("FOUND IS <found>"); 
+    if (!exists(found) ){
+        throw "Expected one NiCad clone XML in <run>, found <found>. Check the config name.";
+    }
+    return found; 
 }
 
 // NiCad pairs XML -> list of pairs (each <clone> has two <source .../> lines)

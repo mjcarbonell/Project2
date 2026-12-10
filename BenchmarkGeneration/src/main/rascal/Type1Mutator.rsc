@@ -61,6 +61,7 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
     print("Original method <name> from <a> at (<s1>-<e1>) and injected into <b> at (<r.s>-<r.e>)");
 }
 
+
 // GenAI: Influenced our search for working with file locations/directories as well as the IO library. Also w/ viewing possible ways 
 // to run the detector tools with certain configurations... such as nicad's "t1small" configuration. 
 void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 1) {
@@ -103,10 +104,11 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     // The "t1small" configuration is a duplicate of their existing type1.cfg, just with minLines=1, since have the possibility of generating 
     // tiny methods. 
     // We utilize Rascal's exec(), where "bash" is the process command to serve as our shell. It returns its output as a string.  
-    // -c is https://www.gnu.org/software/bash/manual/bash.html#Invoking-Bash
+    // -c is used to invoke bash on the string commands themselves. https://www.gnu.org/software/bash/manual/bash.html#Invoking-Bash
     // This is effectively running bash -lc "cd ~/NiCad-6.2 && ./nicad6 functions java /work/CustomDataSet_T1/UnsteeredBaseline/dataset t1small" in the terminal
     println(exec("bash", args=["-c","cd ~/NiCad-6.2 && ./nicad6 functions java <genreDataset>/dataset <nicadConfig>"]));
-    list[Pair] ps = readNicad(nicadXml(run));
+    // Upon running the 
+    list[Pair] ps = readNicad(nicadXml(run, "type1")); // we use nicadXml() to read the run |cwd:///CustomDataSet_T1/| + "<genreName>/"; 
 
     // CloneWorks TOKEN based (normalised fragments). cwbuild extracts every function with the "type1" config;
     // cwdetect reports pairs at 100% similarity. -mil 1: one-line methods count. Must run from its install dir.
