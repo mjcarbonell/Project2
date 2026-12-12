@@ -78,49 +78,76 @@ list[Pair] readCloneWorks(loc cwClones, loc cwFiles) {
     // [<<dir, filename,s,e>,<dir, filename,s,e>>] which is list[Pair] 
     list[Pair] out = []; 
     for(/<fileAID:[0-9]+>,<fileAStartLine:[0-9]+>,<fileAEndLine:[0-9]+>,<fileBID:[0-9]+>,<fileBStartLine:[0-9]+>,<fileBEndLine:[0-9]+>/:= readFile(cwClones )){
-        print("\nFILE A: <fileAID> fileAStartLine: <fileAStartLine> fileAEndLine: <fileAEndLine> fileBID: <fileBID> fileBStartLine: <fileBStartLine> fileBEndLine: <fileBEndLine> ");
+        // print("\nFILE A: <fileAID> fileAStartLine: <fileAStartLine> fileAEndLine: <fileAEndLine> fileBID: <fileBID> fileBStartLine: <fileBStartLine> fileBEndLine: <fileBEndLine> ");
         out += [< <"dataset", name["<fileAID>"], toInt("<fileAStartLine>"), toInt("<fileAEndLine>")>, <"dataset", name["<fileBID>"], toInt("<fileBStartLine>"), toInt("<fileBEndLine>")>>]; 
     }
     // print("\nOUT IS <out>"); 
     return out;
 }
 
-// Tamer expects one method per file, named by an integer id. Writes dataset methods to out/<id>.java and
-// idMap (id,file,start,end) so Tamer's id pairs can be mapped back to file and lines.
-void splitMethods(loc dataset, loc out, loc idMap) {
-    if (exists(out)){
-        remove(out, recursive=true);
+// GenAI: Influenced our search in understanding the tamer format, 
+// genreDataset = |cwd:///CustomDataSet_T1/<genreName>/dataset|;
+// genreTamerInput = |cwd:///CustomDataSet_T1/<genreName>/tamer_input|;
+// genreFuncIDs = |cwd:///CustomDataSet_T1/<genreName>/tamer_ids.csv|; 
+void splitMethods(loc genreDataset, loc genreTamerInput, loc genreFuncIDs) {
+    if (exists(genreTamerInput)){ // if the tamper_input exists, we clear it
+        remove(genreTamerInput);
     }
-    mkDirectory(out);
-    str rows = "";
-    int id = 0;
-    for (str f <- sort([f | f <- listEntries(dataset), endsWith(f, ".java")])) {
-        Tree fileTree = parse(#start[CompilationUnit], dataset + f, allowAmbiguity=true); 
-        for(/MethodDec m := fileTree){
-            id += 1; 
-            writeFile(out + "<id>.java", "<m>\n");
-            rows += "<id>,<f>,<m.src.begin.line>,<m.src.end.line>\n"; 
+    mkDirectory(genreTamerInput); // we make the directory for tamer_input/ after deleting it.
+    int currentID = 0; // currentID begins at 0
+    list[str] generatedFiles = listEntries(genreDataset); // We retrieve the files within the genre dataset. https://www.rascal-mpl.org/docs/Library/IO/#IO-listEntries
+    // print("\n GENERATED FILES ARE: <generatedFiles>"); 
+    for(fileName <- generatedFiles){ // for each file in the generatedFiles in the dataset.
+        // print("\nFILE NAME: <fileName>");
+        Tree fileTree = parse(#start[CompilationUnit], genreDataset + "/" + "<fileName>"); // we parse the file as a tree 
+        for(/MethodDec methodFragment := fileTree){ // For each method in the file 
+            currentID += 1;  // make the id unique, starting at 1. 
+            writeFile(genreTamerInput + "/" + "<currentID>.java", "<methodFragment>\n"); // give the method fragment it's own file, named by it's unique id "<currentId>.java" in tamer_input/
+            if(currentID == 1){
+                writeFile(genreFuncIDs, "<currentID>,<fileName>,<methodFragment.src.begin.line>,<methodFragment.src.end.line>\n"); // the first fragment will write the first line of the ref. corpus via writeFile()
+            }
+            else{ // subsequent writes to the ref. corpus via appendToFile()
+                appendToFile(genreFuncIDs,"<currentID>,<fileName>,<methodFragment.src.begin.line>,<methodFragment.src.end.line>\n"); 
+            }
         }
     }
-    writeFile(idMap, rows);
 }
 
 // Tamer (our patch writes "id1,id2" per pair) + the id map from splitMethods -> list of pairs
-list[Pair] readTamer(loc pairs, loc idMap) {
-    map[str, Frag] frag = ();
-    for (str l <- readFileLines(idMap), list[str] c := split(",", l), size(c) == 4) {
-        frag[c[0]] = <"dataset", c[1], toInt(c[2]), toInt(c[3])>;
+// tamerOut = (raw text of tamer stdout) ... {} 
+// genreFuncIDs = |cwd:///CustomDataSet_T2/<genreName>/tamer_ids.csv"| 
+list[Pair] readTamer(str tamerOut, loc genreFuncIDs) {
+    map[str, Frag] IDToFragment = (); // First we make a dictionary to map the IDs to the fragment tuple e..g ("1":<"dataset","Gen1.java",3,8>,...)
+    for(/<funcID:[0-9]+>,<fileName:[^,]+>,<startLine:[0-9]+>,<endLine:[0-9]+>/ := readFile(genreFuncIDs)){
+        IDToFragment[funcID] = <"dataset", fileName, toInt(startLine), toInt(endLine)>; 
     }
-    return [<frag[c[0]], frag[c[1]]> | str l <- readFileLines(pairs), list[str] c := split(",", trim(l)), size(c) == 2];
+    // print("\n FRAG IS <IDToFragment>"); // IDToFragment is now a dictionary of ID: fragment tuple... derived from tamer_ids.csv
+    list[Pair] out = [];
+    // we know using a regex pattern with the name: value convention to parse 
+    // something like tamerOut = {1=[3, 4], 3=[4]}
+    for(/<a:[0-9]+>=\[<bs:[^\]]+>/ := tamerOut){ // tamerOut is not iterated through 
+        // print("\nA IS: <a> BS IS: <bs>"); // A is a clone of the fragments in BS. A and BS come in the form of IDs. 
+        for(str b <- split(", ", bs)){
+            out += [<IDToFragment[a], IDToFragment[b]>]; // Converting IDs to fragment tuples
+        }
+    }
+    // print("\n OUT IS: <out>");
+    return out; // we return out in a detector report format of list[Pairs] e.g. [<<dir,fileName,s,e>, <dir,filename,s,e>>,...]
 }
 
-// StoneDetector: one pair per line, "dir1,file1,start1,end1,dir2,file2,start2,end2". Duplicates dropped.
-list[Pair] readStone(loc txt) {
-    set[Pair] out = {};
-    for (str l <- readFileLines(txt), list[str] c := split(",", trim(l)), size(c) == 8) {
-        out += {<<"dataset", c[1], toInt(c[2]), toInt(c[3])>, <"dataset", c[5], toInt(c[6]), toInt(c[7])>>};
+// readStone() parses the stdout of the StoneDetector. 
+// stoneOut = dataset,Gen1.java,3,8,dataset,Gen2.java,11,16.... 
+list[Pair] readStone(str stoneOut) {
+    res = [];
+    for (/<dataSetName1:[^,]+>,<fragment1:[^,]+>,<startLine1:[0-9]+>,<endLine1:[0-9]+>,<dataSetName2:[^,]+>,<fragment2:[^,]+>,<startLine2:[0-9]+>,<endLine2:[0-9]+>/ := stoneOut){
+        // print("D1 IS: <d1> F1 IS: <f1> S1 IS: <s1> E1 IS: <e1> D2 IS: <d2> F2 IS <f2> S2 IS: <s2> E2 IS: <e2> "); 
+        // D1 is always dataset(the folder name it is reading from), F1 is the filename, s1 is the startline and endline is the 
+        clonePair = <<dataSetName1, fragment1, toInt(startLine1), toInt(endLine1)>, <dataSetName2, fragment2, toInt(startLine2), toInt(endLine2)>>;
+        res += clonePair; 
+        // print("\n CLONE PAIR IS: <clonePair>"); 
     }
-    return toList(out);
+    // print("\n RES IS: <res>"); 
+    return res;
 }
 
 

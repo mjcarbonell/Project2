@@ -1,0 +1,177 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x00007a9858c22a50, pid=31012, tid=37104
+#
+# JRE version: OpenJDK Runtime Environment Temurin-11.0.33.1+1 (11.0.33.1+1) (build 11.0.33.1+1)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-11.0.33.1+1 (11.0.33.1+1, mixed mode, tiered, compressed oops, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libzstd-jni-1.5.7-9464036164948705960.so+0x22a50]
+#
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dlog4j2.configurationFactory=org.rascalmpl.vscode.lsp.log.LogJsonConfiguration -Dlog4j2.level=DEBUG -Drascal.lsp.deploy=true -Drascal.compilerClasspath=/root/.vscode-server/extensions/usethesource.rascalmpl-0.14.2/assets/jars/rascal-lsp.jar:/root/.vscode-server/extensions/usethesource.rascalmpl-0.14.2/assets/jars/rascal.jar -Drascal.remoteResolverRegistryPort=41725 -Drascal.customRemoteResolverRegistryClass=org.rascalmpl.vscode.lsp.uri.jsonrpc.VSCodeFileSystemInRascal -Xmx800M org.rascalmpl.vscode.lsp.rascal.RascalLanguageServer
+
+Host: 13th Gen Intel(R) Core(TM) i5-13420H, 12 cores, 7G, Ubuntu 26.04.1 LTS
+Time: Fri Dec 11 18:57:56 2026 UTC elapsed time: 1190.597117 seconds (0d 0h 19m 50s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007a97f01ce800):  JavaThread "rascal-39" [_thread_in_native, id=37104, stack(0x00007a985b300000,0x00007a985b400000)]
+
+Stack: [0x00007a985b300000,0x00007a985b400000],  sp=0x00007a985b3fc3d0,  free space=1008k
+Native frames: (J=compiled Java code, A=aot compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libzstd-jni-1.5.7-9464036164948705960.so+0x22a50]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 24115  com.github.luben.zstd.ZstdDirectBufferDecompressingStreamNoFinalizer.decompressStreamNative(JLjava/nio/ByteBuffer;IILjava/nio/ByteBuffer;II)J (0 bytes) @ 0x00007a9938bbc7b9 [0x00007a9938bbc740+0x0000000000000079]
+J 24114 c1 com.github.luben.zstd.ZstdDirectBufferDecompressingStreamNoFinalizer.decompressStream(JLjava/nio/ByteBuffer;IILjava/nio/ByteBuffer;II)J (17 bytes) @ 0x00007a9931c50644 [0x00007a9931c505c0+0x0000000000000084]
+J 24113 c1 com.github.luben.zstd.BaseZstdBufferDecompressingStreamNoFinalizer.readInternal(Ljava/nio/ByteBuffer;Z)I (228 bytes) @ 0x00007a9932b2b88c [0x00007a9932b2b560+0x000000000000032c]
+J 23769 c1 io.usethesource.vallang.io.binary.util.DirectZstdInputStream.refill(Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer; (21 bytes) @ 0x00007a99319a923c [0x00007a99319a8dc0+0x000000000000047c]
+J 23321 c2 io.usethesource.vallang.io.binary.util.ByteBufferInputStream.read([BII)I (124 bytes) @ 0x00007a99395b98f4 [0x00007a99395b92c0+0x0000000000000634]
+J 21787 c2 io.usethesource.vallang.io.binary.wire.binary.BinaryWireInputStream.next()I (424 bytes) @ 0x00007a9938eab704 [0x00007a9938eab4c0+0x0000000000000244]
+J 18973 c2 io.usethesource.vallang.io.binary.message.IValueReader.readString(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (94 bytes) @ 0x00007a99383a94d0 [0x00007a99383a9480+0x0000000000000050]
+J 19354 c2 io.usethesource.vallang.io.binary.message.IValueReader.readValue(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (287 bytes) @ 0x00007a99390867f4 [0x00007a9939086760+0x0000000000000094]
+J 19261 c2 io.usethesource.vallang.io.binary.message.IValueReader.readMap(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (130 bytes) @ 0x00007a9939064e9c [0x00007a9939064500+0x000000000000099c]
+J 18975 c2 io.usethesource.vallang.io.binary.message.IValueReader.readConstructor(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (366 bytes) @ 0x00007a9939002508 [0x00007a9938ffe540+0x0000000000003fc8]
+J 19354 c2 io.usethesource.vallang.io.binary.message.IValueReader.readValue(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (287 bytes) @ 0x00007a9939086914 [0x00007a9939086760+0x00000000000001b4]
+J 18975 c2 io.usethesource.vallang.io.binary.message.IValueReader.readConstructor(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (366 bytes) @ 0x00007a9939001cdc [0x00007a9938ffe540+0x000000000000379c]
+J 19354 c2 io.usethesource.vallang.io.binary.message.IValueReader.readValue(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;)Lio/usethesource/vallang/IValue; (287 bytes) @ 0x00007a9939086914 [0x00007a9939086760+0x00000000000001b4]
+J 24809 c1 io.usethesource.vallang.io.binary.message.IValueReader.readValue(Lio/usethesource/vallang/io/binary/wire/IWireInputStream;Lio/usethesource/vallang/IValueFactory;Ljava/util/function/Supplier;)Lio/usethesource/vallang/IValue; (187 bytes) @ 0x00007a993103373c [0x00007a9931032e20+0x000000000000091c]
+J 24510 c1 org.rascalmpl.library.Prelude.readBinaryValueFile(Lio/usethesource/vallang/IValue;Lio/usethesource/vallang/ISourceLocation;)Lio/usethesource/vallang/IValue; (219 bytes) @ 0x00007a9932c1abb4 [0x00007a9932c1a400+0x00000000000007b4]
+J 24554 c1 jdk.internal.reflect.GeneratedMethodAccessor280.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (73 bytes) @ 0x00007a9932c4a64c [0x00007a9932c4a260+0x00000000000003ec]
+J 20767 c2 org.rascalmpl.interpreter.result.JavaMethod.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (413 bytes) @ 0x00007a9939392458 [0x00007a9939391b80+0x00000000000008d8]
+J 18988 c2 org.rascalmpl.interpreter.result.OverloadedFunction.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (75 bytes) @ 0x00007a9938b8f8d0 [0x00007a9938b8f6e0+0x00000000000001f0]
+J 23781 c2 org.rascalmpl.semantics.dynamic.Expression$CallOrTree.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (520 bytes) @ 0x00007a993917bc8c [0x00007a993917b780+0x000000000000050c]
+J 23781 c2 org.rascalmpl.semantics.dynamic.Expression$CallOrTree.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (520 bytes) @ 0x00007a993917bd30 [0x00007a993917b780+0x00000000000005b0]
+J 9431 c2 org.rascalmpl.semantics.dynamic.Statement$Expression.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (57 bytes) @ 0x00007a99387279b4 [0x00007a99387275e0+0x00000000000003d4]
+J 19689 c2 org.rascalmpl.semantics.dynamic.Statement$Return.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (37 bytes) @ 0x00007a993914606c [0x00007a9939145ee0+0x000000000000018c]
+J 10310 c2 org.rascalmpl.semantics.dynamic.Statement$NonEmptyBlock.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (108 bytes) @ 0x00007a993886a620 [0x00007a9938869dc0+0x0000000000000860]
+J 23848 c2 org.rascalmpl.semantics.dynamic.Statement$Try.evalStatementTry(Lorg/rascalmpl/interpreter/IEvaluator;Lorg/rascalmpl/ast/Statement;Ljava/util/List;Lorg/rascalmpl/ast/Statement;)Lorg/rascalmpl/interpreter/result/Result; (304 bytes) @ 0x00007a9938a0627c [0x00007a9938a061e0+0x000000000000009c]
+J 20369 c2 org.rascalmpl.semantics.dynamic.Statement$Try.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (14 bytes) @ 0x00007a99392582e8 [0x00007a99392582a0+0x0000000000000048]
+J 10058 c2 org.rascalmpl.interpreter.result.RascalFunction.runBody()Lorg/rascalmpl/interpreter/result/Result; (85 bytes) @ 0x00007a99387ed07c [0x00007a99387ece20+0x000000000000025c]
+J 23784 c2 org.rascalmpl.interpreter.result.RascalFunction.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (1262 bytes) @ 0x00007a99390ac8bc [0x00007a99390aa7a0+0x000000000000211c]
+J 18988 c2 org.rascalmpl.interpreter.result.OverloadedFunction.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (75 bytes) @ 0x00007a9938b8f8d0 [0x00007a9938b8f6e0+0x00000000000001f0]
+J 23781 c2 org.rascalmpl.semantics.dynamic.Expression$CallOrTree.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (520 bytes) @ 0x00007a993917bc8c [0x00007a993917b780+0x000000000000050c]
+J 9431 c2 org.rascalmpl.semantics.dynamic.Statement$Expression.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (57 bytes) @ 0x00007a99387279b4 [0x00007a99387275e0+0x00000000000003d4]
+J 19689 c2 org.rascalmpl.semantics.dynamic.Statement$Return.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (37 bytes) @ 0x00007a993914606c [0x00007a9939145ee0+0x000000000000018c]
+J 10310 c2 org.rascalmpl.semantics.dynamic.Statement$NonEmptyBlock.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (108 bytes) @ 0x00007a993886a620 [0x00007a9938869dc0+0x0000000000000860]
+J 10744 c2 org.rascalmpl.semantics.dynamic.Statement$IfThenElse.interpret(Lorg/rascalmpl/interpreter/IEvaluator;)Lorg/rascalmpl/interpreter/result/Result; (375 bytes) @ 0x00007a993897cfb0 [0x00007a993897c720+0x0000000000000890]
+J 10058 c2 org.rascalmpl.interpreter.result.RascalFunction.runBody()Lorg/rascalmpl/interpreter/result/Result; (85 bytes) @ 0x00007a99387ed07c [0x00007a99387ece20+0x000000000000025c]
+J 23784 c2 org.rascalmpl.interpreter.result.RascalFunction.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (1262 bytes) @ 0x00007a99390ac8bc [0x00007a99390aa7a0+0x000000000000211c]
+J 18988 c2 org.rascalmpl.interpreter.result.OverloadedFunction.call([Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (75 bytes) @ 0x00007a9938b8f8d0 [0x00007a9938b8f6e0+0x00000000000001f0]
+J 12277 c2 org.rascalmpl.interpreter.result.OverloadedFunction.call(Lorg/rascalmpl/debug/IRascalMonitor;[Lio/usethesource/vallang/type/Type;[Lio/usethesource/vallang/IValue;Ljava/util/Map;)Lorg/rascalmpl/interpreter/result/Result; (69 bytes) @ 0x00007a9938b4e07c [0x00007a9938b4df60+0x000000000000011c]
+J 10460 c1 org.rascalmpl.interpreter.Evaluator.call(Lorg/rascalmpl/ast/QualifiedName;Ljava/util/Map;[Lio/usethesource/vallang/IValue;)Lio/usethesource/vallang/IValue; (112 bytes) @ 0x00007a99311c5ffc [0x00007a99311c5820+0x00000000000007dc]
+J 25059 c1 org.rascalmpl.interpreter.Evaluator.call(Ljava/lang/String;[Lio/usethesource/vallang/IValue;)Lio/usethesource/vallang/IValue; (11 bytes) @ 0x00007a9931e680c4 [0x00007a9931e67ee0+0x00000000000001e4]
+j  org.rascalmpl.vscode.lsp.rascal.RascalLanguageServices.lambda$getSummary$4(Ljava/util/function/Function;Lio/usethesource/vallang/ISourceLocation;Lorg/rascalmpl/interpreter/Evaluator;)Lio/usethesource/vallang/IConstructor;+46
+j  org.rascalmpl.vscode.lsp.rascal.RascalLanguageServices$$Lambda$448.apply(Ljava/lang/Object;)Ljava/lang/Object;+12
+j  org.rascalmpl.vscode.lsp.rascal.RascalLanguageServices.lambda$getSummary$5(Ljava/util/function/Function;Lorg/rascalmpl/interpreter/Evaluator;)Lio/usethesource/vallang/IConstructor;+2
+j  org.rascalmpl.vscode.lsp.rascal.RascalLanguageServices$$Lambda$449.apply(Ljava/lang/Object;)Ljava/lang/Object;+8
+j  org.rascalmpl.vscode.lsp.util.EvaluatorUtil.lambda$runEvaluator$0(Ljava/util/concurrent/atomic/AtomicReference;Ljava/lang/String;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/lang/Object;Ljava/util/function/Function;ZLorg/eclipse/lsp4j/services/LanguageClient;Lorg/rascalmpl/interpreter/Evaluator;)Ljava/lang/Object;+155
+J 24688 c1 org.rascalmpl.vscode.lsp.util.EvaluatorUtil$$Lambda$443.apply(Ljava/lang/Object;)Ljava/lang/Object; (40 bytes) @ 0x00007a9932c9b7fc [0x00007a9932c9b660+0x000000000000019c]
+J 21679 c1 java.util.concurrent.CompletableFuture$UniApply.tryFire(I)Ljava/util/concurrent/CompletableFuture; java.base@11.0.33.1 (149 bytes) @ 0x00007a99318b9d9c [0x00007a99318b9120+0x0000000000000c7c]
+J 23714 c1 java.util.concurrent.CompletableFuture$Completion.run()V java.base@11.0.33.1 (7 bytes) @ 0x00007a993166623c [0x00007a9931666140+0x00000000000000fc]
+J 24365 c1 java.util.concurrent.ThreadPoolExecutor.runWorker(Ljava/util/concurrent/ThreadPoolExecutor$Worker;)V java.base@11.0.33.1 (187 bytes) @ 0x00007a9932ba7f64 [0x00007a9932ba7160+0x0000000000000e04]
+j  java.util.concurrent.ThreadPoolExecutor$Worker.run()V+5 java.base@11.0.33.1
+j  java.lang.Thread.run()V+11 java.base@11.0.33.1
+v  ~StubRoutines::call_stub
+
+siginfo: si_signo: 7 (SIGBUS), si_code: 2 (BUS_ADRERR), si_addr: 0x00007a994f09a001
+
+Register to memory mapping:
+
+RAX=0x00007a9858c22a50: <offset 0x0000000000022a50> in /tmp/libzstd-jni-1.5.7-9464036164948705960.so at 0x00007a9858c00000
+RBX=0x00007a987015df40 points into unknown readable memory: 0x00007a987015df60 | 60 df 15 70 98 7a 00 00
+RCX=0x00007a994f099fff points into unknown readable memory: 24
+RDX=0x00007a9858cd9a9c: <offset 0x00000000000d9a9c> in /tmp/libzstd-jni-1.5.7-9464036164948705960.so at 0x00007a9858c00000
+RSP=0x00007a985b3fc3d0 is pointing into the stack for thread: 0x00007a97f01ce800
+RBP=0x00007a98701d7b10 points into unknown readable memory: 0x09301c0d004f0a06 | 06 0a 4f 00 0d 1c 30 09
+RSI=0x00007a98701d7b10 points into unknown readable memory: 0x09301c0d004f0a06 | 06 0a 4f 00 0d 1c 30 09
+RDI=0x00007a987015df40 points into unknown readable memory: 0x00007a987015df60 | 60 df 15 70 98 7a 00 00
+R8 =0x0000000000000003 is an unknown value
+R9 =0xffffffffffffffba is an unknown value
+R10=0x0 is NULL
+R11=0x00007a98f076bb00 points into unknown readable memory: 0x20676e6973752070 | 70 20 75 73 69 6e 67 20
+R12=0x0000000000000003 is an unknown value
+R13=0x0000000000200040 is an unknown value
+R14=0x00007a994f099fff points into unknown readable memory: 24
+R15=0x0000000000019ffc is an unknown value
+
+
+Registers:
+RAX=0x00007a9858c22a50, RBX=0x00007a987015df40, RCX=0x00007a994f099fff, RDX=0x00007a9858cd9a9c
+RSP=0x00007a985b3fc3d0, RBP=0x00007a98701d7b10, RSI=0x00007a98701d7b10, RDI=0x00007a987015df40
+R8 =0x0000000000000003, R9 =0xffffffffffffffba, R10=0x0000000000000000, R11=0x00007a98f076bb00
+R12=0x0000000000000003, R13=0x0000000000200040, R14=0x00007a994f099fff, R15=0x0000000000019ffc
+RIP=0x00007a9858c22a50, EFLAGS=0x0000000000010217, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+Top of Stack: (sp=0x00007a985b3fc3d0)
+0x00007a985b3fc3d0:   00000000ffced270 00000000ffced398
+0x00007a985b3fc3e0:   0000000000000001 00000000ffced2c0
+0x00007a985b3fc3f0:   00000000dd333230 0000000100000001
+0x00007a985b3fc400:   00000000ffced280 00000000ffc1a410 
+
+Instructions: (pc=0x00007a9858c22a50)
+0x00007a9858c22950:   e0 01 48 01 d0 85 f6 41 0f 94 c0 49 21 f8 49 01
+0x00007a9858c22960:   c0 4c 89 83 90 75 00 00 49 83 f8 88 0f 87 26 ff
+0x00007a9858c22970:   ff ff 4c 89 f6 48 8d bb d4 76 01 00 4c 89 e2 4c
+0x00007a9858c22980:   89 44 24 08 e8 87 1f fe ff 4c 8b 44 24 08 c7 83
+0x00007a9858c22990:   2c 75 00 00 01 00 00 00 4d 89 c6 45 31 c0 4d 29
+0x00007a9858c229a0:   e6 4c 89 b3 e0 74 00 00 e9 eb fe ff ff 0f 1f 00
+0x00007a9858c229b0:   48 8d ab d4 76 01 00 4c 89 e2 4c 89 f6 48 89 ef
+0x00007a9858c229c0:   4c 29 e7 48 03 bb 90 75 00 00 e8 41 1f fe ff 48
+0x00007a9858c229d0:   8b 93 90 75 00 00 48 89 ee 48 89 df e8 ff 65 ff
+0x00007a9858c229e0:   ff 49 89 c0 48 83 f8 88 0f 87 aa fe ff ff 48 c7
+0x00007a9858c229f0:   83 e0 74 00 00 03 00 00 00 45 31 c0 c7 83 2c 75
+0x00007a9858c22a00:   00 00 02 00 00 00 e9 8d fe ff ff 0f 1f 44 00 00
+0x00007a9858c22a10:   48 89 d8 4c 89 e2 4c 89 f6 4c 29 e0 48 8d b8 dc
+0x00007a9858c22a20:   76 01 00 e8 e8 1e fe ff 8b 83 d8 76 01 00 45 31
+0x00007a9858c22a30:   c0 c7 83 2c 75 00 00 07 00 00 00 48 89 83 e0 74
+0x00007a9858c22a40:   00 00 e9 51 fe ff ff 66 0f 1f 84 00 00 00 00 00
+0x00007a9858c22a50:   41 0f b6 46 02 41 0f b7 16 49 c7 c0 ec ff ff ff
+0x00007a9858c22a60:   c1 e0 10 01 d0 89 c2 89 c1 d1 e8 83 e0 03 c1 ea
+0x00007a9858c22a70:   03 83 e1 01 83 f8 01 74 77 83 f8 03 0f 84 16 fe
+0x00007a9858c22a80:   ff ff 39 93 f8 74 00 00 0f 82 0a fe ff ff 41 89
+0x00007a9858c22a90:   d0 89 83 28 75 00 00 4c 89 83 e0 74 00 00 4c 89
+0x00007a9858c22aa0:   83 d0 75 00 00 4d 85 c0 75 72 85 c9 0f 84 5e 03
+0x00007a9858c22ab0:   00 00 44 8b 8b 08 75 00 00 45 85 c9 0f 84 1e 04
+0x00007a9858c22ac0:   00 00 48 c7 83 e0 74 00 00 04 00 00 00 c7 83 2c
+0x00007a9858c22ad0:   75 00 00 05 00 00 00 e9 bc fd ff ff 0f 1f 40 00
+0x00007a9858c22ae0:   31 c9 ba 01 00 00 00 e9 1f fe ff ff 0f 1f 40 00
+0x00007a9858c22af0:   8b b3 f8 74 00 00 85 f6 0f 84 9a fd ff ff 48 c7
+0x00007a9858c22b00:   83 e0 74 00 00 01 00 00 00 89 d0 c7 83 28 75 00
+0x00007a9858c22b10:   00 01 00 00 00 48 89 83 d0 75 00 00 83 c1 03 45
+0x00007a9858c22b20:   31 c0 89 8b 2c 75 00 00 e9 6b fd ff ff 0f 1f 00
+0x00007a9858c22b30:   49 c7 c0 ba ff ff ff 4d 39 e5 0f 82 58 fd ff ff
+0x00007a9858c22b40:   48 85 ed 0f 84 a7 03 00 00 4c 89 e2 4c 89 f6 48 
+
+
+Stack slot to memory mapping:
+stack at sp + 0 slots: 0x00000000ffced270 is an oop: [Lio.usethesource.vallang.IValue; 
+{0x00000000ffced270} - klass: 'io/usethesource/vallang/IValue'[]
+ - length: 0
+stack at sp + 1 slots: 0x00000000ffced398 is an oop: io.usethesource.capsule.core.PersistentTrieMap 
+{0x00000000ffced398} - klass: 'io/usethesource/capsule/core/PersistentTrieMap'
+ - ---- fields (total size 3 words):
+ - private final 'cachedHashCode' 'I' @12  354079961 (151ad4d9)
+ - private final 'cachedSize' 'I' @16  1
+ - private final strict 'rootNode' 'Lio/usethesource/capsule/core/PersistentTrieMap$AbstractMapNode;' @20  a 'io/usethesource/capsule/core/PersistentTrieMap$BitmapIndexedMapNode'{0x00000000ffced378} (ffced378)
+stack at sp + 2 slots: 0x0000000000000001 is an unknown value
+stack at sp + 3 slots: 0x00000000ffced2c0 is an oop: [Ljava.lang.String; 
+{0x00000000ffced2c0} - klass: 'java/lang/String'[]
+ - length: 1
+stack at sp + 4 slots: 0x00000000dd333230 is an oop: io.usethesource.vallang.type.ConstructorType 
+{0x00000000dd333230} - klass: 'io/usethesource/vallang/type/ConstructorType'
+ - ---- fields (total size 4 words):
+ - private final 'fName' 'Ljava/lang/String;' @12  "AType"{0x00000000d0e8dce0} (d0e8dce0)
+ - private final 'fParameters' 'Lio/usethesource/vallang/type/Type;' @16  a 'io/usethesource/vallang/type/VoidType'{0x00000000ce253cb0} (ce253cb0)
+ - private final 'fChildrenTypes' 'Lio/usethesource/vallang/type/Type;' @20  a 'io/usethesource/val

@@ -65,7 +65,7 @@ void injectT1(loc src, loc out, str a, str name, str b, int idA, int idB, list[i
 
 // GenAI: Influenced our search for working with file locations/directories as well as the IO library. Also w/ viewing possible ways 
 // to run the detector tools with certain configurations... such as nicad's "t1small" configuration. 
-void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 3) {
+void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, str nicadConfig = "t1small", real tamerThreshold = 0.99, real stoneThreshold = 0.01, int stoneMinLines = 1, int injections = 2) {
     // a genreName is the name that we attached to the configuration of the generation, our "steer". Other parameters set the cnfigurations for the detectors themselves, mostly similarity thresholds and minimum lines. 
     loc src = |cwd:///CustomDataSet/default/|; //"src" is where we read the generated files from Generation.rsc https://www.rascal-mpl.org/docs/Rascal/Locations/
     loc run = |cwd:///CustomDataSet_T1/| + "<genreName>/";  // "run" is where we the genre folder lives, thus we insert genreName at the end
@@ -119,17 +119,23 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     println(exec("bash", args=["-lc", "cd ~/CloneWorks && ./cwbuild -i <genreDataset>/dataset -f <genreDataset>/cw.files -b <genreDataset>/cw.fragments -l java -g function -c type1 -mil 1 && ./cwdetect -i <genreDataset>/cw.fragments -o <genreDataset>/cw.clones -s <cloneworksSimilarity> -mil 1"]));
     list[Pair] cw = readCloneWorks(run + "cw.clones", run + "cw.files");
 
-    // Tamer TREE based (javaparser ASTs, n-gram filter + subtree verification). It expects one method per file,
-    // so the dataset is split first; our patch (tools/tamer-portable.patch) reads paths and threshold from -D options.
+    // Tamer(tree-based) expects one method per file... Thus, we first need to call splitMethods() to create the formatted benchmark for Tamer.
+    // It will read from the genreDataset folder, write the new dataset with methods belonging to files in genre/tamer_input, and write the new ref. corpus to genre/tamer_ids.csv
     splitMethods(run + "dataset", run + "tamer_input", run + "tamer_ids.csv");
-    println(exec("bash", args=["-lc", "cd ~/Tamer/sourcecode && java -Dfiledir=<genreDataset>/tamer_input -Doutputpath=<genreDataset>/tamer.csv -Dtamer.threshold=<tamerThreshold> -cp build:lib/javaparser-core-3.24.4.jar org.example.main 2\>/dev/null | tail -1"]));
-    list[Pair] tm = readTamer(run + "tamer.csv", run + "tamer_ids.csv");
+    // Upon running the actual tamer detector, we utilize java and set the "filedir" property to genreDataset/tamer_input in combination with the provided snapshot. 
+    // Instead of specifying an output file, we collect the stdOut in "tamerOut", delivering a dictionary of clones by ID "{1=[3, 4], 3=[4]}". 
+    str tamerOut = exec("bash", args=["-lc", "java -Dfiledir=<genreDataset>/tamer_input -jar ~/Tamer/sourcecode/target/finals-1.0-SNAPSHOT.jar"]);    
+    print("\n TAMER OUT IS: <tamerOut>"); // the stdout of tamer will be the files it considers and the dictionary of clones it reports e.g. ... {1=[3, 4], 3=[4]}
+    list[Pair] tm = readTamer(tamerOut, run + "tamer_ids.csv"); // We extract the dictionary of clones, formatting it in our report format [<<dir,fileName,s,e>, <dir,filename,s,e>>]
 
-    // StoneDetector GRAPH based (Spoon CFG to dominator trees, path comparison). It reads config/ from the working
-    // directory, so each run gets a copy with our settings; MINFUNCTIONSIZE (default 15 lines) is lowered for our short methods.
-    // println(sh("rm -rf <genreDataset>/stone && mkdir -p <genreDataset>/stone && cp -r ~/StoneDetector/config <genreDataset>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <genreDataset>/stone/config/default.properties && cd <genreDataset>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<genreDataset>/dataset --error-file=<genreDataset>/stone/errors.txt \> <genreDataset>/stone.txt 2\>/dev/null"));
-    println(exec("bash", args=["-lc", "rm -rf <genreDataset>/stone && mkdir -p <genreDataset>/stone && cp -r ~/StoneDetector/config <genreDataset>/stone/ && sed -i -e \'s/^MINFUNCTIONSIZE=.*/MINFUNCTIONSIZE=<stoneMinLines>/\' -e \'s/^THRESHOLD=.*/THRESHOLD=<stoneThreshold>f/\' <genreDataset>/stone/config/default.properties && cd <genreDataset>/stone && java -Xms3G -Xmx3G -jar ~/StoneDetector/build/libs/StoneDetector.jar -x --directory=<genreDataset>/dataset --error-file=<genreDataset>/stone/errors.txt \> <genreDataset>/stone.txt 2\>/dev/null"]));
-    list[Pair] st = readStone(run + "stone.txt");
+    // StoneDetector(graph-based). Upon running the detector, we first ensure that the genereDataset/stone folder is deleted, and that we make a fresh one 
+    // Thereafter, we move into the source code of StoneDetector and run it with Java. We specify the direectory to read from (genreDataset/dataset) and the error file to write to. 
+    // Lastly, the stdout is recorded in the string "stoneOut", containing the clone pairs reported by StoneDetector. The README provides information here: https://github.com/StoneDetector/StoneDetector
+    str stoneDir = "<genreDataset>/stone"; 
+    str stoneOut = exec("bash", args=["-lc", "mkdir -p <stoneDir> && cd ~/StoneDetector && java -Xms3G -Xmx3G -jar build/libs/StoneDetector.jar -x --directory=<genreDataset>/dataset --error-file=<stoneDir>/errors.txt"]);
+    print("\n STONE OUT IS: <stoneOut>");
+    list[Pair] st = readStone(stoneOut); // We use readStone() to format the reported pairs in the standard report format [<<dir,fileName,s,e>, <dir,filename,s,e>>,...]
+
 
     println("\n== NiCad ==");
     str nicadReport = evaluate(run, ps);

@@ -1,42 +1,32 @@
 diff --git a/sourcecode/src/main/java/org/example/Func.java b/sourcecode/src/main/java/org/example/Func.java
-index f7f982871..c1b03c874 100644
+index f7f982871..39156874f 100644
 --- a/sourcecode/src/main/java/org/example/Func.java
 +++ b/sourcecode/src/main/java/org/example/Func.java
-@@ -36,7 +36,8 @@ public class Func
-             index = temp_file.indexOf('\\');
+@@ -28,12 +28,12 @@ public class Func
+         N = n;
+         Initial_Func();
+         this.fileName = fileName;
+-        int index = fileName.indexOf('\\');
++        int index = fileName.indexOf('/');
+         String temp_file = fileName;
+ 
+         while (index != -1) {
+             temp_file = temp_file.substring(index + 1);
+-            index = temp_file.indexOf('\\');
++            index = temp_file.indexOf('/');
          }
          int temp_length = temp_file.length();
--        String a = temp_file.substring(0, temp_length - 5);
-+        temp_file = new java.io.File(temp_file).getName();
-+        String a = temp_file.substring(0, temp_file.length() - 5);
-         int id_temp = Integer.parseInt(a);
-         this.funcId = id_temp;
-         Get_AST_DFS(string2char, name_list, cu1);
+         String a = temp_file.substring(0, temp_length - 5);
 diff --git a/sourcecode/src/main/java/org/example/main.java b/sourcecode/src/main/java/org/example/main.java
-index 484e41e1e..443561570 100644
+index 484e41e1e..e79d843bd 100644
 --- a/sourcecode/src/main/java/org/example/main.java
 +++ b/sourcecode/src/main/java/org/example/main.java
-@@ -22,8 +22,9 @@ public class main
- 
+@@ -23,7 +23,7 @@ public class main
      public static int partition_number = 1;
      public static float filter_score = 0.15f;
--    public static float final_verify_score = 0.65f;
+     public static float final_verify_score = 0.65f;
 -    public static String filedir = "D:\\AST\\data\\id2sourcecode\\id2sourcecode";
-+    public static float final_verify_score = Float.parseFloat(System.getProperty("tamer.threshold", "0.65"));
-+    public static String filedir = System.getProperty("filedir", ".");
-+    public static String outputpath = System.getProperty("outputpath", "tamer.csv");
++    public static String filedir = System.getProperty("filedir", "."); // here we utilize the java functionality to od -Dproperty=value https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#standard-options-for-java in combination with the getProperty functionality to get the system property indicated by the specified key. In practice this is java -Dfiledir=<genreDataset>/tamer_input
      public static HashMap<String, Integer> string2char = new HashMap<>();
      public static HashMap<String, Integer> name_list = new HashMap<>();
  
-@@ -311,7 +312,10 @@ public class main
-                             e.printStackTrace();
-                         }
-                     }
--                    System.out.println(clonePairs);
-+                    try (PrintWriter pw = new PrintWriter(new FileWriter(outputpath))) {
-+                        for (var en : clonePairs.entrySet()) for (var b : en.getValue()) pw.println(en.getKey() + "," + b);
-+                    }
-+                    System.out.println("Tamer: " + func_list.size() + " of " + file_list.size() + " methods parsed");
-                 }
-             }
-         }
