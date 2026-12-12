@@ -187,7 +187,7 @@ void main(str genreName = "UnsteeredBaseline", real cloneworksSimilarity = 1.0, 
     // We go detector by detector, call evaluate on the reported pairs it found. 
     // Additionally run is sent to locate the ground truth. loc run = |cwd:///CustomDataSet_T2/| + "<genreName>/";
     println("\n== NiCad ==");
-    str nicadReport = evaluate(run, ps); 
+    str nicadReport = evaluate(run, ps); // first we evaluate NiCad.
     println("\n== CloneWorks ==");
     str cloneworksReport = evaluate(run, cw);
     println("\n== Tamer ==");

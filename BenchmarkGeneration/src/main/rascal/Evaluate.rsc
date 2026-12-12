@@ -166,19 +166,38 @@ list[Pair] readTruth(loc dataset) {
 
 // Same file and line ranges intersect
 bool overlaps(Frag x, Frag y){
-    return x.file == y.file && x.s <= y.e && y.s <= x.e;
+    // An overlap between two fragments means that their file is the same AND 
+    // the line rangers intersect. E.g. 3-8 would intersect with 8-12
+    return x.file == y.file && x.s <= y.e && y.s <= x.e; 
 } 
 bool matches(Pair t, Pair r){
+    // T and R are two pairs. T is from the truth, while R is from the reported pairs list.
+    // T and R match if both left pairs overlap and both right pairs overlap OR if the left fragment of the true pair overlaps with the right fragment of the reported pair 
+    // AND the right fragment of the ttrue pair overlaps with the left fragment of the reported pair
     return (overlaps(t.a, r.a) && overlaps(t.b, r.b)) || (overlaps(t.a, r.b) && overlaps(t.b, r.a));
 }
 str show(Pair p){ // for printing each pair. 
     return "<p.a.file>:<p.a.s>-<p.a.e> \<-\> <p.b.file>:<p.b.s>-<p.b.e>";
 } 
-// Recall and precision of reported pairs against the ground truth in dataset.
-// Prints the report and returns the same text, so main can also save it to results.txt.
+// dataset = |cwd:///CustomDataSet_T2/<genreName>/|;
+// reported = [<<fileDir, filePath, startLine, endLine>, <fileDir, filePath, startLine, endLine>>] 
 str evaluate(loc dataset, list[Pair] reported) {
-    list[Pair] truth = readTruth(dataset); 
-    list[Pair] missed = [t | t <- truth, !any(r <- reported, matches(t, r))]; // False negatives (FN): injected clones the CCD did not report.
+    list[Pair] truth = readTruth(dataset); // First, we gather the ref. corpus, providing the ground truth pairs in the same format 
+    // as the reported pairs. [<<fd, fp, s, e>, <fd, fp, s, e>>] 
+    list[Pair] missed = [] ; 
+    for(t<-truth){ // for every true clone pair
+        bool found = false;  
+        for(r <- reported){ // for every reported clone pair
+            // if the true and reported clone pair match, then the detector has succesfully found the clone. 
+            if (matches(t, r)){ 
+                found = true; // If T and R match, then we mark found = true.
+            }
+        }
+        if(!found){ // if found is false, we have not found a matching true pair in the reported pairs.
+            missed += t;  // so we mark it as missed.
+        }
+    }
+    // list[Pair] missed = [t | t <- truth, !any(r <- reported, matches(t, r))]; // False negatives (FN): injected clones the CCD did not report.
     list[Pair] extra  = [r | r <- reported, !any(t <- truth, matches(t, r))];     // False positives (FP): reported pairs that match no injected clone, under the assumption
     
     int tp = size(truth) - size(missed);   // True positives (TP): injected pairs that were found
